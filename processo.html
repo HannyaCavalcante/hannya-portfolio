@@ -3,205 +3,132 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<!-- Marca que o JavaScript esta ativo. As animacoes de entrada so escondem o
-     conteudo sob .js, entao sem JavaScript tudo aparece normalmente. Inline e
-     no <head> para rodar antes da primeira pintura e nao piscar. -->
 <script>
   document.documentElement.classList.add("js");
-  // Tema antes da primeira pintura, para a pagina nao piscar em claro.
-  (function () {
-    var t = "dark";
-    try { t = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
-    document.documentElement.setAttribute("data-theme", t);
-  })();
+  try { document.documentElement.dataset.theme = localStorage.getItem("hc-theme") || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }
 </script>
 <title>Processo — Hannya Cavalcante</title>
-<meta name="description" content="Como Hannya Cavalcante pensa e trabalha — framework de produto de ponta a ponta." />
+<meta name="description" content="Como Hannya Cavalcante trabalha em produto: descoberta, definição, ideação, prototipação, teste e entrega, com exemplos reais de cada etapa." />
+<link rel="canonical" href="https://hannya-portfolio.vercel.app/processo" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
 
-<!-- ============ NAV ============ -->
-<nav class="nav" id="nav">
-  <a class="nav__brand-mobile" href="index.html" aria-label="Início">HC</a>
-  <div class="nav__links" id="navLinks">
-    <a class="nav__link" href="index.html#home" data-link>Home</a>
-    <a class="nav__link" href="index.html#servicos" data-link data-i18n="nav.services">Serviços</a>
-    <a class="nav__link" href="index.html#sobre" data-link data-i18n="nav.about">Sobre mim</a>
-    <a class="nav__logo" href="index.html#home" aria-label="Hannya Cavalcante">HC</a>
-    <a class="nav__link" href="index.html#projetos" data-link data-i18n="nav.projects">Projetos</a>
-    <a class="nav__link is-active" href="processo.html" data-i18n="nav.process">Processo</a>
-    <a class="nav__link" href="index.html#contato" data-link data-i18n="nav.contact">Contato</a>
+<header class="nav">
+  <nav class="nav__inner container" aria-label="Principal">
+    <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">HC</span><span class="brand__name">Hannya Cavalcante</span></a>
+    <ul class="nav__links" id="navLinks">
+      <li><a class="nav__link" href="index.html#projetos" data-i18n="nav.projects">Projetos</a></li>
+      <li><a class="nav__link" href="index.html#servicos" data-i18n="nav.services">Serviços</a></li>
+      <li><a class="nav__link" href="index.html#sobre" data-i18n="nav.about">Sobre</a></li>
+      <li><a class="nav__link" href="processo.html" aria-current="page" data-i18n="nav.process">Processo</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="icon-btn" type="button" data-lang-toggle aria-label="Switch to English"><span data-lang="pt">PT</span>|<span data-lang="en">EN</span></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema" data-i18n-aria="theme.toggle">
+        <svg class="theme-icon--light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-icon--dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <a class="btn btn--purple btn--small nav__cta" href="index.html#contato" data-i18n="nav.cta">Vamos conversar</a>
+      <button class="icon-btn nav__burger" type="button" data-menu-toggle aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <div class="container">
+    <header class="process-hero">
+      <div class="process-hero__title">
+        <span class="eyebrow" data-i18n="proc.eyebrow">Como eu penso</span>
+        <h1 data-i18n="proc.title">Processo</h1>
+      </div>
+      <p class="lead" data-i18n="proc.intro">Processo é o que separa uma entrega bonita de uma entrega que resolve. Este é o caminho que sigo, adaptado ao prazo e ao acesso a usuários de cada projeto.</p>
+    </header>
+
+    <ol class="process-bar" aria-hidden="true">
+      <li style="--phase: #B173FF">01 · <span data-i18n="proc.step1">Descoberta</span></li>
+      <li style="--phase: #C4A6FF">02 · <span data-i18n="proc.step2">Definição</span></li>
+      <li style="--phase: #8A8CFF">03 · <span data-i18n="proc.step3">Ideação</span></li>
+      <li style="--phase: #FEB273">04 · <span data-i18n="proc.step4">Prototipação</span></li>
+      <li style="--phase: #FD853A">05 · <span data-i18n="proc.step5">Teste e iteração</span></li>
+      <li style="--phase: #4ADE80">06 · <span data-i18n="proc.step6">Entrega e acompanhamento</span></li>
+    </ol>
+
+    <ol class="process-steps">
+      <li class="process-step reveal" style="--phase: #B173FF">
+        <div class="process-step__head"><span class="process-step__n">01</span><h2 class="process-step__name" data-i18n="proc.step1">Descoberta</h2></div>
+        <p class="process-step__text" data-i18n="proc.s1">O problema aparece por vários caminhos: pesquisa de NPS e CSAT, conversa com Suporte e Customer Success, leitura da jornada dentro do produto. O número mostra que algo está errado. A conversa com quem atende o cliente mostra o porquê.</p>
+        <a class="practice" href="projeto.html?id=notificacoes-crm"><span class="practice__label" data-i18n="proc.prat">Na prática</span><span class="practice__text" data-i18n="proc.s1-prat">No case de Notificações, um relato vago virou um achado concreto: 13 de 15 avisos vinham de automação.</span><span class="practice__link" data-i18n="proc.prat-cta">Ver o case</span></a>
+      </li>
+      <li class="process-step reveal" style="--phase: #C4A6FF">
+        <div class="process-step__head"><span class="process-step__n">02</span><h2 class="process-step__name" data-i18n="proc.step2">Definição</h2></div>
+        <p class="process-step__text" data-i18n="proc.s2">Agrupo as dores por proximidade para separar sintoma de causa, e priorizo pelo impacto real no cliente. Pequenos ajustes bem escolhidos costumam render mais do que grandes entregas.</p>
+        <a class="practice" href="projeto.html?id=notificacoes-crm"><span class="practice__label" data-i18n="proc.prat">Na prática</span><span class="practice__text" data-i18n="proc.s2-prat">Oito dores priorizadas por RICE, cada uma com evidência de entrevista.</span><span class="practice__link" data-i18n="proc.prat-cta">Ver o case</span></a>
+      </li>
+      <li class="process-step reveal" style="--phase: #8A8CFF">
+        <div class="process-step__head"><span class="process-step__n">03</span><h2 class="process-step__name" data-i18n="proc.step3">Ideação</h2></div>
+        <p class="process-step__text" data-i18n="proc.s3">Prefiro idear com o time, que traz visões diferentes de mercado e de produto. Quando o prazo não permite, uso IA como interlocutor. Uma ideia sai da mesa quando não resolve o problema original ou quando nenhum dado a sustenta.</p>
+        <a class="practice" href="projeto.html?id=notificacoes-crm"><span class="practice__label" data-i18n="proc.prat">Na prática</span><span class="practice__text" data-i18n="proc.s3-prat">Cinco rascunhos deliberadamente feios, para a conversa ser sobre a ideia.</span><span class="practice__link" data-i18n="proc.prat-cta">Ver o case</span></a>
+      </li>
+      <li class="process-step reveal" style="--phase: #FEB273">
+        <div class="process-step__head"><span class="process-step__n">04</span><h2 class="process-step__name" data-i18n="proc.step4">Prototipação</h2></div>
+        <p class="process-step__text" data-i18n="proc.s4">Ajusto a fidelidade ao momento: rápido para validar, alta fidelidade para testar ou fazer handoff. Reviso com heurísticas de usabilidade e critérios de acessibilidade para idades e capacidades diferentes.</p>
+        <a class="practice" href="projeto.html?id=itau"><span class="practice__label" data-i18n="proc.prat">Na prática</span><span class="practice__text" data-i18n="proc.s4-prat">No Itaú, nenhuma tela avançava sem contraste, alvo de toque e ordem de leitura validados.</span><span class="practice__link" data-i18n="proc.prat-cta">Ver o case</span></a>
+      </li>
+      <li class="process-step reveal" style="--phase: #FD853A">
+        <div class="process-step__head"><span class="process-step__n">05</span><h2 class="process-step__name" data-i18n="proc.step5">Teste e iteração</h2></div>
+        <p class="process-step__text" data-i18n="proc.s5">Testes moderados ou não, conforme o acesso real a usuários. Observo onde a pessoa hesita e o que comenta sem ser perguntada. Decido pela gravidade do problema, não pela quantidade de relatos.</p>
+        <a class="practice" href="projeto.html?id=tasker"><span class="practice__label" data-i18n="proc.prat">Na prática</span><span class="practice__text" data-i18n="proc.s5-prat">No Tasker, o teste em baixa fidelidade veio antes da alta, para o erro sair barato.</span><span class="practice__link" data-i18n="proc.prat-cta">Ver o case</span></a>
+      </li>
+      <li class="process-step reveal" style="--phase: #4ADE80">
+        <div class="process-step__head"><span class="process-step__n">06</span><h2 class="process-step__name" data-i18n="proc.step6">Entrega e acompanhamento</h2></div>
+        <p class="process-step__text" data-i18n="proc.s6">Entrego com handoff documentado e atualizo o Design System quando a solução se repete entre contas. Na primeira semana depois do lançamento, acompanho se surgiram problemas novos.</p>
+        <a class="practice" href="projeto.html?id=reuse"><span class="practice__label" data-i18n="proc.prat">Na prática</span><span class="practice__text" data-i18n="proc.s6-prat">No ReUse eu desenhei e implementei, e vi o custo real de cada decisão.</span><span class="practice__link" data-i18n="proc.prat-cta">Ver o case</span></a>
+      </li>
+    </ol>
   </div>
-  <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema" data-cursor>
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-  </button>
-  <button class="lang-toggle" id="langToggle" aria-label="Switch to English" data-cursor>
-    <span class="lang-pt is-active">PT</span>
-    <span class="lang-sep">|</span>
-    <span class="lang-en">EN</span>
-  </button>
-  <button class="nav__burger" id="burger" aria-label="Menu">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-</nav>
 
-<main class="pd">
-
-  <!-- HERO -->
-  <header class="pd-hero container">
-    <a class="pd-back" href="index.html" data-cursor data-cursor-label="Voltar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
-      <span data-i18n="proc.back">Voltar ao portfólio</span>
-    </a>
-    <p class="pd-hero__cat" data-i18n="proc.badge">Framework de trabalho</p>
-    <h1 class="pd-hero__title" data-i18n="proc.title">Processo</h1>
-    <p class="pd-hero__desc" data-i18n="proc.subtitle">Como eu penso</p>
-    <p class="pd-hero__context pd-hero__context--bare" data-i18n="proc.intro">Processo é o que separa uma entrega bonita de uma entrega que resolve. Este é o caminho que sigo, adaptado ao prazo e ao acesso a usuários de cada projeto.</p>
-  </header>
-
-  <!-- JORNADA -->
-  <div class="proc" id="proc">
-
-    <div class="proc-path" aria-hidden="true">
-      <div class="proc-path__fill" id="procPathFill"></div>
+  <section class="section band" style="margin-top: var(--section-y)">
+    <div class="container ia">
+      <div class="section-head__title">
+        <span class="eyebrow" data-i18n="proc.ai-eyebrow">Ferramenta, não julgamento</span>
+        <h2 class="h2" data-i18n="proc.ai-title">Como eu uso IA</h2>
+      </div>
+      <p class="lead" data-i18n="proc.ai-body">Uso IA no trabalho mecânico: organizar entrevistas e tickets, agrupar achados, gerar variações de layout, prototipar rápido com Lovable e Claude Code e documentar o handoff. O julgamento continua sendo meu: o que importa, o que muda e o que vai para o usuário.</p>
     </div>
-
-    <section class="proc-chapter" id="ch-0">
-      <span class="proc-chapter__ghost" aria-hidden="true">01</span>
-      <span class="proc-chapter__mark" aria-hidden="true"></span>
-      <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step1-title">Descoberta</span></h2>
-        <p class="proc-chapter__text" data-i18n="proc.s1">O problema aparece por vários caminhos: pesquisa de NPS e CSAT, conversa com Suporte e Customer Success, leitura da jornada dentro do produto. O número mostra que algo está errado. A conversa com quem atende o cliente mostra o porquê.</p>
-        <p class="proc-prat">
-          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
-          <span data-i18n="proc.s1-prat">No case de Notificações, um relato vago virou um achado concreto: 13 de 15 avisos no painel vinham de automação, não de pessoas.</span>
-          <a class="proc-prat__link" href="projeto.html?id=notificacoes-crm#pdChallengeBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="proc-chapter" id="ch-1">
-      <span class="proc-chapter__ghost" aria-hidden="true">02</span>
-      <span class="proc-chapter__mark" aria-hidden="true"></span>
-      <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step2-title">Definição do problema</span></h2>
-        <p class="proc-chapter__text" data-i18n="proc.s2">Agrupo as dores por proximidade para separar sintoma de causa, e priorizo pelo impacto real no cliente. Pequenos ajustes bem escolhidos costumam render mais do que grandes entregas.</p>
-        <p class="proc-prat">
-          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
-          <span data-i18n="proc.s2-prat">Oito dores priorizadas por RICE no case de Notificações, cada uma com evidência de entrevista por trás.</span>
-          <a class="proc-prat__link" href="projeto.html?id=notificacoes-crm#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="proc-chapter" id="ch-2">
-      <span class="proc-chapter__ghost" aria-hidden="true">03</span>
-      <span class="proc-chapter__mark" aria-hidden="true"></span>
-      <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step3-title">Ideação</span></h2>
-        <p class="proc-chapter__text" data-i18n="proc.s3">Prefiro idear com o time, que traz visões diferentes de mercado e de produto. Quando o prazo não permite, uso IA como interlocutor para ampliar o repertório de opções. Uma ideia sai da mesa quando não resolve o problema original ou quando nenhum dado sustenta que ela é o caminho.</p>
-        <p class="proc-prat">
-          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
-          <span data-i18n="proc.s3-prat">Cinco rascunhos deliberadamente feios no case de Notificações, para a conversa ser sobre a ideia e não sobre o visual.</span>
-          <a class="proc-prat__link" href="projeto.html?id=notificacoes-crm#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="proc-chapter" id="ch-3">
-      <span class="proc-chapter__ghost" aria-hidden="true">04</span>
-      <span class="proc-chapter__mark" aria-hidden="true"></span>
-      <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step4-title">Prototipação</span></h2>
-        <p class="proc-chapter__text" data-i18n="proc.s4">Ajusto a fidelidade ao momento: protótipo rápido para validar uma ideia, alta fidelidade para testar ou fazer o handoff. Reviso tudo com as heurísticas de usabilidade e com critérios de acessibilidade, pensando em idades e capacidades diferentes.</p>
-        <p class="proc-prat">
-          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
-          <span data-i18n="proc.s4-prat">No case do Itaú, nenhuma tela avançava sem contraste, alvo de toque e ordem de leitura validados.</span>
-          <a class="proc-prat__link" href="projeto.html?id=itau#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="proc-chapter" id="ch-4">
-      <span class="proc-chapter__ghost" aria-hidden="true">05</span>
-      <span class="proc-chapter__mark" aria-hidden="true"></span>
-      <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step5-title">Teste e iteração</span></h2>
-        <p class="proc-chapter__text" data-i18n="proc.s5">Uso testes moderados ou não moderados, conforme o projeto e o acesso real a usuários. Observo onde a pessoa hesita, o que ela comenta sem ser perguntada e quanto tempo leva. Decido o que mudar pela gravidade do problema, não pela quantidade de relatos: uma dor de poucos power users pesa diferente da mesma dor em muitos usuários casuais.</p>
-        <p class="proc-prat">
-          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
-          <span data-i18n="proc.s5-prat">No Tasker, o teste em baixa fidelidade veio antes de investir em alta, para o erro sair barato.</span>
-          <a class="proc-prat__link" href="projeto.html?id=tasker#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="proc-chapter" id="ch-5">
-      <span class="proc-chapter__ghost" aria-hidden="true">06</span>
-      <span class="proc-chapter__mark" aria-hidden="true"></span>
-      <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step6-title">Entrega e acompanhamento</span></h2>
-        <p class="proc-chapter__text" data-i18n="proc.s6">Entrego as telas com handoff documentado e atualizo o Design System quando a solução se repete entre contas. Na primeira semana depois do lançamento acompanho se surgiram problemas que não existiam antes.</p>
-        <p class="proc-prat">
-          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
-          <span data-i18n="proc.s6-prat">No ReUse eu desenhei e implementei, o que me ensinou o custo real de cada decisão de design.</span>
-          <a class="proc-prat__link" href="projeto.html?id=reuse#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
-        </p>
-      </div>
-    </section>
-
-    <section class="proc-ia">
-      <h2 class="proc-ia__title" data-i18n="proc.ai-title">Como eu uso IA</h2>
-      <p class="proc-ia__text" data-i18n="proc.ai-body">Uso IA no trabalho mecânico: organizar entrevistas e tickets, agrupar achados, gerar variações de layout, prototipar rápido com Lovable e Claude Code e documentar o handoff. O julgamento continua sendo meu: o que importa, o que muda e o que vai para o usuário.</p>
-    </section>
-
-    <div class="proc-end" id="procEnd">
-      <div class="proc-end__orb" aria-hidden="true"></div>
-      <h2 class="proc-end__title" data-i18n="proc.end-title">O ciclo não termina.</h2>
-      <p class="proc-end__sub" data-i18n="proc.end-sub">Cada entrega vira ponto de partida para a próxima descoberta.</p>
-      <div class="proc-end__cta">
-        <a class="btn-pill" href="index.html#projetos" data-cursor data-cursor-label="Projetos" data-i18n="proc.cta">Ver projetos</a>
-        <a class="pd-cta__contact" href="index.html#contato" data-cursor data-i18n="pd.contact">Vamos conversar →</a>
-      </div>
-    </div>
-
-  </div><!-- /proc -->
-
+  </section>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer class="footer container">
-  <div class="footer__inner">
-    <div class="footer__brand">Hannya Cavalcante<small data-i18n="footer.role">Product Designer</small></div>
-    <div class="footer__socials">
-      <a class="social" href="https://www.linkedin.com/in/hannyacavalcante/" target="_blank" rel="noopener" aria-label="LinkedIn" data-cursor>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm6 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.3 0-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9V9z"/></svg>
-      </a>
-      <a class="social" href="https://www.behance.net/hannyacavalcante" target="_blank" rel="noopener" aria-label="Behance" data-cursor>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.2 10.3c.6-.3.9-.9.9-1.6 0-1.5-1.1-2.2-2.9-2.2H2v9.4h4.4c1.9 0 3.2-.9 3.2-2.7 0-1.1-.5-1.9-1.4-2.3zM4 8.2h1.9c.7 0 1.2.3 1.2 1s-.4 1-1.2 1H4v-2zm2.1 5.6H4v-2.2h2.2c.9 0 1.4.4 1.4 1.1 0 .8-.6 1.1-1.5 1.1zM22 12.6c0-2.2-1.3-4-3.7-4-2.3 0-3.9 1.7-3.9 4 0 2.4 1.5 4 4 4 1.9 0 3.1-.9 3.5-2.3h-2c-.2.5-.7.7-1.4.7-1 0-1.6-.6-1.7-1.6H22v-.8zm-5.1-.9c.1-.9.7-1.4 1.5-1.4.9 0 1.4.5 1.4 1.4h-2.9zM15 7.5h4.5v1.1H15V7.5z"/></svg>
-      </a>
+<footer class="site-footer container" style="padding-top: var(--section-y)">
+  <div class="cta-band reveal">
+    <div class="cta-band__copy">
+      <h2 class="cta-band__title" data-i18n="proc.end-title">O ciclo não termina.</h2>
+      <p class="cta-band__text" data-i18n="proc.end-text">Cada entrega vira ponto de partida para a próxima descoberta.</p>
+    </div>
+    <div class="cta-band__actions">
+      <a class="btn btn--orange" href="index.html#projetos" data-i18n="proc.cta">Ver projetos</a>
+      <a class="btn btn--outline-dark" href="index.html#contato" data-i18n="proc.cta2">Vamos conversar</a>
     </div>
   </div>
-  <p class="footer__copy">© <span id="year"></span> Hannya Cavalcante. <span data-i18n="footer.copy">Todos os direitos reservados.</span></p>
+  <div class="site-footer__bottom" style="padding-top: 32px">
+    <span>Hannya Cavalcante · Product Designer</span>
+    <span>© <span data-year></span> Hannya Cavalcante</span>
+  </div>
 </footer>
 
-<!-- custom cursor -->
-<div class="fcursor" id="fcursor" aria-hidden="true">
-  <svg viewBox="0 0 24 24" width="24" height="24">
-    <path d="M4.5 2 L4.5 18.6 L8.7 14.7 L11.4 20.8 L13.9 19.6 L11.2 13.6 L16.8 13.4 Z"
-          stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
-  </svg>
-  <span class="fcursor__label" id="fcursorLabel">Hannya</span>
+<div class="fcursor" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="24" height="24"><path d="M4.5 2v16.6l4.2-3.9 2.7 6.1 2.5-1.2-2.7-6 5.6-.2z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <span class="fcursor__label">Hannya</span>
 </div>
 
 <script src="i18n.js"></script>
-<script src="processo.js"></script>
-
+<script src="script.js"></script>
 </body>
 </html>
