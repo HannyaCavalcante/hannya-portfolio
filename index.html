@@ -53,7 +53,7 @@
 </head>
 <body>
 
-<a class="skip-link" href="#home">Pular para o conteúdo</a>
+<a class="skip-link" href="#home" data-i18n="skip">Pular para o conteúdo</a>
 
 <!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
@@ -91,7 +91,7 @@
     <!-- botões visíveis apenas no mobile, abaixo do título -->
     <div class="hero__cta-mobile">
       <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor style="font-size: 17px; padding: 13px 26px;" data-i18n="hero.cta">Entre em contato</a>
-      <a class="hero__cta-ghost hero__cta-ghost--mobile" href="#contato" data-link data-cursor>Hire me</a>
+      <a class="hero__cta-ghost hero__cta-ghost--mobile" href="#contato" data-link data-cursor data-i18n="hero.cta2">Vamos conversar</a>
     </div>
 
     <div class="hero__stage">
@@ -107,18 +107,11 @@
           <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor style="font-size: 17px; padding: 13px 26px;" data-i18n="hero.cta">
             Entre em contato
           </a>
-          <a class="hero__cta-ghost" href="#contato" data-link data-cursor>Hire me</a>
+          <a class="hero__cta-ghost" href="#contato" data-link data-cursor data-i18n="hero.cta2">Vamos conversar</a>
         </div>
       </div>
 
       <aside class="hero__aside hero__aside--right reveal" data-delay="2">
-        <div class="hero__stars">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.3 6.9.6-5.2 4.6 1.6 6.7L12 17.3 5.8 20.8l1.6-6.7L2.2 8.9l6.9-.6z"/></svg>
-        </div>
         <div class="hero__years" data-i18n="hero.years">6 Anos</div>
         <div class="hero__years-sub" data-i18n="hero.years-sub">de experiência</div>
       </aside>
@@ -128,13 +121,13 @@
   <!-- ============ SERVIÇOS ============ -->
   <section class="services section-pad container" id="servicos" data-screen-label="Serviços">
     <div class="services__head">
-      <h2 class="services__title reveal reveal--left" data-i18n="services.title">Meus Serviços</h2>
+      <h2 class="services__title reveal reveal--left" data-i18n="services.title">Como eu trabalho</h2>
       <p class="services__desc reveal reveal--right" data-delay="1" data-i18n="services.desc">Criação de interfaces digitais centradas no usuário, focando em usabilidade, arquitetura de informação e prototipação de alta fidelidade, modernas e responsivas utilizando HTML, CSS e JavaScript, garantindo que o design seja fiel à implementação.</p>
     </div>
 
     <div class="services__grid">
       <article class="service-card reveal reveal--zoom">
-        <h3 class="service-card__title">Web Design</h3>
+        <h3 class="service-card__title" data-i18n="services.c1">Produto de ponta a ponta</h3>
         <div class="service-card__rule"></div>
         <div class="service-card__media service-card__media--banner" style="background:#0E0E0E">
           <img class="service-card__banner" src="assets/reuse-logo.svg" alt="Banner ReUse - Web Design" width="300" height="71" loading="lazy" />
@@ -145,7 +138,7 @@
       </article>
 
       <article class="service-card reveal reveal--zoom" data-delay="1">
-        <h3 class="service-card__title">UI / UX Design</h3>
+        <h3 class="service-card__title" data-i18n="services.c2">Discovery e pesquisa</h3>
         <div class="service-card__rule"></div>
         <div class="service-card__media service-card__media--banner" style="background:#F2F4F7">
           <img class="service-card__banner service-card__banner--cover" src="assets/thumb-itau.jpg" alt="Banner Projeto Itaú - UI/UX Design" width="1600" height="839" loading="lazy" />
@@ -156,7 +149,7 @@
       </article>
 
       <article class="service-card reveal reveal--zoom" data-delay="2">
-        <h3 class="service-card__title">Landing Page</h3>
+        <h3 class="service-card__title" data-i18n="services.c3">Interface e Design System</h3>
         <div class="service-card__rule"></div>
         <div class="service-card__media service-card__media--banner" style="background:#5B1E92">
           <img class="service-card__banner service-card__banner--cover" src="assets/flui-banner.svg" alt="Banner Flui - Landing Page" width="1440" height="1024" loading="lazy" />
@@ -298,7 +291,7 @@
           </div>
           <div class="stat">
             <div class="stat__num"><span data-count="30" data-prefix="+" data-suffix=" clientes" data-i18n-suffix="impact.stat2-sfx">+30 clientes</span></div>
-            <div class="stat__label" data-i18n="impact.stat2-lbl">categorias e segmentos de mercado</div>
+            <div class="stat__label" data-i18n="impact.stat2-lbl">atendidos em diferentes segmentos</div>
           </div>
         </div>
         <a class="btn-outline" href="#contato" data-link data-cursor data-i18n="impact.cta">Entre em contato</a>

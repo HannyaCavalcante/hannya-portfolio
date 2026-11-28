@@ -27,7 +27,7 @@ window.PROJECTS_DATA = [
     ],
     resumo: {
       desafio: "O painel de avisos acumula mais automação do que gente: 13 dos 15 itens visíveis não vinham de pessoas, e não há como filtrar.",
-      solucao: "Três entrevistas pelo Teste da Mãe, benchmark de quatro CRMs e do iOS, e oito dores priorizadas por RICE.",
+      solucao: "Entrevistas pelo Teste da Mãe, benchmark de quatro CRMs, oito dores por RICE e cinco rascunhos que convergiram num hub único.",
     },
     context:
       "Case sobre um problema real de produto num CRM SaaS B2B em que atuo, identificado no uso cotidiano e não um exercício hipotético. Conduzido dentro de uma mentoria de Product Design, com o Double Diamond guiando as fases. Está em andamento: a descoberta terminou, a ideação não. Por discrição, o produto não é identificado, nenhum cliente aparece e as pessoas entrevistadas são referidas apenas pela área em que atuam.",
@@ -36,20 +36,21 @@ window.PROJECTS_DATA = [
     challenge:
       "A evidência mais clara apareceu numa tela compartilhada durante a entrevista: dos 15 avisos visíveis no painel, 13 vinham de integrações e automações e apenas 2 de pessoas. O filtro disponível separa lidas de não lidas, mas não dá para filtrar por origem nem limpar o histórico. Pelo Teste da Mãe, o sinal mais forte de problema real não é a reclamação e sim o contorno, e todas as pessoas entrevistadas já tinham construído o seu: migraram a organização do dia para o calendário externo, desligaram lembretes que chegavam em excesso, passaram a usar tipo de tarefa como etiqueta de cor improvisada e levaram os avisos importantes para ferramentas de fora. Quando alguém gasta esforço para contornar, o problema já custou mais do que uma reclamação registrada.",
     solution:
-      "Conduzi o discovery pelo Double Diamond, do descobrir ao MVP. O roteiro seguiu O Teste da Mãe e foi revisado com outra designer: perguntas sobre o passado em vez de opinião sobre o futuro, sem apresentar hipótese nem solução, com silêncio em vez de completar a fala. Em vez de perguntar se um resumo diário ajudaria, eu perguntava como a pessoa acompanha o que mudou no dia. Foram três conversas, uma ao vivo e duas por chat, com Suporte, Arquitetura de CPQ e Gerência de projetos, num funil de seis blocos em 27 minutos. O benchmark cobriu quatro CRMs e o iOS, documentado com print e anotação para servir de referência ao time. Fechei com oito dores priorizadas por RICE, e o painel de avisos lidera com folga: alto impacto e menor esforço. As próximas frentes são wireframes de baixa fidelidade com várias opções por tela, classificar cada tipo de aviso entre crítico, sensível ao tempo e passivo, e validar as métricas que dirão se funcionou: tarefas concluídas dentro do produto, clique nas notificações, contas com integração de calendário ativa e uso semanal de quem desliga os avisos.",
+      "Conduzi o discovery pelo Double Diamond, do descobrir ao MVP. O roteiro seguiu O Teste da Mãe e foi revisado com outra designer: perguntas sobre o passado em vez de opinião sobre o futuro, sem apresentar hipótese nem solução, com silêncio em vez de completar a fala. Em vez de perguntar se um resumo diário ajudaria, eu perguntava como a pessoa acompanha o que mudou no dia. Foram três conversas, uma ao vivo e duas por chat, com Suporte, Arquitetura de CPQ e Gerência de projetos, num funil de seis blocos em 27 minutos. O benchmark cobriu quatro CRMs e o iOS, documentado com print e anotação para servir de referência ao time. Fechei com oito dores priorizadas por RICE, e o painel de avisos lidera com folga: alto impacto e menor esforço. Na ideação desenhei cinco rascunhos deliberadamente feios, para a conversa ser sobre a ideia e não sobre o visual, cada um olhando o problema por um ângulo diferente: caixa de entrada com abas que separam gente de máquina, níveis de urgência em que só o crítico interrompe, resumo do dia para quem gerencia, notificação no centro com a agenda apenas dando contexto, e um painel de saúde das integrações. A rodada de validação convergiu para um hub único: o painel passa a centralizar todas as pendências e aprovações em vez de abrir módulos separados, as integrações e as atualizações de ferramentas externas entram nele, e a tela expandida foi descartada em favor de um modal lateral compacto, mais próximo de como a ferramenta já é usada. Desktop primeiro, mobile depois. As métricas que vão dizer se funcionou ficaram definidas: tarefas concluídas dentro do produto, clique nas notificações, contas com integração de calendário ativa e uso semanal de quem desliga os avisos.",
     galleryTitle: "Do roteiro à priorização, e o benchmark que apoiou as decisões",
     gallery: [
       "assets/disc-roteiro.jpg",
       "assets/disc-testedamae.jpg",
       "assets/disc-rice.jpg",
       "assets/disc-hmw.jpg",
+      "assets/disc-rabiscos.svg",
       "assets/bench-salesforce.jpg",
       "assets/bench-dynamics.jpg",
       "assets/bench-hubspot.jpg",
       "assets/bench-pipedrive.jpg",
     ],
     nota:
-      "Este case está em andamento. A descoberta terminou e a ideação começou. As próximas entregas são os wireframes de baixa fidelidade com várias opções por tela, a classificação de cada tipo de aviso entre crítico, sensível ao tempo e passivo, e a validação das métricas com dados de uso e NPS. Atualizo esta página conforme o estudo avança.",
+      "Este case está em andamento. A descoberta e a ideação terminaram, e o escopo da solução está fechado. A próxima etapa é a alta fidelidade do hub, com componentização e style guide, e na sequência a versão mobile. Atualizo esta página conforme o estudo avança.",
     results: [
       { num: "13/15", label: "avisos no painel vinham de automação, não de pessoas" },
       { num: "8", label: "dores priorizadas por RICE, com evidência de entrevista" },
@@ -102,6 +103,7 @@ window.PROJECTS_DATA = [
   },
   {
     id: "tasker",
+    resultsTitle: "O que foi entregue",
     resumo: {
       desafio: "Excesso de estímulos digitais alimenta um ciclo de distração que afeta desempenho acadêmico e profissional.",
       solucao: "Double Diamond de ponta a ponta, com persona, matriz CSD, benchmarking de 5 apps e protótipo navegável.",
@@ -139,6 +141,7 @@ window.PROJECTS_DATA = [
   },
   {
     id: "reuse",
+    resultsTitle: "O que foi entregue",
     resumo: {
       desafio: "Itens parados em casa viram descarte, e faltava no Brasil uma plataforma focada em troca e doação.",
       solucao: "App mobile-first com Design System próprio, três tipos de oferta no mesmo fluxo e progressão gamificada.",
@@ -153,8 +156,8 @@ window.PROJECTS_DATA = [
     coverBg: "#0E0E0E",
     year: "2025",
     date: "2025 – 2026",
-    context: "Projeto pessoal desenvolvido em equipe na FIAP, unindo design, desenvolvimento full stack e estratégia.",
-    role: "UX/UI · Mobile · Fases 1–3",
+    context: "Iniciativa própria, tocada em equipe durante a FIAP, unindo design, desenvolvimento full stack e estratégia.",
+    role: "UX/UI e mobile, da concepção à entrega",
     duration: "FIAP · Projeto em equipe",
     tools: ["Next.js 14", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "React Native"],
     link: "https://reuse-web-jhfm.vercel.app/",

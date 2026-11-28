@@ -77,6 +77,12 @@
 
     /* results */
     if (p.results && p.results.length) {
+      // "Resultados" so cabe quando os itens sao efeito. Quando sao entrega,
+      // o projeto define o proprio titulo em resultsTitle.
+      if (p.resultsTitle) {
+        var tr = el("pdResultsBlock").querySelector(".pd-block__title");
+        if (tr) { tr.removeAttribute("data-i18n"); tr.textContent = p.resultsTitle; }
+      }
       el("pdResults").innerHTML = p.results
         .map(function (r) {
           return '<div class="pd-result"><div class="pd-result__num">' + r.num + '</div><div class="pd-result__label">' + r.label + "</div></div>";
@@ -125,6 +131,9 @@
     }
 
     /* link */
+    // sem link o botao apontaria para "#", entao escondemos em vez de
+    // deixar um botao que nao leva a lugar nenhum
+    if (!p.link) { var semLink = el("pdLink"); if (semLink) semLink.hidden = true; }
     if (p.link) el("pdLink").href = p.link;
     var linkLabel = "Ver no Behance";
     if (p.linkLabel) linkLabel = p.linkLabel;
