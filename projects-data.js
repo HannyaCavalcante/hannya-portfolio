@@ -12,7 +12,7 @@ window.PROJECTS_DATA = [
     desc: "Os avisos do produto são silenciosos e se acumulam, e a rotina do dia acaba se organizando fora dele. Discovery com entrevistas, benchmark e priorização RICE. Estudo em andamento.",
     variant: "dark",
     cover: "assets/crm-cover.svg",
-    hideName: false,
+    hideName: true,
     year: "2026",
     role: "Discovery conduzido por mim, em mentoria de Product Design",
     duration: "Outubro de 2026 – em andamento",
