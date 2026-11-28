@@ -43,6 +43,114 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   }
 
+  function esc(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // Pecas de um case: cada uma existe porque a informacao nao cabe num
+  // paragrafo. Sao as mesmas da apresentacao do case do Itau.
+  function peca(sec) {
+    if (!sec.tipo) return "";
+
+    if (sec.tipo === "pontos") {
+      return '<ol class="pd-pontos">' + sec.itens.map(function (i, k) {
+        return '<li class="pd-ponto">' +
+          '<span class="pd-ponto__n">' + (k + 1) + "</span>" +
+          '<div class="pd-ponto__corpo">' +
+            '<p class="pd-ponto__texto">' + esc(i.texto) + "</p>" +
+            (i.voz ? '<blockquote class="pd-ponto__voz"><span>' + esc(i.voz) + "</span>" +
+              (i.autor ? '<cite>' + esc(i.autor) + "</cite>" : "") + "</blockquote>" : "") +
+          "</div></li>";
+      }).join("") + "</ol>";
+    }
+
+    if (sec.tipo === "diamante") {
+      return '<div class="pd-diamante">' + sec.fases.map(function (f, k) {
+        return '<div class="pd-fase' + (f.estado ? " pd-fase--" + f.estado : "") + '">' +
+          '<span class="pd-fase__losango" aria-hidden="true">' + (k + 1) + "</span>" +
+          '<h3 class="pd-fase__nome">' + esc(f.nome) + "</h3>" +
+          '<p class="pd-fase__sub">' + esc(f.sub) + "</p>" +
+          '<ul class="pd-fase__itens">' + (f.itens || []).map(function (t) {
+            return "<li>" + esc(t) + "</li>";
+          }).join("") + "</ul>" +
+        "</div>";
+      }).join("") + "</div>";
+    }
+
+    if (sec.tipo === "cards") {
+      return '<div class="pd-cards">' + sec.itens.map(function (i) {
+        return '<article class="pd-card">' +
+          '<h3 class="pd-card__titulo">' + esc(i.titulo) + "</h3>" +
+          '<p class="pd-card__texto">' + esc(i.texto) + "</p>" +
+          (i.selo ? '<span class="pd-card__selo">' + esc(i.selo) + "</span>" : "") +
+        "</article>";
+      }).join("") + "</div>";
+    }
+
+    if (sec.tipo === "metricas") {
+      return '<div class="pd-metricas">' + sec.itens.map(function (i) {
+        return '<div class="pd-metrica"><span class="pd-metrica__num">' + esc(i.num) +
+          '</span><span class="pd-metrica__label">' + esc(i.label) + "</span></div>";
+      }).join("") + "</div>";
+    }
+
+    if (sec.tipo === "paleta") {
+      return '<div class="pd-paleta">' +
+        '<ul class="pd-paleta__cores">' + sec.cores.map(function (c) {
+          return '<li><span style="background:' + c + '"></span><code>' + esc(c) + "</code></li>";
+        }).join("") + "</ul>" +
+        (sec.tipografia ? '<div class="pd-paleta__tipo"><strong>' + esc(sec.tipografia.nome) +
+          "</strong><span>" + esc(sec.tipografia.nota) + "</span></div>" : "") +
+      "</div>";
+    }
+
+    if (sec.tipo === "persona") {
+      return '<div class="pd-persona">' +
+        '<div class="pd-persona__ficha">' +
+          '<h3 class="pd-persona__nome">' + esc(sec.nome) + "</h3>" +
+          '<p class="pd-persona__frase">' + esc(sec.frase) + "</p>" +
+          '<dl><dt>Idade</dt><dd>' + esc(sec.idade) + "</dd>" +
+          "<dt>Perfil</dt><dd>" + esc(sec.perfil) + "</dd></dl>" +
+          '<ul class="pd-persona__tags">' + sec.tags.map(function (t) {
+            return "<li>" + esc(t) + "</li>";
+          }).join("") + "</ul>" +
+        "</div>" +
+        '<div class="pd-persona__colunas">' +
+          ["necessidades", "dores"].map(function (chave) {
+            var bloco = sec[chave];
+            if (!bloco) return "";
+            return '<div class="pd-persona__bloco"><h4>' + esc(bloco.titulo) + "</h4><ul>" +
+              bloco.itens.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+              "</ul></div>";
+          }).join("") +
+          (sec.jornada ? '<div class="pd-persona__jornada"><h4>' + esc(sec.jornada.titulo) + "</h4><ol>" +
+            sec.jornada.etapas.map(function (e) {
+              return "<li><strong>" + esc(e.acao) + "</strong><em>" + esc(e.emocao) + "</em><span>" + esc(e.nota) + "</span></li>";
+            }).join("") + "</ol></div>" : "") +
+        "</div>" +
+      "</div>";
+    }
+
+    if (sec.tipo === "imagem") {
+      return '<figure class="pd-figura">' +
+        '<button class="pd-shot__zoom" type="button" data-src="' + sec.src + '" data-cap="' +
+          esc(sec.caption || "").replace(/"/g, "&quot;") + '" data-alt="' + esc(sec.alt).replace(/"/g, "&quot;") +
+          '" aria-label="Ampliar imagem" data-cursor data-cursor-label="Ampliar">' +
+        '<img src="' + sec.src + '" alt="' + esc(sec.alt) + '" loading="lazy" />' +
+        "</button>" +
+        (sec.caption ? '<figcaption>' + esc(sec.caption) + "</figcaption>" : "") +
+      "</figure>";
+    }
+
+    if (sec.tipo === "tags") {
+      return '<ul class="pd-tags">' + sec.itens.map(function (t) {
+        return "<li>" + esc(t) + "</li>";
+      }).join("") + "</ul>";
+    }
+
+    return "";
+  }
+
   function fillProject(p, index) {
     document.title = p.name + " — Hannya Cavalcante";
     // a mesma descricao em todos os cases e o que aparecia ao compartilhar
@@ -52,9 +160,14 @@
     el("pdCategory").textContent = p.category || "Projeto";
     el("pdTitle").textContent = p.name;
     el("pdDesc").textContent = p.desc || "";
-    el("pdOverview").textContent = p.overview || p.desc || "";
+    el("pdOverview").textContent = p.overview || "";
     el("pdChallenge").textContent = p.challenge || "";
     el("pdSolution").textContent = p.solution || "";
+    [["pdOverviewBlock", p.overview], ["pdChallengeBlock", p.challenge], ["pdSolutionBlock", p.solution]]
+      .forEach(function (par) {
+        var b = el(par[0]);
+        if (b) b.hidden = !par[1];
+      });
     blockTitle("pdOverviewBlock", p.overviewTitle);
     blockTitle("pdChallengeBlock", p.challengeTitle);
     blockTitle("pdSolutionBlock", p.solutionTitle);
@@ -179,7 +292,7 @@
           var corpo = sec.texto
             ? '<p class="pd-block__text">' + sec.texto + "</p>"
             : "";
-          if (sec.itens && sec.itens.length) {
+          if (!sec.tipo && sec.itens && sec.itens.length) {
             corpo += '<ul class="pd-list">' +
               sec.itens.map(function (i) {
                 return "<li>" + (i.forte ? "<strong>" + i.forte + "</strong> " : "") + i.texto + "</li>";
@@ -205,8 +318,12 @@
               }).join("") +
               "</div>";
           }
-          return '<section class="pd-block reveal">' +
-            '<h2 class="pd-block__title">' + sec.titulo + "</h2>" + corpo +
+          corpo += peca(sec);
+          var largo = sec.tipo && /diamante|mockup|imagem|wireframe/.test(sec.tipo);
+          return '<section class="pd-block' + (largo ? " pd-block--wide" : "") + ' reveal">' +
+            '<h2 class="pd-block__title">' + sec.titulo + "</h2>" +
+            (sec.chamada ? '<p class="pd-chamada-sec">' + sec.chamada + "</p>" : "") +
+            corpo +
             "</section>";
         })
         .join("");
@@ -242,6 +359,7 @@
         .join("");
       ligarLupa();
     }
+    ligarLupa();
 
     /* team */
     if (p.team && p.team.length) {

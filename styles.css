@@ -2524,6 +2524,287 @@ html[data-lang="en"] .pd-langnote { display: block; }
 }
 
 
+
+/* ============================================================
+   PEÇAS DE CASE
+   Reproduzem a estrutura da apresentação do case do Itaú: chamada,
+   pontos de fricção com a fala do usuário, Double Diamond, persona,
+   cards de solução, paleta, métricas e figuras.
+   ============================================================ */
+.pd-chamada-sec {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-sub);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-900);
+  max-width: 24ch;
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.pd-block--wide .pd-chamada-sec { max-width: 32ch; }
+
+/* Pontos de fricção */
+.pd-pontos { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 32px; }
+.pd-ponto { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; }
+.pd-ponto__n {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-900);
+}
+.pd-ponto__texto {
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--text-900);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.pd-ponto__voz {
+  margin: 12px 0 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--text-700);
+  max-width: 52ch;
+}
+.pd-ponto__voz span::before { content: "\201C"; }
+.pd-ponto__voz span::after { content: "\201D"; }
+.pd-ponto__voz cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-400);
+}
+
+/* Double Diamond */
+.pd-diamante {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px 32px;
+  margin-top: 40px;
+}
+.pd-fase { position: relative; }
+/* O losango gira, o numero nao: a forma fica num pseudo-elemento atras. */
+.pd-fase__losango {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  font-variant-numeric: tabular-nums;
+  isolation: isolate;
+}
+.pd-fase__losango::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--primary-strong);
+  transform: rotate(45deg);
+}
+.pd-fase--proxima .pd-fase__losango { color: var(--text-400); }
+.pd-fase--proxima .pd-fase__losango::before { background: transparent; border: 1px solid var(--hairline); }
+.pd-fase__nome {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-900);
+  margin: 0;
+}
+.pd-fase__sub {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--brand-ink);
+  margin: 6px 0 16px;
+}
+.pd-fase__itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pd-fase__itens li {
+  position: relative;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-700);
+  text-wrap: pretty;
+}
+
+/* Cards de solução */
+.pd-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px 48px;
+  margin-top: 32px;
+}
+.pd-card { padding-top: 20px; border-top: 1px solid var(--hairline); }
+.pd-card__titulo {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-base);
+  line-height: 1.25;
+  color: var(--text-900);
+  margin: 0 0 10px;
+}
+.pd-card__texto {
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  color: var(--text-700);
+  margin: 0;
+  text-wrap: pretty;
+}
+.pd-card__selo {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+.pd-card__selo::before { content: "\2713\00a0"; }
+
+/* Métricas */
+.pd-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 32px 24px;
+  margin-top: 32px;
+}
+.pd-metrica { padding-top: 20px; border-top: 1px solid var(--hairline); }
+.pd-metrica__num {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-900);
+}
+.pd-metrica__label {
+  display: block;
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-600);
+}
+
+/* Paleta */
+.pd-paleta { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 48px; margin-top: 28px; }
+.pd-paleta__cores { list-style: none; display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; }
+.pd-paleta__cores li { display: grid; gap: 10px; justify-items: center; }
+.pd-paleta__cores span { width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--hairline); }
+.pd-paleta__cores code {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--text-600);
+}
+.pd-paleta__tipo { display: grid; gap: 4px; }
+.pd-paleta__tipo strong { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-lg); color: var(--text-900); }
+.pd-paleta__tipo span { font-family: var(--font-body); font-size: var(--fs-sm); color: var(--text-600); }
+
+/* Persona */
+.pd-persona { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 48px; margin-top: 32px; }
+.pd-persona__nome { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-lg); color: var(--text-900); margin: 0; }
+.pd-persona__frase { font-family: var(--font-body); font-style: italic; font-size: var(--fs-md); line-height: 1.5; color: var(--text-700); margin: 8px 0 24px; }
+.pd-persona__ficha dl { margin: 0; display: grid; gap: 16px; }
+.pd-persona__ficha dt {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-400);
+}
+.pd-persona__ficha dd { margin: 6px 0 0; font-family: var(--font-body); font-size: var(--fs-md); line-height: 1.5; color: var(--text-900); }
+.pd-persona__tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 24px 0 0; padding: 0; }
+.pd-persona__tags li {
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-700);
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.pd-persona__colunas { display: grid; gap: 36px; }
+.pd-persona__bloco h4, .pd-persona__jornada h4 {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-400);
+  margin: 0 0 14px;
+}
+.pd-persona__bloco ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pd-persona__bloco li {
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+  color: var(--text-800);
+}
+.pd-persona__jornada ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 20px; }
+.pd-persona__jornada li { padding-top: 12px; border-top: 1px solid var(--hairline); display: grid; gap: 6px; }
+.pd-persona__jornada strong { font-family: var(--font-body); font-weight: 700; font-size: var(--fs-md); color: var(--text-900); }
+.pd-persona__jornada em { font-family: var(--font-ui); font-style: normal; font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-ink); }
+.pd-persona__jornada span { font-family: var(--font-body); font-size: var(--fs-sm); line-height: 1.45; color: var(--text-600); }
+
+/* Figura de largura inteira */
+.pd-figura { margin: 32px 0 0; }
+.pd-figura .pd-shot__zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.pd-figura img { width: 100%; display: block; border-radius: var(--radius-card); border: 1px solid var(--hairline); }
+.pd-figura figcaption {
+  margin-top: 16px;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  color: var(--text-600);
+  max-width: 60ch;
+}
+
+/* Tags de ferramentas */
+.pd-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 12px; margin: 28px 0 0; padding: 0; }
+.pd-tags li {
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  color: var(--text-700);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+@media (max-width: 900px) {
+  .pd-persona { grid-template-columns: 1fr; gap: 36px; }
+  .pd-paleta { gap: 32px; }
+}
 /* ============================================================
    RÉGUA DE ETAPAS, DESTAQUE E PARES
    Construídos com fio, tipo e espaço. Sem caixa tingida e sem barra
