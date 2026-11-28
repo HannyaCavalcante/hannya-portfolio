@@ -19,7 +19,7 @@
     // navegador ja pintou.
     if (track.children.length) return;
     track.innerHTML = PROJECTS.map(function (p) {
-      const cls = "project" + (p.variant === "light" ? " project--light" : "") + (p.soon ? " project--soon" : "") + (p.logo ? " project--has-logo" : "");
+      const cls = "project" + (p.variant === "light" ? " project--light" : "") + (p.soon ? " project--soon" : "") + (p.logo ? " project--has-logo" : "") + (p.featured ? " project--featured" : "");
       let bg = "";
       if (p.variant === "image") {
         bg =

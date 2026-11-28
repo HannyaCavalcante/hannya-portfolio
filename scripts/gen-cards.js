@@ -32,7 +32,8 @@ const cards = P.map(p => {
   const cls = "project"
     + (p.variant === "light" ? " project--light" : "")
     + (p.soon ? " project--soon" : "")
-    + (p.logo ? " project--has-logo" : "");
+    + (p.logo ? " project--has-logo" : "")
+    + (p.featured ? " project--featured" : "");
 
   let bg = "";
   if (p.variant === "image") bg = '<div class="project__bg" style="background-image:url(' + p.image + ')"></div><div class="project__scrim"></div>';

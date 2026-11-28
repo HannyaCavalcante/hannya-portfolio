@@ -23,6 +23,7 @@
   <div class="nav__links" id="navLinks">
     <a class="nav__link" href="index.html#home" data-link>Home</a>
     <a class="nav__link" href="index.html#servicos" data-link data-i18n="nav.services">Serviços</a>
+    <a class="nav__link" href="index.html#sobre" data-link data-i18n="nav.about">Sobre mim</a>
     <a class="nav__logo" href="index.html#home" aria-label="Hannya Cavalcante">HC</a>
     <a class="nav__link" href="index.html#projetos" data-link data-i18n="nav.projects">Projetos</a>
     <a class="nav__link" href="processo.html" data-i18n="nav.process">Processo</a>
@@ -94,29 +95,29 @@
 
     <!-- BODY -->
     <div class="pd-body container">
-      <section class="pd-block reveal">
+      <section class="pd-block reveal" id="pdOverviewBlock">
         <h2 class="pd-block__title" data-i18n="pd.overview">Visão geral</h2>
         <p class="pd-block__text" id="pdOverview"></p>
       </section>
 
-      <section class="pd-block reveal">
+      <section class="pd-block reveal" id="pdChallengeBlock">
         <h2 class="pd-block__title" data-i18n="pd.challenge">O desafio</h2>
         <p class="pd-block__text" id="pdChallenge"></p>
       </section>
 
-      <section class="pd-block reveal">
+      <section class="pd-block reveal" id="pdSolutionBlock">
         <h2 class="pd-block__title" data-i18n="pd.solution">A solução</h2>
         <p class="pd-block__text" id="pdSolution"></p>
-      </section>
-
-      <section class="pd-block reveal" id="pdResultsBlock">
-        <h2 class="pd-block__title" data-i18n="pd.results">Resultados</h2>
-        <div class="pd-results" id="pdResults"></div>
       </section>
 
       <section class="pd-block reveal" id="pdGalleryBlock" hidden>
         <h2 class="pd-block__title" data-i18n="pd.gallery">Telas do projeto</h2>
         <div class="pd-gallery" id="pdGallery"></div>
+      </section>
+
+      <section class="pd-block reveal" id="pdResultsBlock">
+        <h2 class="pd-block__title" data-i18n="pd.results">Resultados</h2>
+        <div class="pd-results" id="pdResults"></div>
       </section>
 
       <section class="pd-block reveal" id="pdTeamBlock" hidden>

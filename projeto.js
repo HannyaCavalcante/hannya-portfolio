@@ -14,6 +14,17 @@
 
   function el(id) { return document.getElementById(id); }
 
+  // Cada case segue a mesma estrutura, mas o nome de cada bloco muda com o
+  // tipo de trabalho: num discovery o terceiro bloco e uma decisao, nao uma
+  // solucao entregue. Quando o projeto nao define um titulo proprio, fica a
+  // traducao padrao do data-i18n.
+  function blockTitle(blockId, text) {
+    if (!text) return;
+    var b = el(blockId);
+    var h = b && b.querySelector(".pd-block__title");
+    if (h) { h.removeAttribute("data-i18n"); h.textContent = text; }
+  }
+
   function fillProject(p, index) {
     document.title = p.name + " — Hannya Cavalcante";
 
@@ -23,6 +34,9 @@
     el("pdOverview").textContent = p.overview || p.desc || "";
     el("pdChallenge").textContent = p.challenge || "";
     el("pdSolution").textContent = p.solution || "";
+    blockTitle("pdOverviewBlock", p.overviewTitle);
+    blockTitle("pdChallengeBlock", p.challengeTitle);
+    blockTitle("pdSolutionBlock", p.solutionTitle);
 
     /* nota de contexto */
     if (p.context) {
@@ -79,10 +93,7 @@
     if (p.results && p.results.length) {
       // "Resultados" so cabe quando os itens sao efeito. Quando sao entrega,
       // o projeto define o proprio titulo em resultsTitle.
-      if (p.resultsTitle) {
-        var tr = el("pdResultsBlock").querySelector(".pd-block__title");
-        if (tr) { tr.removeAttribute("data-i18n"); tr.textContent = p.resultsTitle; }
-      }
+      blockTitle("pdResultsBlock", p.resultsTitle);
       el("pdResults").innerHTML = p.results
         .map(function (r) {
           return '<div class="pd-result"><div class="pd-result__num">' + r.num + '</div><div class="pd-result__label">' + r.label + "</div></div>";
@@ -102,13 +113,14 @@
     if (p.gallery && p.gallery.length) {
       el("pdGalleryBlock").hidden = false;
       // titulo proprio quando a galeria nao e de telas do projeto
-      if (p.galleryTitle) {
-        var tg = el("pdGalleryBlock").querySelector(".pd-block__title");
-        if (tg) { tg.removeAttribute("data-i18n"); tg.textContent = p.galleryTitle; }
-      }
+      blockTitle("pdGalleryBlock", p.galleryTitle);
       el("pdGallery").innerHTML = p.gallery
-        .map(function (src) {
-          return '<figure class="pd-shot"><img src="' + src + '" alt="' + p.name + '" loading="lazy" /></figure>';
+        .map(function (g) {
+          var img = typeof g === "string" ? { src: g } : g;
+          var alt = img.alt || p.name;
+          return '<figure class="pd-shot"><img src="' + img.src + '" alt="' + alt + '" loading="lazy" />' +
+            (img.caption ? '<figcaption class="pd-shot__cap">' + img.caption + "</figcaption>" : "") +
+            "</figure>";
         })
         .join("");
     }
@@ -298,6 +310,11 @@
     const idx = DATA.findIndex(function (p) { return p.id === id; });
     if (idx === -1) { showError(); return; }
     fillProject(DATA[idx], idx);
-    window.scrollTo(0, 0);
+    // A pagina Processo linka direto para um bloco do case. O conteudo so
+    // existe depois do fillProject, entao o salto tem que vir aqui, e nao
+    // no carregamento.
+    var alvo = location.hash ? document.querySelector(location.hash) : null;
+    if (alvo) alvo.scrollIntoView();
+    else window.scrollTo(0, 0);
   });
 })();

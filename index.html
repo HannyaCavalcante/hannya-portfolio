@@ -88,27 +88,19 @@
     <span class="hero__badge reveal" data-i18n="hero.badge">Olá!</span>
     <h1 class="hero__title reveal" data-delay="1" style="font-weight: 900" data-i18n-html="hero.title">Eu sou Hannya,<br /><span class="br-accent">Product Designer</span></h1>
 
-    <!-- botões visíveis apenas no mobile, abaixo do título -->
-    <div class="hero__cta-mobile">
-      <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor style="font-size: 17px; padding: 13px 26px;" data-i18n="hero.cta">Entre em contato</a>
-      <a class="hero__cta-ghost hero__cta-ghost--mobile" href="#contato" data-link data-cursor data-i18n="hero.cta2">Vamos conversar</a>
+    <aside class="hero__aside reveal" data-delay="2">
+      <p class="hero__quote" data-i18n="hero.quote">Desenho produto para CRM SaaS B2B: transformo o processo comercial de cada empresa em fluxos que as pessoas usam todos os dias. Formada em Web Design, converso com engenharia na língua de quem implementa.</p>
+    </aside>
+
+    <div class="hero__cta hero__cta--flow">
+      <a class="btn-pill" href="#projetos" data-link data-cursor data-i18n="hero.cta">Ver projetos</a>
+      <a class="hero__cta-ghost" href="mailto:hannyacavalcante@hotmail.com" data-cursor data-i18n="hero.cta2">Entre em contato</a>
     </div>
 
     <div class="hero__stage">
-      <aside class="hero__aside reveal" data-delay="2">
-        <div class="hero__quote-mark">&#10078;</div>
-        <p class="hero__quote" data-i18n="hero.quote">Product Designer em CRM SaaS B2B. Traduzo processo de negócio em produto que as pessoas usam todo dia, com passagem por mais de 30 segmentos de mercado.</p>
-      </aside>
-
       <div class="hero__photo-wrap reveal" data-delay="1">
         <div class="hero__blob"></div>
         <img class="hero__photo" src="assets/hannya-hero.png" alt="Hannya Cavalcante" width="1224" height="817" fetchpriority="high" />
-        <div class="hero__cta">
-          <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor style="font-size: 17px; padding: 13px 26px;" data-i18n="hero.cta">
-            Entre em contato
-          </a>
-          <a class="hero__cta-ghost" href="#contato" data-link data-cursor data-i18n="hero.cta2">Vamos conversar</a>
-        </div>
       </div>
 
       <aside class="hero__aside hero__aside--right reveal" data-delay="2">
@@ -122,41 +114,29 @@
   <section class="services section-pad container" id="servicos" data-screen-label="Serviços">
     <div class="services__head">
       <h2 class="services__title reveal reveal--left" data-i18n="services.title">Como eu trabalho</h2>
-      <p class="services__desc reveal reveal--right" data-delay="1" data-i18n="services.desc">Criação de interfaces digitais centradas no usuário, focando em usabilidade, arquitetura de informação e prototipação de alta fidelidade, modernas e responsivas utilizando HTML, CSS e JavaScript, garantindo que o design seja fiel à implementação.</p>
+      <p class="services__desc reveal reveal--right" data-delay="1" data-i18n="services.desc">Do problema ao handoff, com o mesmo cuidado em cada etapa.</p>
     </div>
 
     <div class="services__grid">
       <article class="service-card reveal reveal--zoom">
-        <h3 class="service-card__title" data-i18n="services.c1">Produto de ponta a ponta</h3>
+        <span class="service-card__step" aria-hidden="true">01</span>
+        <h3 class="service-card__title" data-i18n="services.c1">Discovery</h3>
         <div class="service-card__rule"></div>
-        <div class="service-card__media service-card__media--banner" style="background:#0E0E0E">
-          <img class="service-card__banner" src="assets/reuse-logo.svg" alt="Banner ReUse - Web Design" width="300" height="71" loading="lazy" />
-          <a class="service-card__arrow" href="https://reuse-web-jhfm.vercel.app/" target="_blank" rel="noopener" data-cursor aria-label="Acessar projeto ReUse">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
+        <p class="service-card__text" data-i18n="services.c1-text">Entrevistas, benchmark e leitura de dados de uso para achar o problema certo antes de desenhar.</p>
       </article>
 
       <article class="service-card reveal reveal--zoom" data-delay="1">
-        <h3 class="service-card__title" data-i18n="services.c2">Discovery e pesquisa</h3>
+        <span class="service-card__step" aria-hidden="true">02</span>
+        <h3 class="service-card__title" data-i18n="services.c2">UX/UI e prototipação</h3>
         <div class="service-card__rule"></div>
-        <div class="service-card__media service-card__media--banner" style="background:#F2F4F7">
-          <img class="service-card__banner service-card__banner--cover" src="assets/thumb-itau.jpg" alt="Banner Projeto Itaú - UI/UX Design" width="1600" height="839" loading="lazy" />
-          <a class="service-card__arrow" href="https://www.behance.net/hannyacavalcante" target="_blank" rel="noopener" data-cursor aria-label="Ver no Behance">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
+        <p class="service-card__text" data-i18n="services.c2-text">Fluxos, arquitetura de informação e protótipos navegáveis no Figma.</p>
       </article>
 
       <article class="service-card reveal reveal--zoom" data-delay="2">
-        <h3 class="service-card__title" data-i18n="services.c3">Interface e Design System</h3>
+        <span class="service-card__step" aria-hidden="true">03</span>
+        <h3 class="service-card__title" data-i18n="services.c3">Design System e handoff</h3>
         <div class="service-card__rule"></div>
-        <div class="service-card__media service-card__media--banner" style="background:#5B1E92">
-          <img class="service-card__banner service-card__banner--cover" src="assets/flui-banner.svg" alt="Banner Flui - Landing Page" width="1440" height="1024" loading="lazy" />
-          <a class="service-card__arrow" href="https://flui-charge.vercel.app/" target="_blank" rel="noopener" data-cursor aria-label="Acessar protótipo Flui">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </a>
-        </div>
+        <p class="service-card__text" data-i18n="services.c3-text">Componentes documentados, estados especificados e revisão visual depois da implementação.</p>
       </article>
     </div>
   </section>
@@ -166,11 +146,11 @@
     <h2 class="about__title reveal" data-i18n="about.title">Sobre mim</h2>
 
     <div class="about__intro">
-      <p class="about__text reveal" data-delay="1" data-i18n="about.p1">Comecei no design gr&aacute;fico, onde a primeira li&ccedil;&atilde;o &eacute; que hierarquia n&atilde;o &eacute; acidente: o que a pessoa v&ecirc; primeiro foi algu&eacute;m que decidiu. Fui para UX/UI quando percebi que a mesma pergunta valia para fluxo, e n&atilde;o s&oacute; para p&aacute;gina. Hoje trabalho com produto em CRM B2B, onde cada decis&atilde;o de design encosta em processo comercial de empresa que precisa operar no dia seguinte.</p>
+      <p class="about__text reveal" data-delay="1" data-i18n="about.p1">Comecei no design gr&aacute;fico, onde a primeira li&ccedil;&atilde;o &eacute; que hierarquia n&atilde;o &eacute; acidente: o que a pessoa v&ecirc; primeiro foi algu&eacute;m que decidiu. Fui para UX/UI quando percebi que a mesma pergunta valia para fluxo, e n&atilde;o s&oacute; para p&aacute;gina. Hoje trabalho com produto em CRM B2B, onde cada decis&atilde;o de design afeta o processo comercial de uma empresa que precisa continuar vendendo no dia seguinte.</p>
       <p class="about__text reveal" data-delay="2" data-i18n="about.p2">A gradua&ccedil;&atilde;o em Tecnologia em Web Design pela FIAP entrou no meio disso por um motivo pr&aacute;tico: encurtar a dist&acirc;ncia entre o que eu desenho e o que chega em produ&ccedil;&atilde;o. Conversar com engenharia no vocabul&aacute;rio de quem implementa faz menos coisa se perder no caminho.</p>
     </div>
 
-    <h3 class="about__sub reveal" data-i18n="about.value-title">Como eu entrego valor?</h3>
+    <h3 class="about__sub reveal" data-i18n="about.value-title">Como eu penso</h3>
     <div class="value-grid">
       <article class="value-card reveal">
         <h4 class="value-card__title" data-i18n="about.v1-title">Traduzo processo de neg&oacute;cio em produto</h4>
@@ -199,13 +179,13 @@
       <div class="timeline__row">
         <div class="role-head">
           <div class="role-title" data-i18n-html="exp.role-impl">UX Analista de<br />Implementa&ccedil;&atilde;o</div>
-          <p class="role-company"><span data-i18n="exp.co1">Ploomes &middot; Grupo Sankhya</span><span class="role-sep">&middot;</span><span data-i18n="exp.dt1">out/2026 &ndash; atual</span></p>
+          <p class="role-company"><span data-i18n="exp.co1">Ploomes &middot; Grupo Sankhya</span><span class="role-sep">&middot;</span><span data-i18n="exp.dt1">out/2026 &ndash; atual</span><span class="role-now" data-i18n="exp.now">Atual</span></p>
         </div>
         <div class="timeline__rail">
-          <div class="rail-node reveal"><span></span></div>
+          <div class="rail-node is-now reveal"><span></span></div>
         </div>
         <div class="role-body">
-          <p class="focus-text" data-i18n="exp.focus-impl">Foco: Configuração da plataforma Ploomes para clientes B2B, estruturando campos, documentos e regras de negócio. Mapeio fluxos de trabalho e traduzo a necessidade do cliente em solução funcional no produto, em interface com PMs e squads de implementação.</p>
+          <p class="focus-text" data-i18n="exp.focus-impl">Configuro a plataforma para clientes B2B, traduzindo o processo comercial de cada empresa em campos, documentos e regras de negócio. Mapeio os fluxos de trabalho e trabalho junto de PMs e squads de implementação.</p>
           <div class="role-tags">
             <span class="role-tag" data-i18n="exp.t1a">Configuração de CRM</span>
             <span class="role-tag" data-i18n="exp.t1b">Mapeamento de fluxos</span>
@@ -226,7 +206,7 @@
           <div class="rail-node reveal" data-delay="1"><span></span></div>
         </div>
         <div class="role-body" data-delay="1">
-          <p class="focus-text" data-i18n="exp.focus1">Foco: Design de interfaces e prototipagem no Figma para a plataforma CRM SaaS B2B, transcrevendo processos manuais para fluxos centralizados. Handoff via Dev Mode com revisão visual pós-implementação e evolução de componentes no Design System interno.</p>
+          <p class="focus-text" data-i18n="exp.focus1">Desenhei e prototipei no Figma fluxos que substituíram processos manuais dos clientes num CRM SaaS B2B. Fiz o handoff via Dev Mode, a revisão visual pós-implementação e a evolução de componentes do Design System interno.</p>
           <div class="role-tags">
             <span class="role-tag" data-i18n="exp.t2a">Prototipagem</span>
             <span class="role-tag" data-i18n="exp.t2b">Handoff (Dev Mode)</span>
@@ -242,10 +222,10 @@
           <p class="role-company"><span data-i18n="exp.co3">Ge-Commerce</span><span class="role-sep">&middot;</span><span data-i18n="exp.dt3">mai/2024 &ndash; jan/2025</span></p>
         </div>
         <div class="timeline__rail">
-          <div class="rail-node is-dark reveal" data-delay="2"><span></span></div>
+          <div class="rail-node reveal" data-delay="2"><span></span></div>
         </div>
         <div class="role-body" data-delay="2">
-          <p class="focus-text" data-i18n="exp.focus2">Foco: Design de interfaces de e-commerce para múltiplos segmentos de mercado, com foco em conversão e experiência do usuário, em layouts responsivos mobile-first com especificação técnica para os desenvolvedores.</p>
+          <p class="focus-text" data-i18n="exp.focus2">Desenhei interfaces de e-commerce para segmentos diferentes, buscando conversão sem custo de usabilidade, em layouts responsivos mobile-first com especificação técnica para os desenvolvedores.</p>
           <div class="role-tags">
             <span class="role-tag" data-i18n="exp.t3a">E-commerce</span>
             <span class="role-tag" data-i18n="exp.t3b">Conversão</span>
@@ -264,7 +244,7 @@
           <div class="rail-node reveal" data-delay="3"><span></span></div>
         </div>
         <div class="role-body" data-delay="3">
-          <p class="focus-text" data-i18n="exp.focus3">Foco: Peças editoriais, identidade visual e materiais digitais para publicação de negócios, incluindo materiais de evento, com gestão de entregas e adaptação de conteúdo para web, redes sociais e impresso.</p>
+          <p class="focus-text" data-i18n="exp.focus3">Produzi peças editoriais, identidade visual e materiais digitais para uma publicação de negócios, incluindo materiais de evento, adaptando o mesmo conteúdo para web, redes sociais e impresso.</p>
           <div class="role-tags">
             <span class="role-tag" data-i18n="exp.t4a">Editorial</span>
             <span class="role-tag" data-i18n="exp.t4b">Identidade visual</span>
@@ -282,8 +262,8 @@
         <img src="assets/hannya-about.png" alt="Hannya Cavalcante" width="844" height="840" loading="lazy" />
       </div>
       <div class="reveal reveal--right" data-delay="1">
-        <h2 class="impact__title" data-i18n="impact.title">Vamos falar sobre impacto e experiência?</h2>
-        <p class="impact__text" data-i18n="impact.text">Com uma base sólida em Design Gráfico e especialização em UX/UI pela EBAC, trago um olhar equilibrado entre estética e funcionalidade. Formada em Tecnologia em Web Design pela FIAP, trabalho na fronteira entre design e desenvolvimento, o que encurta a distância entre o que desenho e o que chega em produção. Meu foco é resolver problemas reais através da empatia, acessibilidade e visão estratégica.</p>
+        <h2 class="impact__title" data-i18n="impact.title">Vamos conversar?</h2>
+        <p class="impact__text" data-i18n="impact.text">Estou aberta a oportunidades de Product Design em produtos B2B, onde a decisão de design encosta no processo de quem usa a ferramenta para trabalhar. Se o seu time tem um problema desses, me chama.</p>
         <div class="impact__stats">
           <div class="stat">
             <div class="stat__num"><span data-count="6" data-suffix=" Anos" data-i18n-suffix="impact.stat1-sfx">6 Anos</span></div>
@@ -307,27 +287,11 @@
          Gerados a partir de projects-data.js com a mesma marcacao de
          buildProjects(). Ao adicionar um projeto, atualize os dois lugares. -->
     <div id="projectTrack" class="proj-grid reveal" data-delay="1">
-        <a class="project" href="projeto.html?id=notificacoes-crm" data-cursor data-cursor-label="Ver projeto" aria-label="Notificações em CRM B2B (Case)">
+        <a class="project project--featured" href="projeto.html?id=notificacoes-crm" data-cursor data-cursor-label="Ver projeto" aria-label="Notificações em CRM B2B">
           <div class="project__bg" style="background-image:url(assets/crm-cover.svg)"></div><div class="project__scrim"></div>
           <div class="project__top"><div class="project__pills"><span class="project__pill">CRM B2B</span><span class="project__pill project__pill--wip">Em andamento</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
           <div>
-            <p class="project__desc">Os avisos do produto são silenciosos e se acumulam, e a rotina do dia acaba se organizando fora dele. Discovery com entrevistas, benchmark e priorização RICE. Estudo em andamento.</p>
-          </div>
-        </a>
-
-        <a class="project" href="projeto.html?id=itau" data-cursor data-cursor-label="Ver projeto" aria-label="Redesign de Onboarding · Itaú">
-          <div class="project__bg" style="background-image:url(assets/thumb-itau.jpg)"></div><div class="project__scrim"></div>
-          <div class="project__top"><div class="project__pills"><span class="project__pill">Banco</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-          <div>
-            <p class="project__desc">Redesenho do onboarding do app do Itaú conduzido pelo Double Diamond, com pesquisa, teste com usuários reais e acessibilidade como critério de aprovação. Resultado: 30% menos etapas no fluxo.</p>
-          </div>
-        </a>
-
-        <a class="project" href="projeto.html?id=tasker" data-cursor data-cursor-label="Ver projeto" aria-label="Tasker">
-          <div class="project__bg" style="background-image:url(assets/tasker-cover.webp)"></div><div class="project__scrim"></div>
-          <div class="project__top"><div class="project__pills"><span class="project__pill">Produtividade</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
-          <div>
-            <p class="project__desc">Aplicativo com interações gamificadas criado para ajudar jovens com dificuldades de concentração a organizarem tarefas, desenvolverem hábitos e aumentarem a produtividade no dia a dia.</p>
+            <p class="project__desc">Os avisos do produto se acumulam sem ninguém ver, e as pessoas passam a organizar o dia fora dele. Este discovery investigou por quê.</p>
           </div>
         </a>
 
@@ -336,7 +300,23 @@
           <div class="project__top"><div class="project__pills"><span class="project__pill">Economia circular</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
           <div>
             <img class="project__logo" src="assets/reuse-logo.svg" alt="Reuse App" />
-            <p class="project__desc">Plataforma digital colaborativa de economia circular: um marketplace onde pessoas vendem, trocam e doam produtos usados, incentivando o consumo consciente e a sustentabilidade urbana.</p>
+            <p class="project__desc">Marketplace de economia circular onde as pessoas vendem, trocam e doam itens usados. Desenhei a experiência e ajudei a colocá-la no ar.</p>
+          </div>
+        </a>
+
+        <a class="project" href="projeto.html?id=itau" data-cursor data-cursor-label="Ver projeto" aria-label="Redesign do app Itaú: home e fluxos principais">
+          <div class="project__bg" style="background-image:url(assets/itau-cover.svg)"></div><div class="project__scrim"></div>
+          <div class="project__top"><div class="project__pills"><span class="project__pill">Banco</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+          <div>
+            <p class="project__desc">Redesenho da home e dos fluxos mais usados do app do Itaú, conduzido pelo Double Diamond, com pesquisa, teste de usabilidade e acessibilidade como critério de aprovação.</p>
+          </div>
+        </a>
+
+        <a class="project" href="projeto.html?id=tasker" data-cursor data-cursor-label="Ver projeto" aria-label="Tasker">
+          <div class="project__bg" style="background-image:url(assets/tasker-cover.webp)"></div><div class="project__scrim"></div>
+          <div class="project__top"><div class="project__pills"><span class="project__pill">Produtividade</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
+          <div>
+            <p class="project__desc">Aplicativo de tarefas gamificado para jovens com dificuldade de manter o foco. O desafio era manter o engajamento sem criar mais ansiedade.</p>
           </div>
         </a>
 
@@ -344,17 +324,9 @@
           <div class="project__bg" style="background-image:url(assets/service-1.png)"></div><div class="project__scrim"></div>
           <div class="project__top"><div class="project__pills"><span class="project__pill">Causa animal</span></div><span class="project__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div>
           <div>
-            <p class="project__desc">Projeto voltado à causa animal, com foco em criar uma experiência digital acolhedora e intuitiva para incentivar adoções, doações e conexão entre pessoas e animais resgatados.</p>
+            <p class="project__desc">Plataforma que conecta ONGs e protetores independentes a quem quer adotar ou doar, transformando um processo burocrático em uma jornada curta e confiável.</p>
           </div>
         </a>
-    </div>
-
-    <div class="chips reveal">
-      <span class="chip">UX/UI Design</span>
-      <span class="chip">Web Design</span>
-      <span class="chip">Front-End</span>
-      <span class="chip">CRM Strategy</span>
-      <span class="chip" data-i18n="chip.proto">Prototipagem</span>
     </div>
   </section>
 
@@ -365,15 +337,12 @@
 
   <!-- ============ CONTATO ============ -->
   <section class="contact section-pad container" id="contato" data-screen-label="Contato">
-    <h2 class="contact__title reveal" data-i18n="contact.title">Tem uma ideia de projeto inovador? Vamos conversar.</h2>
-    <form class="contact__form reveal" data-delay="1" id="contactForm">
-      <span class="contact__icon">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.5L4.5 7.2v.3L12 13l7.5-5.5v-.3L12 12.5z"/></svg>
-      </span>
-      <input class="contact__input" type="email" id="contactEmail" placeholder="Digite seu e-mail para iniciar a conversa" data-i18n-placeholder="contact.ph" required />
-      <button class="btn-send" type="submit" data-cursor data-i18n="contact.send">Enviar</button>
-    </form>
-    <p class="contact__status" id="contactStatus" role="status" aria-live="polite" hidden></p>
+    <h2 class="contact__title reveal" data-i18n="contact.title">Me manda uma mensagem.</h2>
+    <div class="contact__actions reveal" data-delay="1">
+      <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor data-i18n="contact.email">Enviar e-mail</a>
+      <a class="btn-outline" href="https://www.linkedin.com/in/hannyacavalcante/" target="_blank" rel="noopener" data-cursor>LinkedIn</a>
+      <a class="btn-outline" href="https://www.behance.net/hannyacavalcante" target="_blank" rel="noopener" data-cursor>Behance</a>
+    </div>
     <div class="contact__badge">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1 13-3-3 1.4-1.4L11 12.2l4.6-4.6L17 9l-6 6z"/></svg>
       <span data-i18n="contact.badge">Certificada em UX | UI pela EBAC</span>

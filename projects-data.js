@@ -1,24 +1,34 @@
 /* ============================================================
    Dados dos projetos — compartilhado entre index e páginas de detalhe
    Edite/adicione informações de cada projeto aqui.
+
+   Ordem da vitrine: o case profissional abre a lista, o que prova
+   implementação vem em segundo e os acadêmicos vêm depois.
+
+   Todo número aqui precisa responder "de quanto para quanto?" e
+   "medido como?". Se não responder, não entra.
+
+   gallery aceita string (src) ou { src, alt, caption }. O alt descreve
+   o que a imagem mostra, não o nome do projeto.
    ============================================================ */
 window.PROJECTS_DATA = [
   {
     id: "notificacoes-crm",
-    name: "Notificações em CRM B2B (Case)",
-    category: "Product Design · Discovery",
+    name: "Notificações em CRM B2B",
+    category: "Case profissional · Discovery · Em andamento",
     tag: "CRM B2B",
     wip: true,
-    desc: "Os avisos do produto são silenciosos e se acumulam, e a rotina do dia acaba se organizando fora dele. Discovery com entrevistas, benchmark e priorização RICE. Estudo em andamento.",
+    desc: "Os avisos do produto se acumulam sem ninguém ver, e as pessoas passam a organizar o dia fora dele. Este discovery investigou por quê.",
     variant: "dark",
     cover: "assets/crm-cover.svg",
     hideName: true,
+    featured: true,
     year: "2026",
     role: "Discovery conduzido por mim, em mentoria de Product Design",
     duration: "Outubro de 2026 – em andamento",
     tools: [
       "Double Diamond",
-      "O Teste da Mãe",
+      "The Mom Test",
       "Entrevistas",
       "Benchmark",
       "RICE",
@@ -26,31 +36,34 @@ window.PROJECTS_DATA = [
       "Claude",
     ],
     resumo: {
-      desafio: "O painel de avisos acumula mais automação do que gente: 13 dos 15 itens visíveis não vinham de pessoas, e não há como filtrar.",
-      solucao: "Entrevistas pelo Teste da Mãe, benchmark de quatro CRMs, oito dores por RICE e cinco rascunhos que convergiram num hub único.",
+      desafio: "O painel de avisos acumula mais automação do que gente: 13 dos 15 itens visíveis não vinham de pessoas, e não há como filtrar por origem.",
+      solucao: "Três entrevistas pelo The Mom Test, benchmark de quatro CRMs, oito dores priorizadas por RICE e cinco rascunhos que convergiram num hub único.",
     },
     context:
-      "Case sobre um problema real de produto num CRM SaaS B2B em que atuo, identificado no uso cotidiano e não um exercício hipotético. Conduzido dentro de uma mentoria de Product Design, com o Double Diamond guiando as fases. Está em andamento: a descoberta terminou, a ideação não. Por discrição, o produto não é identificado, nenhum cliente aparece e as pessoas entrevistadas são referidas apenas pela área em que atuam.",
+      "Problema real de um CRM SaaS B2B em que atuo, identificado no uso cotidiano, e não um exercício hipotético. Conduzido dentro de uma mentoria de Product Design, com o Double Diamond guiando as fases. Por confidencialidade, o produto, os clientes e as pessoas entrevistadas não são identificados.",
+    overviewTitle: "Ponto de partida e o que eu fiz",
     overview:
-      "O ponto de partida era vago: havia relato de que as notificações eram ruins, sem nada além disso. Fui ouvir quem vive a aba, e o achado coube em uma frase: os avisos são silenciosos e se acumulam, então a rotina do dia acaba se organizando fora do produto. Comecei pelas notificações e os insumos levaram às tarefas, porque quando o aviso falha a tarefa perde a confiança junto. Notificação é uma promessa de que aquilo merece atenção agora. Quebrada algumas vezes, a pessoa para de olhar, e aí o aviso vira ruído mesmo quando está certo.",
+      "O único sinal era um relato vago: as notificações são ruins. Em vez de desenhar uma solução, fui entender o que estava por trás disso. Conduzi três entrevistas com pessoas de Suporte, arquitetura de soluções e gestão de projetos, seguindo o The Mom Test: perguntas sobre o que a pessoa fez, nunca sobre o que ela faria, sem apresentar hipótese e com silêncio em vez de completar a fala. Em vez de perguntar se um resumo diário ajudaria, eu perguntava como a pessoa acompanha o que mudou no dia. O roteiro foi revisado por outra designer. Em paralelo fiz um benchmark de quatro CRMs e do iOS, documentado com print e anotação para servir de referência ao time, e priorizei as dores encontradas por RICE.",
+    challengeTitle: "O que eu descobri",
     challenge:
-      "A evidência mais clara apareceu numa tela compartilhada durante a entrevista: dos 15 avisos visíveis no painel, 13 vinham de integrações e automações e apenas 2 de pessoas. O filtro disponível separa lidas de não lidas, mas não dá para filtrar por origem nem limpar o histórico. Pelo Teste da Mãe, o sinal mais forte de problema real não é a reclamação e sim o contorno, e todas as pessoas entrevistadas já tinham construído o seu: migraram a organização do dia para o calendário externo, desligaram lembretes que chegavam em excesso, passaram a usar tipo de tarefa como etiqueta de cor improvisada e levaram os avisos importantes para ferramentas de fora. Quando alguém gasta esforço para contornar, o problema já custou mais do que uma reclamação registrada.",
+      "O painel é dominado por automação. Numa tela compartilhada durante uma entrevista, 13 dos 15 avisos visíveis vinham de integrações e automações, e apenas 2 de pessoas. O filtro disponível separa lidas de não lidas, mas não dá para filtrar por origem nem limpar o histórico. Todas as pessoas entrevistadas já tinham criado um contorno: migraram a organização do dia para o calendário externo, desligaram lembretes que chegavam em excesso, passaram a usar tipo de tarefa como etiqueta de cor improvisada e levaram os avisos importantes para ferramentas de fora. Pelo The Mom Test, o sinal mais forte de problema real não é a reclamação e sim o contorno: quando alguém gasta esforço para contornar, o problema já custou mais do que uma reclamação registrada. A falha no aviso contamina as tarefas, porque uma notificação é a promessa de que algo merece atenção agora. Quebrada algumas vezes, a pessoa para de olhar, e aí o aviso vira ruído mesmo quando está certo.",
+    solutionTitle: "A decisão e os próximos passos",
     solution:
-      "Conduzi o discovery pelo Double Diamond, do descobrir ao MVP. O roteiro seguiu O Teste da Mãe e foi revisado com outra designer: perguntas sobre o passado em vez de opinião sobre o futuro, sem apresentar hipótese nem solução, com silêncio em vez de completar a fala. Em vez de perguntar se um resumo diário ajudaria, eu perguntava como a pessoa acompanha o que mudou no dia. Foram três conversas, uma ao vivo e duas por chat, com Suporte, Arquitetura de CPQ e Gerência de projetos, num funil de seis blocos em 27 minutos. O benchmark cobriu quatro CRMs e o iOS, documentado com print e anotação para servir de referência ao time. Fechei com oito dores priorizadas por RICE, e o painel de avisos lidera com folga: alto impacto e menor esforço. Na ideação desenhei cinco rascunhos deliberadamente feios, para a conversa ser sobre a ideia e não sobre o visual, cada um olhando o problema por um ângulo diferente: caixa de entrada com abas que separam gente de máquina, níveis de urgência em que só o crítico interrompe, resumo do dia para quem gerencia, notificação no centro com a agenda apenas dando contexto, e um painel de saúde das integrações. A rodada de validação convergiu para um hub único: o painel passa a centralizar todas as pendências e aprovações em vez de abrir módulos separados, as integrações e as atualizações de ferramentas externas entram nele, e a tela expandida foi descartada em favor de um modal lateral compacto, mais próximo de como a ferramenta já é usada. Desktop primeiro, mobile depois. As métricas que vão dizer se funcionou ficaram definidas: tarefas concluídas dentro do produto, clique nas notificações, contas com integração de calendário ativa e uso semanal de quem desliga os avisos.",
+      "Das oito dores priorizadas, o painel de avisos ficou em primeiro: alto impacto e o menor esforço. Na ideação desenhei cinco rascunhos deliberadamente feios, para a conversa ser sobre a ideia e não sobre o visual, cada um olhando o problema por um ângulo diferente: caixa de entrada com abas que separam gente de máquina, níveis de urgência em que só o crítico interrompe, resumo do dia para quem gerencia, notificação no centro com a agenda apenas dando contexto, e um painel de saúde das integrações. A rodada de validação convergiu para um hub único: o painel passa a centralizar todas as pendências e aprovações em vez de abrir módulos separados, as integrações e as atualizações de ferramentas externas entram nele, e a tela expandida foi descartada em favor de um modal lateral compacto, mais próximo de como a ferramenta já é usada. Desktop primeiro, mobile depois. A próxima etapa é a alta fidelidade, com mais de uma opção por tela e cada aviso classificado como crítico, sensível ao tempo ou passivo. As métricas que vão dizer se funcionou ficaram definidas: tarefas concluídas dentro do produto, clique nas notificações, contas com integração de calendário ativa e uso semanal de quem desliga os avisos.",
     galleryTitle: "Do roteiro à priorização, e o benchmark que apoiou as decisões",
     gallery: [
-      "assets/disc-roteiro.jpg",
-      "assets/disc-testedamae.jpg",
-      "assets/disc-rice.jpg",
-      "assets/disc-hmw.jpg",
-      "assets/disc-rabiscos.svg",
-      "assets/bench-salesforce.jpg",
-      "assets/bench-dynamics.jpg",
-      "assets/bench-hubspot.jpg",
-      "assets/bench-pipedrive.jpg",
+      { src: "assets/disc-roteiro.jpg", alt: "Roteiro de entrevista dividido em blocos, com as perguntas de cada etapa da conversa", caption: "O roteiro em blocos, do aquecimento ao fechamento." },
+      { src: "assets/disc-testedamae.jpg", alt: "Quadro com as regras do The Mom Test aplicadas ao roteiro: falar do passado, não apresentar hipótese, usar o silêncio", caption: "As regras do The Mom Test que guiaram cada pergunta." },
+      { src: "assets/disc-rice.jpg", alt: "Matriz RICE com as oito dores pontuadas por alcance, impacto, confiança e esforço", caption: "As oito dores por RICE. O painel de avisos lidera com folga." },
+      { src: "assets/disc-hmw.jpg", alt: "Cartões de How Might We derivados dos achados das entrevistas", caption: "Os achados reescritos como How Might We." },
+      { src: "assets/disc-rabiscos.svg", alt: "Prancha com cinco conceitos de rascunho e um cartão escuro resumindo a convergência para um hub único", caption: "Os cinco rascunhos e o que a rodada de validação escolheu." },
+      { src: "assets/bench-salesforce.jpg", alt: "Painel de notificações do Salesforce anotado com os pontos observados", caption: "Salesforce: separação por origem no topo da lista." },
+      { src: "assets/bench-dynamics.jpg", alt: "Painel de notificações do Dynamics anotado com os pontos observados", caption: "Dynamics: agrupamento por registro, não por tipo de aviso." },
+      { src: "assets/bench-hubspot.jpg", alt: "Painel de notificações do HubSpot anotado com os pontos observados", caption: "HubSpot: filtro por tipo e ação direta no próprio aviso." },
+      { src: "assets/bench-pipedrive.jpg", alt: "Painel de notificações do Pipedrive anotado com os pontos observados", caption: "Pipedrive: foco no que vence hoje, com o resto recolhido." },
     ],
     nota:
-      "Este case está em andamento. A descoberta e a ideação terminaram, e o escopo da solução está fechado. A próxima etapa é a alta fidelidade do hub, com componentização e style guide, e na sequência a versão mobile. Atualizo esta página conforme o estudo avança.",
+      "Limitação da amostra: foram três entrevistas, todas com público interno. A próxima rodada inclui usuários de clientes. O case está em andamento: a descoberta e a ideação terminaram e o escopo da solução está fechado. A próxima etapa é a alta fidelidade do hub, com componentização e style guide, e na sequência a versão mobile. Atualizo esta página conforme o estudo avança.",
     results: [
       { num: "13/15", label: "avisos no painel vinham de automação, não de pessoas" },
       { num: "8", label: "dores priorizadas por RICE, com evidência de entrevista" },
@@ -58,98 +71,17 @@ window.PROJECTS_DATA = [
     ],
   },
 
-
-  {
-    id: "itau",
-    resumo: {
-      desafio: "Onboarding denso de um banco de varejo, com público de todas as idades e níveis de familiaridade com tecnologia.",
-      solucao: "Double Diamond com pesquisa, hierarquia visual refeita e acessibilidade como critério de aprovação, não revisão final.",
-    },
-    tag: "Banco",
-    name: "Redesign de Onboarding · Itaú",
-    category: "Case acadêmico · Setor bancário",
-    desc: "Redesenho do onboarding do app do Itaú conduzido pelo Double Diamond, com pesquisa, teste com usuários reais e acessibilidade como critério de aprovação. Resultado: 30% menos etapas no fluxo.",
-    variant: "image",
-    image: "assets/thumb-itau.jpg",
-    cover: "assets/thumb-itau.jpg",
-    hideName: true,
-    year: "2025",
-    role: "UX/UI Designer",
-    duration: "Junho de 2023 – Março de 2025",
-    tools: [
-      "Figma",
-      "Marvel App",
-      "Illustrator",
-      "Photoshop",
-      "Google Forms",
-      "Google Meet",
-    ],
-    link: "https://www.behance.net/gallery/221760505/UX-UI-Case-Itau-EBAC",
-    linkLabel: "Ver case completo no Behance",
-    context:
-      "Case de estudo desenvolvido durante o curso de UX|UI da EBAC, usando o app do Itaú como objeto de análise. Não é um trabalho contratado pelo banco.",
-    overview:
-      "Aplicativo bancário é um produto que as pessoas abrem com pressa e sob tensão: para pagar uma conta que vence hoje, para conferir se o dinheiro caiu, para transferir antes que a loja feche. Nesse contexto, cada elemento a mais na tela cobra um preço em atenção. Parti dessa premissa para redesenhar o onboarding do app do Itaú, o momento em que a pessoa ainda não confia na ferramenta e qualquer atrito custa caro. Conduzi o projeto pelo Double Diamond: descoberta, definição, desenvolvimento e entrega, com a decisão de cada fase apoiada em dado e não em preferência.",
-    challenge:
-      "O app era complexo demais justamente para quem mais precisava dele. As telas eram densas, com saldo, atalhos, avisos e promoções disputando o mesmo espaço, sem uma ordem que dissesse ao usuário para onde olhar primeiro. O efeito aparecia nas tarefas mais banais, que são também as de maior frequência. E o público de um banco de varejo não é um recorte confortável: são todas as idades, todos os níveis de familiaridade com tecnologia e pessoas com deficiência usando leitor de tela. Contraste insuficiente, alvos de toque pequenos e ordem de leitura mal definida deixavam parte desse público de fora.",
-    solution:
-      "A pesquisa veio de questionário aplicado por Google Forms e de sessões conduzidas por Google Meet, e foi ela que definiu a persona e as prioridades do redesenho. A partir dos insights, estabeleci uma hierarquia visual que separa informação primária, ação e ruído, e a apliquei sobre a tipografia Itaú Display e a paleta da marca, mantendo a identidade do banco enquanto reduzia a carga cognitiva. Os fluxos críticos foram reescritos em etapas claras, cada uma com confirmação e feedback. A estrutura foi pensada para três plataformas, com wireframes de desktop, mobile e smartwatch, e o protótipo navegável foi montado no Marvel App para o teste com usuários reais. A acessibilidade entrou como critério de aprovação, não como revisão final: contraste, dimensionamento dos alvos de toque e ordem de leitura para leitor de tela.",
-    results: [
-      { num: "-30%", label: "etapas no fluxo de onboarding" },
-      { num: "9/10", label: "satisfação declarada no teste com usuários" },
-      { num: "3", label: "plataformas: desktop, mobile e smartwatch" },
-    ],
-    gallery: ["assets/thumb-itau.jpg"],
-  },
-  {
-    id: "tasker",
-    resultsTitle: "O que foi entregue",
-    resumo: {
-      desafio: "Excesso de estímulos digitais alimenta um ciclo de distração que afeta desempenho acadêmico e profissional.",
-      solucao: "Double Diamond de ponta a ponta, com persona, matriz CSD, benchmarking de 5 apps e protótipo navegável.",
-    },
-    tag: "Produtividade",
-    name: "Tasker",
-    category: "Product Design · Produtividade",
-    desc: "Aplicativo com interações gamificadas criado para ajudar jovens com dificuldades de concentração a organizarem tarefas, desenvolverem hábitos e aumentarem a produtividade no dia a dia.",
-    variant: "image",
-    image: "assets/tasker-cover.webp",
-    cover: "assets/tasker-cover.webp",
-    hideName: true,
-    year: "2025",
-    date: "9 de janeiro de 2025",
-    context: "Este projeto foi desenvolvido como parte do curso de UX|UI da EBAC, sendo um projeto independente criado para aplicar e testar meus conhecimentos na área.",
-    role: "UX/UI Designer",
-    duration: "Projeto de conclusão · EBAC",
-    tools: ["Figma", "Google Forms", "Double Diamond", "WCAG"],
-    link: "https://medium.com/@hannyacavalcantestyles/ux-ui-estudo-de-caso-tasker-a-revolu%C3%A7%C3%A3o-gamificada-na-organiza%C3%A7%C3%A3o-e-produtividade-9caef47f25f5",
-    linkLabel: "Ler estudo de caso",
-    link2: "https://www.figma.com/proto/VHyxRWUBey1X44ZlYbEbZx/Tasker?node-id=64-3632&t=IptudAdtO20ZFk6D-1",
-    link2Label: "Ver protótipo no Figma",
-    overview:
-      "O Tasker nasce em um mundo saturado de telas e estímulos rápidos, onde manter o foco virou um desafio real. É uma ferramenta pensada para ajudar jovens a recuperar o controle do seu tempo, organizando tarefas de forma gamificada e motivadora, incentivando o trabalho colaborativo entre equipes e promovendo foco e produtividade.",
-    challenge:
-      "O excesso de vídeos curtos e estímulos digitais alimenta um ciclo contínuo de distração que impacta o desempenho acadêmico e profissional, quadro agravado pela pandemia e associado a ansiedade, fadiga e sobrecarga. Apps de tarefas tradicionais costumam ser punitivos e fáceis de abandonar; era preciso manter o engajamento sem gerar mais ansiedade.",
-    solution:
-      "Apliquei a metodologia Double Diamond (descoberta, definição, desenvolvimento e entrega). Construí persona, mapa de empatia, matriz CSD e benchmarking (TickTick, Notion, Todoist, GoodNotes e Plantie), além de pesquisa quantitativa via Google Forms e entrevistas. A partir dos testes de usabilidade em baixa fidelidade, evoluí para uma identidade visual colaborativa e um protótipo navegável de alta fidelidade no Figma, tudo com foco em acessibilidade (WCAG) e na tipografia Palanquin para leitura clara.",
-    results: [
-      { num: "Double Diamond", label: "metodologia de UX aplicada de ponta a ponta" },
-      { num: "5 apps", label: "analisados em benchmarking de produtividade" },
-      { num: "WCAG", label: "acessibilidade: contraste adequado e tipografia legível" },
-    ],
-    gallery: ["assets/tasker-screens.webp"],
-  },
   {
     id: "reuse",
-    resultsTitle: "O que foi entregue",
+    resultsTitle: "Decisões de design",
     resumo: {
-      desafio: "Itens parados em casa viram descarte, e faltava no Brasil uma plataforma focada em troca e doação.",
-      solucao: "App mobile-first com Design System próprio, três tipos de oferta no mesmo fluxo e progressão gamificada.",
+      desafio: "Itens parados em casa viram descarte, e as plataformas que existem são pensadas para vender, não para trocar ou doar.",
+      solucao: "Um fluxo em que venda, troca e doação moram no mesmo anúncio, com Design System próprio e progressão gamificada.",
     },
     tag: "Economia circular",
     name: "Reuse App",
-    category: "UX/UI · Economia Circular",
-    desc: "Plataforma digital colaborativa de economia circular: um marketplace onde pessoas vendem, trocam e doam produtos usados, incentivando o consumo consciente e a sustentabilidade urbana.",
+    category: "Projeto em equipe · FIAP · No ar",
+    desc: "Marketplace de economia circular onde as pessoas vendem, trocam e doam itens usados. Desenhei a experiência e ajudei a colocá-la no ar.",
     variant: "green",
     logo: "assets/reuse-logo.svg",
     coverBanner: true,
@@ -157,7 +89,7 @@ window.PROJECTS_DATA = [
     year: "2025",
     date: "2025 – 2026",
     context: "Iniciativa própria, tocada em equipe durante a FIAP, unindo design, desenvolvimento full stack e estratégia.",
-    role: "UX/UI e mobile, da concepção à entrega",
+    role: "UX/UI, app mobile, desenvolvimento full stack e deploy",
     duration: "FIAP · Projeto em equipe",
     tools: ["Next.js 14", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "React Native"],
     link: "https://reuse-web-jhfm.vercel.app/",
@@ -172,26 +104,105 @@ window.PROJECTS_DATA = [
     overview:
       "A ReUse é um marketplace de economia circular onde é possível vender, trocar e doar produtos usados. A plataforma combina listagem por categorias, perfis de usuário avaliados, chat de negociação e uma camada de gamificação que transforma o consumo consciente numa experiência envolvente.",
     challenge:
-      "Muitos itens ficam parados em casa sem uso, gerando desperdício e descarte desnecessário, e faltava no Brasil uma plataforma realmente focada em sustentabilidade. O desafio era criar uma experiência que tornasse trocar, vender e doar tão fácil e recompensador quanto comprar novo.",
+      "Muitos itens ficam parados em casa sem uso, gerando desperdício e descarte desnecessário. As plataformas que já existem são pensadas para vender: trocar e doar ficam como anexo de um fluxo de venda. O desafio era fazer com que trocar e doar fossem tão fáceis e recompensadores quanto comprar algo novo.",
+    solutionTitle: "Da tela ao código",
     solution:
-      "Desenhei um fluxo completo: listagem com filtro por categoria e busca que ignora acentos, página de detalhe com 3 tipos de oferta (venda, troca ou doação) e status do anúncio. No perfil, avatar, bio, avaliação por estrelas e badges; em 'Meus Anúncios', métricas de visualizações, favoritos e mensagens. A gamificação tem sistema de XP, 8 níveis progressivos, 8 conquistas desbloqueáveis e toasts animados em tempo real, além de chat flutuante para negociação e acompanhamento de pedidos (Aguardando → Em Trânsito → Entregue).",
+      "Desenhei um fluxo completo: listagem com filtro por categoria e busca que ignora acentos, página de detalhe com os três tipos de oferta no mesmo anúncio, venda, troca ou doação, e status visível. No perfil, avatar, bio, avaliação por estrelas e badges, porque trocar com um desconhecido exige confiança e o perfil é onde ela se constrói. Em Meus Anúncios, métricas de visualizações, favoritos e mensagens. A gamificação tem sistema de XP, 8 níveis progressivos, 8 conquistas desbloqueáveis e toasts animados em tempo real, além de chat flutuante para negociação e acompanhamento de pedidos, de Aguardando a Em Trânsito e Entregue. Construí o Design System do produto e implementei parte da aplicação, em Next.js com Prisma e PostgreSQL, hoje no ar na Vercel. Codar o que eu mesma desenhei me deixou ver na prática o custo de cada decisão de design.",
     results: [
-      { num: "XP + 8 níveis", label: "gamificação com conquistas desbloqueáveis" },
-      { num: "3 tipos de oferta", label: "venda, troca ou doação no mesmo fluxo" },
-      { num: "Full stack", label: "Next.js, Prisma e PostgreSQL no ar na Vercel" },
+      { num: "3 tipos de oferta", label: "venda, troca e doação no mesmo anúncio, para quem doa não precisar aprender outro fluxo" },
+      { num: "XP + 8 níveis", label: "progressão com 8 conquistas desbloqueáveis, para dar retorno a cada troca concluída" },
+      { num: "Busca sem acento", label: "quem digita cafe encontra o anúncio de café" },
     ],
     gallery: [],
   },
+
+  {
+    id: "itau",
+    resumo: {
+      desafio: "Na home, saldo, atalhos, avisos e promoções disputavam o mesmo espaço, sem uma ordem que dissesse para onde olhar primeiro.",
+      solucao: "Pesquisa para definir persona e prioridades, hierarquia visual em três níveis e acessibilidade como critério de aprovação, não revisão final.",
+    },
+    tag: "Banco",
+    name: "Redesign do app Itaú: home e fluxos principais",
+    category: "Case acadêmico · EBAC · Setor bancário",
+    desc: "Redesenho da home e dos fluxos mais usados do app do Itaú, conduzido pelo Double Diamond, com pesquisa, teste de usabilidade e acessibilidade como critério de aprovação.",
+    variant: "dark",
+    cover: "assets/itau-cover.svg",
+    hideName: true,
+    year: "2025",
+    role: "UX/UI Designer (projeto individual)",
+    duration: "Projeto de curso · EBAC",
+    tools: ["Double Diamond", "Figma", "Marvel App", "Google Forms"],
+    link: "https://www.behance.net/gallery/221760505/UX-UI-Case-Itau-EBAC",
+    linkLabel: "Ver case completo no Behance",
+    context:
+      "Case de estudo desenvolvido durante o curso de UX|UI da EBAC, usando o app do Itaú como objeto de análise. Não é um trabalho contratado pelo banco.",
+    overview:
+      "Um app bancário é aberto com pressa: para pagar uma conta que vence hoje, conferir se o dinheiro caiu ou transferir antes que a loja feche. Nesse contexto cada elemento a mais na tela cobra um preço em atenção. Parti dessa premissa para redesenhar a home do app e os fluxos mais usados, pagar e transferir, conduzindo o projeto pelo Double Diamond: descoberta, definição, desenvolvimento e entrega, com a decisão de cada fase apoiada em dado e não em preferência.",
+    challenge:
+      "Saldo, atalhos, avisos e promoções disputavam o mesmo espaço, sem uma ordem que dissesse ao usuário para onde olhar primeiro. O efeito aparecia nas tarefas mais banais, que são também as de maior frequência. E o público de um banco de varejo não é um recorte confortável: são todas as idades, todos os níveis de familiaridade com tecnologia e pessoas com deficiência usando leitor de tela. Contraste insuficiente, alvos de toque pequenos e ordem de leitura mal definida deixavam parte desse público de fora.",
+    solutionTitle: "Decisões de design",
+    solution:
+      "A pesquisa veio de questionário e de entrevistas, e foi ela que definiu a persona e as prioridades do redesenho. A partir dos insights estabeleci uma hierarquia visual em três níveis, separando informação principal, ação e secundário, e a apliquei sobre a tipografia Itaú Display e a paleta da marca, mantendo a identidade do banco enquanto reduzia a carga cognitiva. Os fluxos críticos foram reescritos em etapas claras, cada uma com confirmação e feedback. O protótipo navegável foi montado no Marvel App e testado com usuários. A acessibilidade entrou como critério de aprovação e não como revisão final: nenhuma tela avançava sem contraste, dimensionamento de alvo de toque e ordem de leitura validados.",
+    results: [
+      { num: "-30%", label: "etapas no fluxo principal, depois do redesenho" },
+      { num: "9/10", label: "satisfação declarada no teste de usabilidade" },
+    ],
+    gallery: [
+      { src: "assets/thumb-itau.jpg", alt: "Telas do redesenho da home do app, com saldo, atalhos e avisos em três níveis de hierarquia", caption: "A home refeita em três níveis: informação principal, ação e secundário." },
+    ],
+  },
+
+  {
+    id: "tasker",
+    resultsTitle: "O que foi entregue",
+    resumo: {
+      desafio: "Apps de tarefas punem quem atrasa, e para quem já tem dificuldade de concentração isso leva ao abandono.",
+      solucao: "Double Diamond de ponta a ponta, com persona, matriz CSD, benchmark de cinco apps e teste em baixa fidelidade antes da alta.",
+    },
+    tag: "Produtividade",
+    name: "Tasker",
+    category: "Case acadêmico · EBAC · Produtividade",
+    desc: "Aplicativo de tarefas gamificado para jovens com dificuldade de manter o foco. O desafio era manter o engajamento sem criar mais ansiedade.",
+    variant: "image",
+    image: "assets/tasker-cover.webp",
+    cover: "assets/tasker-cover.webp",
+    hideName: true,
+    year: "2025",
+    context: "Projeto desenvolvido no curso de UX|UI da EBAC, por iniciativa própria, para aplicar e testar o que eu estava aprendendo.",
+    role: "UX/UI Designer (projeto individual)",
+    duration: "Projeto de conclusão · EBAC",
+    tools: ["Double Diamond", "Persona", "Matriz CSD", "Benchmark", "Figma", "Google Forms", "WCAG"],
+    link: "https://medium.com/@hannyacavalcantestyles/ux-ui-estudo-de-caso-tasker-a-revolu%C3%A7%C3%A3o-gamificada-na-organiza%C3%A7%C3%A3o-e-produtividade-9caef47f25f5",
+    linkLabel: "Ler estudo de caso",
+    link2: "https://www.figma.com/proto/VHyxRWUBey1X44ZlYbEbZx/Tasker?node-id=64-3632&t=IptudAdtO20ZFk6D-1",
+    link2Label: "Ver protótipo no Figma",
+    overview:
+      "O Tasker nasce em um mundo saturado de telas e estímulos rápidos, onde manter o foco virou um desafio real. É uma ferramenta pensada para ajudar jovens a recuperar o controle do próprio tempo, organizando tarefas de forma gamificada e motivadora.",
+    challenge:
+      "Apps de tarefas costumam punir quem atrasa: lista vermelha, alerta, contador de dias perdidos. Para quem já tem dificuldade de concentração, isso acelera o abandono. Era preciso manter o engajamento sem gerar mais ansiedade do que a tarefa em si já gera.",
+    solution:
+      "Apliquei o Double Diamond nas quatro fases. Construí persona, mapa de empatia e matriz CSD, e fiz benchmarking de TickTick, Notion, Todoist, GoodNotes e Plantie procurando o que engaja sem punir. A pesquisa quantitativa foi por Google Forms, complementada por entrevistas. Testei em baixa fidelidade antes de investir em alta, e só depois evoluí para a identidade visual e o protótipo navegável no Figma, com contraste conforme a WCAG e a tipografia Palanquin escolhida para leitura rápida.",
+    results: [
+      { num: "5 apps", label: "analisados em benchmarking de produtividade" },
+      { num: "Baixa antes da alta", label: "teste de usabilidade em wireframe antes de investir em alta fidelidade" },
+      { num: "WCAG", label: "contraste e tipografia validados para leitura rápida" },
+    ],
+    gallery: [
+      { src: "assets/tasker-screens.webp", alt: "Telas do Tasker: lista de tarefas, progressão por níveis e tela de conquistas", caption: "A progressão recompensa a tarefa concluída, sem marcar o atraso." },
+    ],
+  },
+
   {
     id: "casa-vira-lata",
     resumo: {
-      desafio: "Adoção travava em formulários longos, falta de informação sobre os animais e pouca confiança entre as partes.",
-      solucao: "Fluxos curtos e guiados, perfis ricos com histórico de saúde e mensagens diretas entre adotante e protetor.",
+      desafio: "A adoção travava em formulários longos, falta de informação sobre os animais e pouca confiança entre adotante e protetor.",
+      solucao: "Fluxos curtos e guiados, perfis com histórico de saúde e mensagens diretas entre adotante e protetor.",
     },
     tag: "Causa animal",
     name: "Casa do Vira-Lata",
-    category: "UX/UI · Causa Animal",
-    desc: "Projeto voltado à causa animal, com foco em criar uma experiência digital acolhedora e intuitiva para incentivar adoções, doações e conexão entre pessoas e animais resgatados.",
+    category: "UX/UI · Causa animal",
+    desc: "Plataforma que conecta ONGs e protetores independentes a quem quer adotar ou doar, transformando um processo burocrático em uma jornada curta e confiável.",
     variant: "image",
     image: "assets/service-1.png",
     cover: "assets/service-1.png",
@@ -207,15 +218,17 @@ window.PROJECTS_DATA = [
     overview:
       "A Casa do Vira-Lata é uma plataforma que conecta protetores independentes e ONGs a pessoas dispostas a adotar ou doar. O objetivo foi transformar um processo geralmente burocrático e fragmentado em uma jornada acolhedora, transparente e fácil de seguir.",
     challenge:
-      "Adoções esbarravam em formulários longos, falta de informação sobre os animais e pouca confiança entre as partes. Era preciso reduzir a fricção sem perder o cuidado necessário com cada adoção.",
+      "A adoção travava em três pontos: formulários longos, pouca informação sobre os animais e falta de confiança entre adotante e protetor. Era preciso reduzir a fricção sem perder o cuidado necessário com cada adoção.",
+    solutionTitle: "Decisões de design",
     solution:
-      "Criei fluxos curtos e guiados, perfis ricos dos animais com fotos e histórico de saúde, e um sistema de mensagens direto entre adotante e protetor. A identidade visual usa tons quentes e ilustrações leves para transmitir acolhimento.",
+      "O pedido de adoção cabe em três cliques, porque o formulário longo foi dividido: o essencial vem antes, o resto fica para depois do primeiro contato. O perfil do animal traz fotos e histórico de saúde, que responde às dúvidas que antes travavam a conversa. As mensagens diretas entre adotante e protetor criam confiança antes do encontro. A identidade visual usa tons quentes e ilustrações leves para transmitir acolhimento sem infantilizar a causa.",
     results: [
-      { num: "+40%", label: "acima da meta do projeto" },
       { num: "3 cliques", label: "para iniciar um pedido de adoção" },
-      { num: "9/10", label: "nota média de satisfação no protótipo" },
+      { num: "9/10", label: "nota média de satisfação no teste com o protótipo" },
     ],
-    gallery: ["assets/service-1.png"],
+    gallery: [
+      { src: "assets/service-1.png", alt: "Telas da Casa do Vira-Lata: busca de animais, perfil com histórico de saúde e início do pedido de adoção", caption: "O perfil do animal responde antes da conversa começar." },
+    ],
   },
 ];
 

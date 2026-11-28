@@ -1,0 +1,90 @@
+<svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Case academico de redesign da home e dos fluxos principais de um app bancario">
+  <defs>
+    <radialGradient id="it-bg" cx="30%" cy="26%" r="88%">
+      <stop offset="0%" stop-color="#2A1150"/>
+      <stop offset="55%" stop-color="#190A33"/>
+      <stop offset="100%" stop-color="#0E0520"/>
+    </radialGradient>
+    <linearGradient id="it-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C79BFF"/>
+      <stop offset="100%" stop-color="#9747FF"/>
+    </linearGradient>
+    <filter id="it-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <radialGradient id="it-veu" cx="50%" cy="52%" r="62%">
+      <stop offset="0%" stop-color="#0E0520" stop-opacity="0.88"/>
+      <stop offset="70%" stop-color="#0E0520" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0E0520" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#it-bg)"/>
+  <ellipse cx="290" cy="150" rx="300" ry="190" fill="#9747FF" opacity="0.18" filter="url(#it-soft)"/>
+  <ellipse cx="960" cy="560" rx="260" ry="170" fill="#7F56D9" opacity="0.14" filter="url(#it-soft)"/>
+
+  <!-- tres telas: a hierarquia em tres niveis que o case propoe -->
+  <g fill="none" stroke="#B173FF" stroke-opacity="0.22" stroke-width="2">
+    <rect x="150" y="150" width="252" height="440" rx="30" fill="#1E0E3C"/>
+    <rect x="474" y="110" width="252" height="520" rx="30" fill="#24114A"/>
+    <rect x="798" y="150" width="252" height="440" rx="30" fill="#1E0E3C"/>
+  </g>
+
+  <!-- tela 1: saldo em primeiro nivel -->
+  <g>
+    <rect x="174" y="186" width="96" height="9" rx="4.5" fill="#E9DCFF" opacity="0.32"/>
+    <rect x="174" y="212" width="178" height="26" rx="8" fill="#E9DCFF" opacity="0.70"/>
+    <g fill="#2E1557" stroke="#B173FF" stroke-opacity="0.26" stroke-width="1.5">
+      <rect x="174" y="266" width="62" height="62" rx="14"/>
+      <rect x="248" y="266" width="62" height="62" rx="14"/>
+      <rect x="322" y="266" width="56" height="62" rx="14"/>
+    </g>
+    <g fill="#E9DCFF" opacity="0.18">
+      <rect x="174" y="356" width="204" height="12" rx="6"/>
+      <rect x="174" y="384" width="160" height="12" rx="6"/>
+      <rect x="174" y="412" width="186" height="12" rx="6"/>
+      <rect x="174" y="440" width="132" height="12" rx="6"/>
+    </g>
+  </g>
+
+  <!-- tela 2: acao em destaque -->
+  <g>
+    <rect x="498" y="150" width="110" height="9" rx="4.5" fill="#E9DCFF" opacity="0.32"/>
+    <rect x="498" y="180" width="204" height="88" rx="16" fill="#44207C" stroke="url(#it-accent)" stroke-width="2.5"/>
+    <rect x="518" y="206" width="86" height="12" rx="6" fill="#E9DCFF" opacity="0.55"/>
+    <rect x="518" y="230" width="140" height="18" rx="9" fill="#E9DCFF" opacity="0.80"/>
+    <g fill="#E9DCFF" opacity="0.16">
+      <rect x="498" y="300" width="204" height="14" rx="7"/>
+      <rect x="498" y="332" width="168" height="14" rx="7"/>
+      <rect x="498" y="364" width="190" height="14" rx="7"/>
+    </g>
+    <rect x="498" y="534" width="204" height="52" rx="26" fill="url(#it-accent)" opacity="0.85"/>
+  </g>
+
+  <!-- tela 3: confirmacao em etapas -->
+  <g>
+    <g fill="none" stroke="url(#it-accent)" stroke-width="2.5">
+      <circle cx="202" cy="0" r="0"/>
+    </g>
+    <g>
+      <circle cx="822" cy="200" r="13" fill="url(#it-accent)"/>
+      <circle cx="822" cy="268" r="13" fill="url(#it-accent)" opacity="0.5"/>
+      <circle cx="822" cy="336" r="13" fill="#2E1557" stroke="#B173FF" stroke-opacity="0.3" stroke-width="2"/>
+      <path d="M822 213 L822 255 M822 281 L822 323" stroke="#B173FF" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 6"/>
+    </g>
+    <g fill="#E9DCFF" opacity="0.22">
+      <rect x="852" y="193" width="150" height="14" rx="7"/>
+      <rect x="852" y="261" width="118" height="14" rx="7"/>
+      <rect x="852" y="329" width="136" height="14" rx="7"/>
+    </g>
+    <rect x="822" y="420" width="204" height="110" rx="16" fill="#2E1557" stroke="#B173FF" stroke-opacity="0.26" stroke-width="1.5"/>
+  </g>
+
+  <rect width="1200" height="675" fill="url(#it-veu)"/>
+
+  <g text-anchor="middle" font-family="Inter, system-ui, sans-serif">
+    <text x="600" y="300" font-size="88" font-weight="800" fill="#FFFFFF" letter-spacing="-3">Home e fluxos</text>
+    <text x="600" y="372" font-size="42" font-weight="600" fill="#C79BFF" letter-spacing="-1">do app Itaú</text>
+    <text x="600" y="432" font-size="22" font-weight="600" fill="#9B8BC4" letter-spacing="5">CASE ACADÊMICO · EBAC</text>
+  </g>
+</svg>

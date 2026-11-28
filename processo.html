@@ -23,6 +23,7 @@
   <div class="nav__links" id="navLinks">
     <a class="nav__link" href="index.html#home" data-link>Home</a>
     <a class="nav__link" href="index.html#servicos" data-link data-i18n="nav.services">Serviços</a>
+    <a class="nav__link" href="index.html#sobre" data-link data-i18n="nav.about">Sobre mim</a>
     <a class="nav__logo" href="index.html#home" aria-label="Hannya Cavalcante">HC</a>
     <a class="nav__link" href="index.html#projetos" data-link data-i18n="nav.projects">Projetos</a>
     <a class="nav__link is-active" href="processo.html" data-i18n="nav.process">Processo</a>
@@ -53,9 +54,7 @@
     <p class="pd-hero__cat" data-i18n="proc.badge">Framework de trabalho</p>
     <h1 class="pd-hero__title" data-i18n="proc.title">Processo</h1>
     <p class="pd-hero__desc" data-i18n="proc.subtitle">Como eu penso</p>
-    <p class="pd-hero__context pd-hero__context--bare">
-      Processo não é burocracia. É o que separa uma entrega bonita de uma entrega que resolve. Aqui está como eu penso quando estou construindo produto.
-    </p>
+    <p class="pd-hero__context pd-hero__context--bare" data-i18n="proc.intro">Processo é o que separa uma entrega bonita de uma entrega que resolve. Este é o caminho que sigo, adaptado ao prazo e ao acesso a usuários de cada projeto.</p>
   </header>
 
   <!-- JORNADA -->
@@ -65,133 +64,101 @@
       <div class="proc-path__fill" id="procPathFill"></div>
     </div>
 
-    <!-- 01 -->
     <section class="proc-chapter" id="ch-0">
       <span class="proc-chapter__ghost" aria-hidden="true">01</span>
       <span class="proc-chapter__mark" aria-hidden="true"></span>
       <div class="proc-chapter__inner">
         <h2 class="proc-chapter__title"><span data-i18n="proc.step1-title">Descoberta</span></h2>
-        <p class="proc-chapter__text">
-          Começa com uma combinação de tendências de mercado, pedidos de stakeholder e observação da jornada atual do usuário, buscando entender se ela realmente atende às necessidades reais ou se há um gap a melhorar. Nem sempre é sobre criar algo novo: às vezes é repensar uma jornada existente, inserindo ou retirando elementos com base no que os próprios usuários mostram.
+        <p class="proc-chapter__text" data-i18n="proc.s1">O problema aparece por vários caminhos: pesquisa de NPS e CSAT, conversa com Suporte e Customer Success, leitura da jornada dentro do produto. O número mostra que algo está errado. A conversa com quem atende o cliente mostra o porquê.</p>
+        <p class="proc-prat">
+          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
+          <span data-i18n="proc.s1-prat">No case de Notificações, um relato vago virou um achado concreto: 13 de 15 avisos no painel vinham de automação, não de pessoas.</span>
+          <a class="proc-prat__link" href="projeto.html?id=notificacoes-crm#pdChallengeBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
         </p>
-        <p class="proc-chapter__text">
-          O problema pode aparecer por várias vias. Pesquisas de NPS e CSAT costumam ser o primeiro sinal, mas a troca direta com o time de Suporte e com outros canais internos é o que dá contexto ao número e mostra o que está por trás dele.
-        </p>
-        <p class="proc-chapter__text">
-          A análise parte das métricas e da revisão da jornada já existente, combinada com contato direto com o time de Customer Success ou Suporte, que tem relacionamento real com o cliente e enxerga padrões valiosos do dia a dia. O objetivo é chegar a respostas que movam métricas de conversão ou metas de negócio, gerando mudança real tanto para o usuário quanto para o stakeholder. Os artefatos resultantes são relatório de pesquisa, mapa de empatia e jornada do usuário.
-        </p>
-        <div class="proc-ai">
-          <span class="proc-ai__label" data-i18n="proc.ai-label">IA no processo</span>
-          <p class="proc-ai__text">Uso IA como apoio na análise do material bruto: entrevistas, tickets de suporte, feedbacks e dados passam por uma primeira leitura assistida para identificar padrões, dores recorrentes e oportunidades que se repetem. O julgamento do que de fato importa continua sendo meu, mas chego nele com o volume já organizado.</p>
-        </div>
       </div>
     </section>
 
-    <!-- 02 -->
     <section class="proc-chapter" id="ch-1">
       <span class="proc-chapter__ghost" aria-hidden="true">02</span>
       <span class="proc-chapter__mark" aria-hidden="true"></span>
       <div class="proc-chapter__inner">
         <h2 class="proc-chapter__title"><span data-i18n="proc.step2-title">Definição do problema</span></h2>
-        <p class="proc-chapter__text">
-          A análise parte diretamente do que gerou o problema, seja uma conversa com Suporte ou CS, seja a leitura da jornada do usuário no produto. A partir dos dados, identifico gaps no comportamento do cliente e oportunidades de simplificar a experiência, adicionando pontos de melhoria ao roadmap. Nem sempre significa desenvolver algo do zero: pequenos ajustes bem executados podem gerar mais engajamento do que grandes entregas.
+        <p class="proc-chapter__text" data-i18n="proc.s2">Agrupo as dores por proximidade para separar sintoma de causa, e priorizo pelo impacto real no cliente. Pequenos ajustes bem escolhidos costumam render mais do que grandes entregas.</p>
+        <p class="proc-prat">
+          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
+          <span data-i18n="proc.s2-prat">Oito dores priorizadas por RICE no case de Notificações, cada uma com evidência de entrevista por trás.</span>
+          <a class="proc-prat__link" href="projeto.html?id=notificacoes-crm#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
         </p>
-        <p class="proc-chapter__text">
-          A priorização é feita com base em como cada dor afeta o cliente de fato. Definida a ordem, a conversa com o time se estrutura dentro da trilha de scrum gerenciada pelo PM, que define próximos passos e prazos do projeto.
-        </p>
-        <div class="proc-ai">
-          <span class="proc-ai__label" data-i18n="proc.ai-label">IA no processo</span>
-          <p class="proc-ai__text">Uso IA para sintetizar as descobertas e agrupar os problemas por proximidade, o que ajuda a separar sintoma de causa. A partir daí ela apoia a geração de hipóteses e a formulação dos problem statements e das How Might We, deixando o problema mais nítido antes de levar para o time.</p>
-        </div>
       </div>
     </section>
 
-    <!-- 03 -->
     <section class="proc-chapter" id="ch-2">
       <span class="proc-chapter__ghost" aria-hidden="true">03</span>
       <span class="proc-chapter__mark" aria-hidden="true"></span>
       <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step3-title">Ideação ágil</span></h2>
-        <p class="proc-chapter__text">
-          Uma v1 só é lançada após um fluxo completo de validação: testes internos com protótipo de baixa fidelidade, validação com devs, designers e gerência, apresentação formal e lançamento controlado para alguns usuários reais. Só depois de tudo validado nas homologações internas é que parte para operação assistida.
+        <h2 class="proc-chapter__title"><span data-i18n="proc.step3-title">Ideação</span></h2>
+        <p class="proc-chapter__text" data-i18n="proc.s3">Prefiro idear com o time, que traz visões diferentes de mercado e de produto. Quando o prazo não permite, uso IA como interlocutor para ampliar o repertório de opções. Uma ideia sai da mesa quando não resolve o problema original ou quando nenhum dado sustenta que ela é o caminho.</p>
+        <p class="proc-prat">
+          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
+          <span data-i18n="proc.s3-prat">Cinco rascunhos deliberadamente feios no case de Notificações, para a conversa ser sobre a ideia e não sobre o visual.</span>
+          <a class="proc-prat__link" href="projeto.html?id=notificacoes-crm#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
         </p>
-        <p class="proc-chapter__text">
-          Consigo pensar em soluções sozinha, mas reconheço valor real no brainstorm coletivo, já que o time traz visões diferentes de mercado e de produto. Quando os prazos apertam e isso não é possível, ainda assim busco garantir solidez e eficiência para o usuário final. Uma ideia sai da mesa quando não resolve a hipótese original que está sendo atacada, ou quando falta dado que sustente que ela é o caminho certo.
-        </p>
-        <div class="proc-ai">
-          <span class="proc-ai__label" data-i18n="proc.ai-label">IA no processo</span>
-          <p class="proc-ai__text">É a etapa em que mais uso IA. Ela entra para gerar alternativas de solução, explorar cenários e comparar abordagens que dificilmente apareceriam pensando sozinha, funcionando como um interlocutor quando o brainstorm coletivo não é possível. Com isso acelero a ideação e consolido as ideias em menos ciclos, o que encurta o caminho até a entrega e permite que a v1 chegue mais madura na validação, em vez de ser um esboço que ainda precisa de várias rodadas para ganhar forma.</p>
-        </div>
       </div>
     </section>
 
-    <!-- 04 -->
     <section class="proc-chapter" id="ch-3">
       <span class="proc-chapter__ghost" aria-hidden="true">04</span>
       <span class="proc-chapter__mark" aria-hidden="true"></span>
       <div class="proc-chapter__inner">
         <h2 class="proc-chapter__title"><span data-i18n="proc.step4-title">Prototipação</span></h2>
-        <p class="proc-chapter__text">
-          Independente do prazo disponível, o objetivo é sempre entregar materiais de boa qualidade, ajustando o nível de detalhe conforme o tempo hábil, sem abrir mão da qualidade do que será avaliado, seja por time interno, stakeholder ou usuário final.
+        <p class="proc-chapter__text" data-i18n="proc.s4">Ajusto a fidelidade ao momento: protótipo rápido para validar uma ideia, alta fidelidade para testar ou fazer o handoff. Reviso tudo com as heurísticas de usabilidade e com critérios de acessibilidade, pensando em idades e capacidades diferentes.</p>
+        <p class="proc-prat">
+          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
+          <span data-i18n="proc.s4-prat">No case do Itaú, nenhuma tela avançava sem contraste, alvo de toque e ordem de leitura validados.</span>
+          <a class="proc-prat__link" href="projeto.html?id=itau#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
         </p>
-        <p class="proc-chapter__text">
-          Figma é a ferramenta principal; Miro entra como apoio. Uso também Lovable e Claude Code para criar protótipos rápidos voltados a validações simples ou brainstorms, ajudando a tangibilizar ideias que no início parecem abstratas. A revisão sempre passa pelas heurísticas de usabilidade, com peso importante também para acessibilidade, considerando a diversidade de usuários, de diferentes idades a pessoas com deficiência visual, motora ou cognitiva. Nesta fase, já observo tempo de execução de tarefa e taxa de erro nos testes internos, mesmo sendo uma fase pré-lançamento.
-        </p>
-        <div class="proc-ai">
-          <span class="proc-ai__label" data-i18n="proc.ai-label">IA no processo</span>
-          <p class="proc-ai__text">Uso Lovable e Claude Code para prototipar hipóteses rapidamente. Quando a ideia ainda é abstrata, ter algo clicável em horas acelera a conversa com o time e antecipa problemas de fluxo antes mesmo de abrir o Figma. A IA ajuda a chegar num protótipo em menos tempo, mas sempre partindo do fluxo do usuário: a estrutura vem da jornada que precisa ser resolvida, e vou ajustando conforme o protótipo evolui e mostra o que funciona ou não. Também uso para gerar wireframes, variações de layout, componentes e textos, o que amplia o repertório de opções antes de fechar uma direção.</p>
-        </div>
       </div>
     </section>
 
-    <!-- 05 -->
     <section class="proc-chapter" id="ch-4">
       <span class="proc-chapter__ghost" aria-hidden="true">05</span>
       <span class="proc-chapter__mark" aria-hidden="true"></span>
       <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step5-title">Teste &amp; Iteração</span></h2>
-        <p class="proc-chapter__text">
-          Trabalho com testes moderados e não moderados, dependendo do projeto e do que faz mais sentido para a validação necessária. O número de participantes varia conforme o que o projeto e a empresa permitem em termos de tempo e acesso real a usuários.
+        <h2 class="proc-chapter__title"><span data-i18n="proc.step5-title">Teste e iteração</span></h2>
+        <p class="proc-chapter__text" data-i18n="proc.s5">Uso testes moderados ou não moderados, conforme o projeto e o acesso real a usuários. Observo onde a pessoa hesita, o que ela comenta sem ser perguntada e quanto tempo leva. Decido o que mudar pela gravidade do problema, não pela quantidade de relatos: uma dor de poucos power users pesa diferente da mesma dor em muitos usuários casuais.</p>
+        <p class="proc-prat">
+          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
+          <span data-i18n="proc.s5-prat">No Tasker, o teste em baixa fidelidade veio antes de investir em alta, para o erro sair barato.</span>
+          <a class="proc-prat__link" href="projeto.html?id=tasker#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
         </p>
-        <p class="proc-chapter__text">
-          Observo uma combinação de onde a pessoa hesita ou trava, comentários verbais espontâneos e tempo de execução da tarefa. A decisão de mudar o design depende mais da gravidade do problema do que da quantidade de relatos, e considera também o perfil do usuário. Um problema relatado por poucos power users pode não ter o mesmo peso que o mesmo problema relatado por muitos usuários casuais, o que pode indicar falta de intuitividade da ferramenta.
-        </p>
-        <div class="proc-ai">
-          <span class="proc-ai__label" data-i18n="proc.ai-label">IA no processo</span>
-          <p class="proc-ai__text">Uso ferramentas de IA para analisar os resultados dos testes e categorizar os feedbacks, o que ajuda a encontrar gaps que passariam batido numa leitura manual sessão por sessão. Ela cruza os relatos, aponta padrões de comportamento entre os participantes e sugere caminhos de melhoria. A leitura de gravidade e a decisão do que muda no design continuam comigo.</p>
-        </div>
       </div>
     </section>
 
-    <!-- 06 -->
     <section class="proc-chapter" id="ch-5">
       <span class="proc-chapter__ghost" aria-hidden="true">06</span>
       <span class="proc-chapter__mark" aria-hidden="true"></span>
       <div class="proc-chapter__inner">
-        <h2 class="proc-chapter__title"><span data-i18n="proc.step6-title">Entrega &amp; Aprendizado</span></h2>
-        <p class="proc-chapter__text">
-          Além das telas, a entrega inclui documentação completa de handoff e atualização do Design System. O acompanhamento começa já na primeira semana após o lançamento: verifico se os usuários estão enfrentando problemas novos que não existiam antes da implementação, sempre com base em dados reais.
+        <h2 class="proc-chapter__title"><span data-i18n="proc.step6-title">Entrega e acompanhamento</span></h2>
+        <p class="proc-chapter__text" data-i18n="proc.s6">Entrego as telas com handoff documentado e atualizo o Design System quando a solução se repete entre contas. Na primeira semana depois do lançamento acompanho se surgiram problemas que não existiam antes.</p>
+        <p class="proc-prat">
+          <span class="proc-prat__label" data-i18n="proc.prat">Na prática</span>
+          <span data-i18n="proc.s6-prat">No ReUse eu desenhei e implementei, o que me ensinou o custo real de cada decisão de design.</span>
+          <a class="proc-prat__link" href="projeto.html?id=reuse#pdSolutionBlock" data-cursor data-i18n="proc.prat-cta">ver o case</a>
         </p>
-        <p class="proc-chapter__text">
-          O fechamento do ciclo ainda não é um processo formal com repositório estruturado, mas é encarado como uma soft skill contínua: o aprendizado de cada projeto naturalmente vira legado e input para os próximos.
-        </p>
-        <div class="proc-ai">
-          <span class="proc-ai__label" data-i18n="proc.ai-label">IA no processo</span>
-          <p class="proc-ai__text">Uso IA como apoio para documentar decisões, montar o handoff e resumir os aprendizados do projeto. Ela também ajuda a transformar o feedback pós-entrega em insights aproveitáveis para o próximo ciclo, que é justamente a parte que costuma se perder quando o projeto fecha sem registro.</p>
-        </div>
       </div>
     </section>
 
-    <!-- FINAL -->
+    <section class="proc-ia">
+      <h2 class="proc-ia__title" data-i18n="proc.ai-title">Como eu uso IA</h2>
+      <p class="proc-ia__text" data-i18n="proc.ai-body">Uso IA no trabalho mecânico: organizar entrevistas e tickets, agrupar achados, gerar variações de layout, prototipar rápido com Lovable e Claude Code e documentar o handoff. O julgamento continua sendo meu: o que importa, o que muda e o que vai para o usuário.</p>
+    </section>
+
     <div class="proc-end" id="procEnd">
       <div class="proc-end__orb" aria-hidden="true"></div>
-      <h2 class="proc-end__title">O ciclo não termina.</h2>
-      <p class="proc-end__sub">Cada entrega vira input para a próxima descoberta. É assim que o produto amadurece.</p>
+      <h2 class="proc-end__title" data-i18n="proc.end-title">O ciclo não termina.</h2>
+      <p class="proc-end__sub" data-i18n="proc.end-sub">Cada entrega vira ponto de partida para a próxima descoberta.</p>
       <div class="proc-end__cta">
-        <a class="btn-pill" href="index.html#projetos" data-cursor data-cursor-label="Projetos" data-i18n="proc.cta">
-          Ver projetos
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
+        <a class="btn-pill" href="index.html#projetos" data-cursor data-cursor-label="Projetos" data-i18n="proc.cta">Ver projetos</a>
         <a class="pd-cta__contact" href="index.html#contato" data-cursor data-i18n="pd.contact">Vamos conversar →</a>
       </div>
     </div>
