@@ -70,7 +70,7 @@
   function observeReveal(scope) {
     var items = (scope || document).querySelectorAll(".reveal:not(.in-view)");
     items.forEach(stagger);
-    if (reduceMotion || !("IntersectionObserver" in window)) {
+    if (!("IntersectionObserver" in window)) {
       items.forEach(function (el) { el.classList.add("in-view"); });
       return;
     }
@@ -106,7 +106,7 @@
      O valor final já está no HTML, então sem JavaScript nada muda. */
   function initCountUp() {
     var items = document.querySelectorAll("[data-count]");
-    if (reduceMotion || !items.length || !("IntersectionObserver" in window)) return;
+    if (!items.length || !("IntersectionObserver" in window)) return;
 
     function run(el) {
       var target = Number(el.dataset.count);
