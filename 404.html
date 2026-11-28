@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<script>document.documentElement.classList.add("js");</script>
+<script>
+  document.documentElement.classList.add("js");
+  // Tema antes da primeira pintura, para a pagina nao piscar em claro.
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <title>Página não encontrada — Hannya Cavalcante</title>
 <meta name="description" content="Esta página não existe. Volte ao portfólio de Hannya Cavalcante, Product Designer." />
 <meta name="robots" content="noindex" />

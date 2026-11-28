@@ -85,9 +85,10 @@
       }
       try { localStorage.setItem("hc-theme", theme); } catch (e) {}
     }
-    var doSistema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    var saved = doSistema;
-    try { saved = localStorage.getItem("hc-theme") || doSistema; } catch (e) {}
+    // O escuro e o padrao do site. O claro continua a um clique, e a
+    // escolha de quem visita vence o padrao nas proximas visitas.
+    var saved = "dark";
+    try { saved = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
     apply(saved);
     if (btn) {
       btn.addEventListener("click", function () {

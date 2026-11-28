@@ -192,9 +192,10 @@
       }
       try { localStorage.setItem("hc-theme", theme); } catch (e) {}
     }
-    var doSistema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    let saved = doSistema;
-    try { saved = localStorage.getItem("hc-theme") || doSistema; } catch (e) {}
+    // O escuro e o padrao do site. O claro continua a um clique, e a
+    // escolha de quem visita vence o padrao nas proximas visitas.
+    let saved = "dark";
+    try { saved = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
     apply(saved);
     if (btn) {
       btn.addEventListener("click", function () {
@@ -366,20 +367,6 @@
   }
 
   /* ---------- Botões magnéticos ---------- */
-  function initMagnetic() {
-    if (window.matchMedia("(pointer: coarse)").matches) return;
-    document.querySelectorAll(".btn-pill, .btn-outline, .btn-send").forEach(function (btn) {
-      btn.addEventListener("mousemove", function (e) {
-        const r = btn.getBoundingClientRect();
-        const mx = e.clientX - r.left - r.width / 2;
-        const my = e.clientY - r.top - r.height / 2;
-        btn.style.transform = "translate(" + mx * 0.25 + "px, " + my * 0.35 + "px)";
-      });
-      btn.addEventListener("mouseleave", function () {
-        btn.style.transform = "";
-      });
-    });
-  }
 
   /* ---------- boot ---------- */
   document.addEventListener("DOMContentLoaded", function () {
@@ -396,6 +383,5 @@
     initScrollProgress();
     initCountUp();
     initTilt();
-    initMagnetic();
   });
 })();

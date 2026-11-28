@@ -479,17 +479,19 @@ section { position: relative; }
 
 /* Botoes diretos no lugar do campo que pedia so o e-mail: a pessoa nao
    sabia o que acontecia depois de clicar em Enviar. */
+/* Ação principal sozinha em cima, as duas secundárias embaixo: numa
+   fileira só elas disputavam o mesmo peso. */
 .contact__actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: 16px;
-  justify-content: center;
-  align-items: stretch;
   margin-top: clamp(28px, 4vw, 44px);
 }
+.contact__secundarias { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
 /* mesma altura, mesmo peso, mesmo tamanho nos tres */
-.contact__actions > .btn-pill,
-.contact__actions > .btn-outline {
+.contact__actions .btn-pill,
+.contact__actions .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -533,9 +535,9 @@ section { position: relative; }
 
 /* Exemplo de case em cada etapa do processo */
 .proc-prat {
-  margin-top: 20px;
-  padding-left: 16px;
-  border-left: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
   font-family: var(--font-body);
   font-size: var(--fs-md);
   line-height: 1.6;
@@ -563,11 +565,9 @@ section { position: relative; }
 /* Um bloco de IA no fim da pagina, no lugar de seis repetidos */
 .proc-ia {
   max-width: 760px;
-  margin: clamp(48px, 7vw, 88px) auto 0;
-  padding: clamp(24px, 3vw, 36px);
-  border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
-  border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--primary) 7%, transparent);
+  margin: clamp(56px, 8vw, 96px) auto 0;
+  padding: clamp(32px, 4vw, 44px) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
 }
 .proc-ia__title {
   font-family: var(--font-display);
@@ -1266,6 +1266,7 @@ html.has-fcursor * { cursor: none !important; }
 
 /* Botões magnéticos */
 .btn-pill, .btn-outline { will-change: transform; }
+.btn-pill:hover, .btn-outline:hover { transform: translateY(-2px); }
 
 /* Pulso nos nós da timeline quando ativos */
 .rail-node.in-view span { animation: nodePulse 2.4s ease-in-out infinite; }
@@ -1353,6 +1354,8 @@ html.has-fcursor * { cursor: none !important; }
   text-transform: uppercase;
   color: var(--brand-ink);
   margin: 0 0 14px;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.18em;
 }
 .pd-hero__title {
   font-family: var(--font-body);
@@ -1363,6 +1366,8 @@ html.has-fcursor * { cursor: none !important; }
   color: var(--text-900);
   margin: 0;
   max-width: 16ch;
+  max-width: 16ch;
+  text-wrap: balance;
 }
 .pd-hero__desc {
   font-family: var(--font-body);
@@ -1371,6 +1376,8 @@ html.has-fcursor * { cursor: none !important; }
   color: var(--text-600);
   max-width: 60ch;
   margin: 22px 0 0;
+  text-wrap: pretty;
+  max-width: 46ch;
   text-wrap: pretty;
 }
 .pd-hero__context {
@@ -1385,6 +1392,8 @@ html.has-fcursor * { cursor: none !important; }
   background: color-mix(in srgb, var(--primary) 8%, transparent);
   border-radius: 0 12px 12px 0;
   text-wrap: pretty;
+  max-width: 72ch;
+  margin-top: clamp(28px, 3.5vw, 44px);
 }
 /* Variante sem caixa (página Processo) */
 .pd-hero__context--bare {
@@ -1400,22 +1409,60 @@ html.has-fcursor * { cursor: none !important; }
 
 /* Colunas de largura igual: no flex elas ficavam tortas, cada rotulo
    comecando num ponto diferente. */
+/* Faixa unica com divisorias, no lugar de quatro colunas soltas sobre um
+   fio. As colunas tem a mesma largura, entao os rotulos alinham. */
 .pd-meta {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 24px 32px;
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid color-mix(in srgb, var(--text-400) 30%, transparent);
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0;
+  margin-top: clamp(32px, 4vw, 48px);
+  border: 1px solid color-mix(in srgb, var(--text-400) 26%, transparent);
+  border-radius: 20px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--surface-soft) 55%, var(--bg));
 }
-.pd-meta__item { display: flex; flex-direction: column; gap: 8px; }
+.pd-meta__item {
+  padding: 22px 24px;
+  border-right: 1px solid color-mix(in srgb, var(--text-400) 22%, transparent);
+}
+.pd-meta__item:last-child { border-right: 0; }
+.pd-meta__item { display: flex; flex-direction: column; gap: 6px; }
 .pd-meta__k { font-family: var(--font-ui); font-size: var(--fs-xs); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-600); }
 .pd-meta__v { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-md); color: var(--text-900); }
+
+/* Titulo de um lado, arte do outro. Antes a arte so aparecia depois de
+   meia tela de texto. */
+.pd-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(32px, 4vw, 64px);
+  align-items: center;
+  margin-top: clamp(20px, 3vw, 36px);
+}
+.pd-hero__col { min-width: 0; }
+.pd-hero__art { min-width: 0; }
+.pd-hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.pd-hero__acoes:empty { display: none; }
+.pd-hero__acoes .btn-pill {
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 26px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
 
 .pd-cover { margin-top: clamp(40px, 5vw, 64px); }
 .pd-cover__inner {
   width: 100%;
-  aspect-ratio: 16 / 8;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-section);
   background-size: cover;
   background-position: center;
@@ -1455,7 +1502,21 @@ html.has-fcursor * { cursor: none !important; }
 .pd-teammate__li { width: 17px; height: 17px; color: var(--primary-strong); opacity: 0; transform: translateX(-4px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
 .pd-teammate--link:hover .pd-teammate__li { opacity: 1; transform: translateX(0); }
 
-.pd-body { margin-top: clamp(56px, 7vw, 92px); }
+.pd-body { margin-top: clamp(56px, 7vw, 92px); counter-reset: bloco; }
+/* Numero antes do titulo: o case vira uma sequencia de etapas em vez de
+   uma pilha de paragrafos. */
+.pd-body > .pd-block > .pd-block__title::before,
+.pd-body > div > .pd-block > .pd-block__title::before {
+  counter-increment: bloco;
+  content: counter(bloco, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--brand-ink);
+  margin-bottom: 10px;
+}
 /* o menu e fixo: sem isso o salto para um bloco deixa o titulo atras dele */
 .pd-block, .pd-summary, section[id] { scroll-margin-top: 120px; }
 .pd-block { margin-bottom: clamp(44px, 6vw, 72px); max-width: 780px; }
@@ -1478,19 +1539,16 @@ html.has-fcursor * { cursor: none !important; }
 
 .pd-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .pd-result {
-  background: color-mix(in srgb, var(--primary) 8%, transparent);
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
-  border-radius: var(--radius-card);
-  padding: 28px 24px;
-  transition: transform 0.3s var(--ease);
+  padding: 28px 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
 }
-.pd-result:hover { transform: translateY(-6px); }
+
 .pd-result__num {
   font-family: var(--font-body);
   font-weight: 800;
   font-size: var(--fs-section);
   letter-spacing: -0.02em;
-  color: var(--primary-strong);
+  color: var(--text-900);
 }
 .pd-result__label { font-family: var(--font-body); font-size: var(--fs-md); line-height: 1.35; color: var(--text-600); margin-top: 8px; }
 
@@ -1506,13 +1564,8 @@ html.has-fcursor * { cursor: none !important; }
   display: none;
   font-family: var(--font-ui);
   font-size: var(--fs-sm);
-  color: var(--text-700);
-  background: color-mix(in srgb, var(--primary) 10%, transparent);
-  border: 1px solid color-mix(in srgb, var(--primary) 26%, transparent);
-  border-radius: 999px;
-  padding: 8px 16px;
-  margin: 0 0 16px;
-  width: fit-content;
+  color: var(--text-600);
+  margin: 16px 0 0;
 }
 .pd-langnote--center { margin-inline: auto; margin-bottom: 24px; }
 html[data-lang="en"] .pd-langnote { display: block; }
@@ -1627,11 +1680,78 @@ html[data-lang="en"] .pd-langnote { display: block; }
 .btn-pill--ghost:hover { background: var(--text-900); color: var(--bg); }
 [data-theme="dark"] .btn-pill--ghost { border-color: var(--primary); color: var(--text-900); }
 
+/* O case terminava empurrando direto para o proximo projeto. Agora ele
+   fecha pedindo conversa, que e o que um portfolio precisa provocar. */
+.pd-chamada { margin-top: clamp(64px, 9vw, 110px); }
+.pd-chamada__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-section);
+  background: linear-gradient(140deg, #2C2150 0%, #190A33 55%, #2A0B22 100%);
+  padding: clamp(40px, 6vw, 80px) clamp(28px, 5vw, 72px);
+  text-align: center;
+}
+.pd-chamada__inner::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 115, 255, 0.5), transparent 68%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+.pd-chamada__inner > * { position: relative; }
+.pd-chamada__eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C79BFF;
+  margin: 0 0 14px;
+}
+.pd-chamada__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-sub);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  max-width: 22ch;
+  margin: 0 auto 16px;
+  text-wrap: balance;
+}
+.pd-chamada__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 54ch;
+  margin: 0 auto clamp(26px, 3.5vw, 38px);
+  text-wrap: pretty;
+}
+.pd-chamada__cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.pd-chamada__cta .btn-pill {
+  box-sizing: border-box;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 27px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1;
+}
+.pd-chamada__cta .btn-pill--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.55); background: transparent; }
+.pd-chamada__cta .btn-pill--ghost:hover { background: #fff; color: #190A33; }
+
 .pd-next {
   display: flex;
   align-items: center;
   gap: 18px;
-  margin-top: clamp(56px, 8vw, 96px);
+  margin-top: clamp(28px, 4vw, 44px);
   padding: clamp(28px, 4vw, 44px);
   border-radius: var(--radius-section);
   background: var(--services-bg);
@@ -1667,8 +1787,10 @@ html[data-lang="en"] .pd-langnote { display: block; }
 @media (max-width: 1024px) {
   .hero__stage { grid-template-columns: 1fr; justify-items: center; }
   /* os tres botoes de contato com a mesma largura no celular */
-  .contact__actions { flex-direction: column; }
-  .contact__actions > * { width: 100%; justify-content: center; text-align: center; }
+  .contact__actions { align-items: stretch; }
+  .contact__secundarias { flex-direction: column; }
+  .contact__actions .btn-pill,
+  .contact__actions .btn-outline { width: 100%; }
   .hero__photo-wrap, .hero__aside--right { grid-column: 1; }
   .hero__aside { text-align: center; padding-bottom: 0; order: 3; max-width: 480px; }
   .hero__aside--right { text-align: center; justify-self: center; }
@@ -2051,9 +2173,82 @@ html[data-lang="en"] .pd-langnote { display: block; }
   .pd { padding-top: 96px; }
   .pd-cover__inner { aspect-ratio: 4 / 3; }
   .pd-results { grid-template-columns: 1fr; }
+  .pd-hero__grid { grid-template-columns: 1fr; gap: 28px; }
+  .pd-hero__art { order: -1; }
+  .pd-meta { grid-template-columns: 1fr; }
+  .pd-meta__item { border-right: 0; border-bottom: 1px solid color-mix(in srgb, var(--text-400) 22%, transparent); }
+  .pd-meta__item:last-child { border-bottom: 0; }
+  .pd-hero__title { max-width: none; }
   .pd-summary__grid { grid-template-columns: 1fr; gap: 24px; }
   .pd-team { grid-template-columns: 1fr; }
-  .pd-next { flex-wrap: wrap; gap: 12px; }
+  /* O case terminava empurrando direto para o proximo projeto. Agora ele
+   fecha pedindo conversa, que e o que um portfolio precisa provocar. */
+.pd-chamada { margin-top: clamp(64px, 9vw, 110px); }
+.pd-chamada__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-section);
+  background: linear-gradient(140deg, #2C2150 0%, #190A33 55%, #2A0B22 100%);
+  padding: clamp(40px, 6vw, 80px) clamp(28px, 5vw, 72px);
+  text-align: center;
+}
+.pd-chamada__inner::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 115, 255, 0.5), transparent 68%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+.pd-chamada__inner > * { position: relative; }
+.pd-chamada__eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C79BFF;
+  margin: 0 0 14px;
+}
+.pd-chamada__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-sub);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  max-width: 22ch;
+  margin: 0 auto 16px;
+  text-wrap: balance;
+}
+.pd-chamada__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 54ch;
+  margin: 0 auto clamp(26px, 3.5vw, 38px);
+  text-wrap: pretty;
+}
+.pd-chamada__cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.pd-chamada__cta .btn-pill {
+  box-sizing: border-box;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 27px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1;
+}
+.pd-chamada__cta .btn-pill--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.55); background: transparent; }
+.pd-chamada__cta .btn-pill--ghost:hover { background: #fff; color: #190A33; }
+
+.pd-next { flex-wrap: wrap; gap: 12px; }
   .pd-next__name { flex: 1 1 100%; order: 2; }
   .pd-next__arrow { order: 3; }
   .fcursor { display: none !important; }
@@ -2096,7 +2291,74 @@ html[data-lang="en"] .pd-langnote { display: block; }
   .pd-block__text { font-size: var(--fs-md); }
   .pd-cta { flex-direction: column; align-items: stretch; gap: 16px; }
   .pd-cta .btn-pill { width: 100%; justify-content: center; }
-  .pd-next { padding: 24px; }
+  /* O case terminava empurrando direto para o proximo projeto. Agora ele
+   fecha pedindo conversa, que e o que um portfolio precisa provocar. */
+.pd-chamada { margin-top: clamp(64px, 9vw, 110px); }
+.pd-chamada__inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-section);
+  background: linear-gradient(140deg, #2C2150 0%, #190A33 55%, #2A0B22 100%);
+  padding: clamp(40px, 6vw, 80px) clamp(28px, 5vw, 72px);
+  text-align: center;
+}
+.pd-chamada__inner::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(177, 115, 255, 0.5), transparent 68%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+.pd-chamada__inner > * { position: relative; }
+.pd-chamada__eyebrow {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #C79BFF;
+  margin: 0 0 14px;
+}
+.pd-chamada__title {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-sub);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  max-width: 22ch;
+  margin: 0 auto 16px;
+  text-wrap: balance;
+}
+.pd-chamada__text {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+  max-width: 54ch;
+  margin: 0 auto clamp(26px, 3.5vw, 38px);
+  text-wrap: pretty;
+}
+.pd-chamada__cta { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.pd-chamada__cta .btn-pill {
+  box-sizing: border-box;
+  height: 54px;
+  padding: 0 30px;
+  border-radius: 27px;
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1;
+}
+.pd-chamada__cta .btn-pill--ghost { color: #fff; border-color: rgba(255, 255, 255, 0.55); background: transparent; }
+.pd-chamada__cta .btn-pill--ghost:hover { background: #fff; color: #190A33; }
+
+.pd-next { padding: 24px; }
   .pd-next__name { font-size: var(--fs-sub); }
 }
 
@@ -2151,20 +2413,15 @@ html[data-lang="en"] .pd-langnote { display: block; }
   gap: 20px;
 }
 .value-card {
-  background: var(--surface-soft);
-  border: 1px solid color-mix(in srgb, var(--text-400) 18%, transparent);
-  border-left: 3px solid var(--primary);
-  border-radius: 0 20px 20px 0;
-  padding: 28px 32px;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
+  border-radius: 0;
+  padding: 28px 0 0;
   transition: transform 0.25s var(--ease), border-color 0.25s var(--ease),
               box-shadow 0.25s var(--ease);
 }
-.value-card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
-  border-left-color: var(--primary-strong);
-  box-shadow: 0 12px 32px color-mix(in srgb, var(--primary) 12%, transparent);
-}
+.value-card:hover { border-top-color: var(--text-900); }
 .value-card__title {
   font-family: var(--font-body);
   font-weight: 700;
@@ -2185,9 +2442,148 @@ html[data-lang="en"] .pd-langnote { display: block; }
   .about__intro { grid-template-columns: 1fr; gap: 20px; }
   .value-grid { grid-template-columns: 1fr; gap: 16px; }
   .about__sub { margin: 48px 0 24px; }
-  .value-card { padding: 24px; }
+  .value-card { padding: 24px 0 0; }
 }
 
+
+/* ============================================================
+   RÉGUA DE ETAPAS, DESTAQUE E PARES
+   Construídos com fio, tipo e espaço. Sem caixa tingida e sem barra
+   colorida na borda.
+   ============================================================ */
+.pd-etapas { margin-top: clamp(40px, 5vw, 64px); }
+.pd-etapas__lista {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+}
+.pd-etapa {
+  position: relative;
+  min-width: 0;
+  padding: 28px 28px 0 0;
+}
+.pd-etapa::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--text-900);
+  transition: width 0.6s var(--ease);
+}
+.pd-etapa--feito::before, .pd-etapa--atual::before { width: 100%; }
+.pd-etapa--atual::before { width: 50%; }
+.pd-etapa__marca { display: none; }
+.pd-etapa__n {
+  display: block;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  color: var(--text-400);
+  margin-bottom: 10px;
+}
+.pd-etapa--feito .pd-etapa__n, .pd-etapa--atual .pd-etapa__n { color: var(--text-900); }
+.pd-etapa__nome {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+  color: var(--text-400);
+  text-wrap: balance;
+}
+.pd-etapa--feito .pd-etapa__nome { color: var(--text-900); }
+.pd-etapa--atual .pd-etapa__nome { color: var(--text-900); }
+.pd-etapa__nota {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-700);
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+.pd-etapa--proxima .pd-etapa__nota { color: var(--text-600); }
+
+/* Destaque: o número que sustenta o case, em escala de cartaz */
+.pd-destaque {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: clamp(24px, 3vw, 44px);
+  max-width: 780px;
+  margin: clamp(8px, 1.5vw, 16px) 0 clamp(52px, 7vw, 84px);
+  padding: clamp(28px, 3.5vw, 40px) 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+}
+.pd-destaque__num {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: var(--fs-page);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--text-900);
+}
+.pd-destaque__texto {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--text-700);
+  max-width: 42ch;
+  text-wrap: pretty;
+}
+
+/* Pares antes/depois: duas colunas separadas por um fio */
+.pd-pares { display: grid; gap: clamp(28px, 3.5vw, 44px); margin-top: clamp(24px, 3vw, 36px); }
+.pd-par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(28px, 4vw, 56px);
+}
+.pd-par__lado { min-width: 0; }
+.pd-par__lado--depois {
+  padding-left: clamp(28px, 4vw, 56px);
+  margin-left: calc(-1 * clamp(28px, 4vw, 56px) / 2);
+  border-left: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+}
+.pd-par__rotulo {
+  display: block;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-400);
+  margin-bottom: 12px;
+}
+.pd-par__lado--depois .pd-par__rotulo { color: var(--text-900); }
+.pd-par__lado p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+  line-height: 1.6;
+  color: var(--text-700);
+  text-wrap: pretty;
+}
+.pd-par__lado--depois p { color: var(--text-900); }
+.pd-par__seta { display: none; }
+
+@media (max-width: 900px) {
+  .pd-etapas__lista { grid-auto-flow: row; border-top: 0; }
+  .pd-etapa { padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--text-900) 12%, transparent); }
+  .pd-etapa::before { top: -1px; }
+  .pd-par { grid-template-columns: 1fr; row-gap: 24px; }
+  .pd-par__lado--depois { padding-left: 0; margin-left: 0; border-left: 0; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent); }
+  .pd-destaque { grid-template-columns: 1fr; row-gap: 14px; }
+}
 /* ============================================================
    RESUMO DO CASE EM 4 COLUNAS
    ============================================================ */
@@ -2260,7 +2656,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
 }
 .pd-list li {
   position: relative;
-  padding-left: 24px;
+  padding-left: 28px;
   font-family: var(--font-body);
   font-size: var(--fs-lead);
   line-height: 1.6;
@@ -2270,12 +2666,11 @@ html[data-lang="en"] .pd-langnote { display: block; }
 .pd-list li::before {
   content: "";
   position: absolute;
-  left: 4px;
-  top: 12px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--primary);
+  left: 0;
+  top: 15px;
+  width: 14px;
+  height: 1px;
+  background: color-mix(in srgb, var(--text-900) 40%, transparent);
 }
 .pd-list strong { color: var(--text-900); font-weight: 700; }
 
@@ -2291,29 +2686,21 @@ html[data-lang="en"] .pd-langnote { display: block; }
    NOTA DE FECHAMENTO DO CASE
    ============================================================ */
 .pd-nota {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-  background: color-mix(in srgb, var(--primary) 6%, var(--bg));
-  border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent);
-  border-left: 3px solid var(--primary);
-  border-radius: 0 16px 16px 0;
-  padding: 24px 28px;
+  max-width: 780px;
+  padding: clamp(24px, 3vw, 32px) 0 0;
+  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
 }
 .pd-nota__badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-ui);
-  font-weight: 800;
+  font-weight: 600;
   font-size: var(--fs-xs);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #fff;
-  background: var(--primary-strong);
-  border-radius: 999px;
-  padding: 8px 12px;
+  color: var(--text-900);
+  margin-bottom: 12px;
 }
 .pd-nota__badge::before {
   content: "";

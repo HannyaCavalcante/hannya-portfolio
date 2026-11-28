@@ -6,7 +6,15 @@
 <!-- Marca que o JavaScript esta ativo. As animacoes de entrada so escondem o
      conteudo sob .js, entao sem JavaScript tudo aparece normalmente. Inline e
      no <head> para rodar antes da primeira pintura e nao piscar. -->
-<script>document.documentElement.classList.add("js");</script>
+<script>
+  document.documentElement.classList.add("js");
+  // Tema antes da primeira pintura, para a pagina nao piscar em claro.
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <title>Hannya Cavalcante — Product Designer</title>
 <meta name="description" content="Portfólio de Hannya Cavalcante, Product Designer atuando em CRM SaaS B2B: mapeamento de fluxos, design de interfaces, Design System e handoff com engenharia." />
 <link rel="canonical" href="https://hannya-portfolio.vercel.app/" />
@@ -340,9 +348,11 @@
   <section class="contact section-pad container" id="contato" data-screen-label="Contato">
     <h2 class="contact__title reveal" data-i18n="contact.title">Me manda uma mensagem.</h2>
     <div class="contact__actions reveal" data-delay="1">
-      <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor data-i18n="contact.email">Enviar e-mail</a>
-      <a class="btn-outline" href="https://www.linkedin.com/in/hannyacavalcante/" target="_blank" rel="noopener" data-cursor>LinkedIn</a>
-      <a class="btn-outline" href="https://www.behance.net/hannyacavalcante" target="_blank" rel="noopener" data-cursor>Behance</a>
+      <a class="btn-pill contact__principal" href="mailto:hannyacavalcante@hotmail.com" data-cursor data-i18n="contact.email">Enviar e-mail</a>
+      <div class="contact__secundarias">
+        <a class="btn-outline" href="https://www.linkedin.com/in/hannyacavalcante/" target="_blank" rel="noopener" data-cursor>LinkedIn</a>
+        <a class="btn-outline" href="https://www.behance.net/hannyacavalcante" target="_blank" rel="noopener" data-cursor>Behance</a>
+      </div>
     </div>
     <div class="contact__badge">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1 13-3-3 1.4-1.4L11 12.2l4.6-4.6L17 9l-6 6z"/></svg>

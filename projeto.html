@@ -6,7 +6,15 @@
 <!-- Marca que o JavaScript esta ativo. As animacoes de entrada so escondem o
      conteudo sob .js, entao sem JavaScript tudo aparece normalmente. Inline e
      no <head> para rodar antes da primeira pintura e nao piscar. -->
-<script>document.documentElement.classList.add("js");</script>
+<script>
+  document.documentElement.classList.add("js");
+  // Tema antes da primeira pintura, para a pagina nao piscar em claro.
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <title>Projeto — Hannya Cavalcante</title>
 <meta name="description" content="Detalhes do projeto — portfólio de Hannya Cavalcante." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,12 +63,20 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
         <span data-i18n="pd.back">Voltar aos projetos</span>
       </a>
-      <p class="pd-hero__cat" id="pdCategory"></p>
-      <h1 class="pd-hero__title" id="pdTitle"></h1>
-      <p class="pd-hero__desc" id="pdDesc"></p>
-      <p class="pd-langnote" data-i18n="pd.langnote">O conteúdo deste case está em português.</p>
-      <p class="pd-hero__context" id="pdContext" hidden></p>
+      <div class="pd-hero__grid">
+        <div class="pd-hero__col">
+          <p class="pd-hero__cat" id="pdCategory"></p>
+          <h1 class="pd-hero__title" id="pdTitle"></h1>
+          <p class="pd-hero__desc" id="pdDesc"></p>
+          <p class="pd-langnote" data-i18n="pd.langnote">O conteúdo deste case está em português.</p>
+          <div class="pd-hero__acoes" id="pdHeroLinks"></div>
+        </div>
+        <div class="pd-hero__art" id="pdCoverWrap">
+          <div class="pd-cover__inner" id="pdCover"></div>
+        </div>
+      </div>
 
+      <p class="pd-hero__context" id="pdContext" hidden></p>
       <div class="pd-meta" id="pdMeta"></div>
     </header>
 
@@ -82,10 +98,10 @@
       </div>
     </div>
 
-    <!-- COVER -->
-    <div class="pd-cover container" id="pdCoverWrap">
-      <div class="pd-cover__inner" id="pdCover"></div>
-    </div>
+    <!-- RÉGUA DE ETAPAS: onde o case está e para onde vai -->
+    <section class="pd-etapas container" id="pdEtapasBlock" hidden aria-label="Etapas do projeto">
+      <ol class="pd-etapas__lista" id="pdEtapas"></ol>
+    </section>
 
     <!-- BODY -->
     <div class="pd-body container">
@@ -98,6 +114,11 @@
         <h2 class="pd-block__title" data-i18n="pd.challenge">O desafio</h2>
         <p class="pd-block__text" id="pdChallenge"></p>
       </section>
+
+      <figure class="pd-destaque reveal" id="pdDestaqueBlock" hidden>
+        <div class="pd-destaque__num" id="pdDestaqueNum"></div>
+        <figcaption class="pd-destaque__texto" id="pdDestaqueTexto"></figcaption>
+      </figure>
 
       <section class="pd-block reveal" id="pdSolutionBlock">
         <h2 class="pd-block__title" data-i18n="pd.solution">A solução</h2>
@@ -128,18 +149,20 @@
         </div>
       </section>
 
-      <div class="pd-cta reveal">
-        <a class="btn-pill" id="pdLink" href="#" target="_blank" rel="noopener" data-cursor data-cursor-label="Behance">
-          Ver no Behance
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a class="btn-pill btn-pill--ghost" id="pdLink2" href="#" target="_blank" rel="noopener" data-cursor data-cursor-label="Protótipo" hidden>
-          Ver protótipo
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <a class="pd-cta__contact" href="index.html#contato" data-cursor data-i18n="pd.contact">Vamos conversar →</a>
+</div>
+
+    <!-- CHAMADA -->
+    <section class="pd-chamada container">
+      <div class="pd-chamada__inner">
+        <p class="pd-chamada__eyebrow" data-i18n="pd.chamada-eyebrow">Gostou do processo?</p>
+        <h2 class="pd-chamada__title" data-i18n="pd.chamada-title">É assim que eu trabalho em produto todos os dias.</h2>
+        <p class="pd-chamada__text" data-i18n="pd.chamada-text">Se o seu time tem um problema que ninguém conseguiu nomear direito ainda, é o tipo de coisa que eu gosto de pegar.</p>
+        <div class="pd-chamada__cta">
+          <a class="btn-pill" href="mailto:hannyacavalcante@hotmail.com" data-cursor data-i18n="contact.email">Enviar e-mail</a>
+          <a class="btn-pill btn-pill--ghost" href="https://www.linkedin.com/in/hannyacavalcante/" target="_blank" rel="noopener" data-cursor>LinkedIn</a>
+        </div>
       </div>
-    </div>
+    </section>
 
     <!-- PRÓXIMO PROJETO -->
     <a class="pd-next container" id="pdNext" data-cursor data-cursor-label="Próximo">

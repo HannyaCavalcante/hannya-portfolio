@@ -6,7 +6,15 @@
 <!-- Marca que o JavaScript esta ativo. As animacoes de entrada so escondem o
      conteudo sob .js, entao sem JavaScript tudo aparece normalmente. Inline e
      no <head> para rodar antes da primeira pintura e nao piscar. -->
-<script>document.documentElement.classList.add("js");</script>
+<script>
+  document.documentElement.classList.add("js");
+  // Tema antes da primeira pintura, para a pagina nao piscar em claro.
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <title>Processo — Hannya Cavalcante</title>
 <meta name="description" content="Como Hannya Cavalcante pensa e trabalha — framework de produto de ponta a ponta." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

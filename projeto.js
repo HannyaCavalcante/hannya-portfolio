@@ -95,6 +95,22 @@
     const cover = el("pdCover");
     const coverWrap = el("pdCoverWrap");
     if (p.coverBanner && coverWrap) coverWrap.classList.add("pd-cover--banner");
+    // Os botoes de link viviam no rodape do case, a uma rolagem inteira do
+    // topo. Quem quer so o protótipo ou o Behance nao deveria ter que
+    // procurar. Eles sobem para o hero e o rodape fica so com o contato.
+    var heroLinks = el("pdHeroLinks");
+    if (heroLinks) {
+      var botoes = [];
+      if (p.link) botoes.push([p.link, p.linkLabel || "Ver no Behance", "btn-pill"]);
+      if (p.link2) botoes.push([p.link2, p.link2Label || "Ver protótipo", "btn-pill btn-pill--ghost"]);
+      if (p.link3) botoes.push([p.link3, p.link3Label || "Ver vídeo", "btn-pill btn-pill--ghost"]);
+      heroLinks.innerHTML = botoes
+        .map(function (b) {
+          return '<a class="' + b[2] + '" href="' + b[0] + '" target="_blank" rel="noopener" data-cursor>' + b[1] + "</a>";
+        })
+        .join("");
+      heroLinks.hidden = !botoes.length;
+    }
     if (p.cover) {
       cover.style.backgroundImage = "url(" + p.cover + ")";
       cover.classList.add("pd-cover__inner--image");
@@ -128,6 +144,33 @@
       el("pdNota").textContent = p.nota;
     }
 
+    /* Regua de etapas: diz de relance o que ja foi feito, o que esta em
+       curso e o que vem depois. Num case em andamento isso vale mais que
+       um paragrafo explicando o mesmo. */
+    var etapasBloco = el("pdEtapasBlock");
+    if (etapasBloco && p.etapas && p.etapas.length) {
+      etapasBloco.hidden = false;
+      el("pdEtapas").innerHTML = p.etapas
+        .map(function (e, i) {
+          var estado = e.estado || "feito";
+          var n = ("0" + (i + 1)).slice(-2);
+          return '<li class="pd-etapa pd-etapa--' + estado + '">' +
+            '<span class="pd-etapa__marca" aria-hidden="true"></span>' +
+            '<span class="pd-etapa__n">' + n + "</span>" +
+            '<span class="pd-etapa__nome">' + e.nome + "</span>" +
+            (e.nota ? '<span class="pd-etapa__nota">' + e.nota + "</span>" : "") +
+            "</li>";
+        })
+        .join("");
+    }
+
+    /* Destaque: o achado que sustenta o case, em tamanho de cartaz */
+    if (p.destaque && el("pdDestaqueBlock")) {
+      el("pdDestaqueBlock").hidden = false;
+      el("pdDestaqueNum").textContent = p.destaque.num;
+      el("pdDestaqueTexto").textContent = p.destaque.texto;
+    }
+
     /* blocos livres: cada case decide quais fazem sentido */
     var secoes = el("pdSecoes");
     if (secoes) {
@@ -142,6 +185,25 @@
                 return "<li>" + (i.forte ? "<strong>" + i.forte + "</strong> " : "") + i.texto + "</li>";
               }).join("") +
               "</ul>";
+          }
+          // pares antes/depois: a mudanca fica visivel sem precisar comparar
+          // dois paragrafos de memoria
+          if (sec.pares && sec.pares.length) {
+            corpo += '<div class="pd-pares">' +
+              sec.pares.map(function (par) {
+                return '<div class="pd-par">' +
+                  '<div class="pd-par__lado pd-par__lado--antes">' +
+                    '<span class="pd-par__rotulo">' + (par.rotuloAntes || "Como era") + "</span>" +
+                    "<p>" + par.antes + "</p>" +
+                  "</div>" +
+                  '<span class="pd-par__seta" aria-hidden="true">&#8594;</span>' +
+                  '<div class="pd-par__lado pd-par__lado--depois">' +
+                    '<span class="pd-par__rotulo">' + (par.rotuloDepois || "Como fica") + "</span>" +
+                    "<p>" + par.depois + "</p>" +
+                  "</div>" +
+                "</div>";
+              }).join("") +
+              "</div>";
           }
           return '<section class="pd-block reveal">' +
             '<h2 class="pd-block__title">' + sec.titulo + "</h2>" + corpo +
@@ -198,55 +260,6 @@
         .join("");
     }
 
-    /* link */
-    // sem link o botao apontaria para "#", entao escondemos em vez de
-    // deixar um botao que nao leva a lugar nenhum
-    if (!p.link) { var semLink = el("pdLink"); if (semLink) semLink.hidden = true; }
-    if (p.link) el("pdLink").href = p.link;
-    var linkLabel = "Ver no Behance";
-    if (p.linkLabel) linkLabel = p.linkLabel;
-    else if (p.link && /figma\.com/.test(p.link)) linkLabel = "Ver no Figma";
-    else if (p.link && /behance\.net/.test(p.link)) linkLabel = "Ver no Behance";
-    else if (p.link && /medium\.com/.test(p.link)) linkLabel = "Ler estudo de caso";
-    var linkBtn = el("pdLink");
-    if (linkBtn) {
-      var svg = linkBtn.querySelector("svg");
-      linkBtn.textContent = linkLabel + " ";
-      if (svg) linkBtn.appendChild(svg);
-      linkBtn.setAttribute("data-cursor-label", linkLabel.replace("Ver no ", "").replace("Ler ", ""));
-    }
-
-    /* segundo link (ex.: protótipo) */
-    var link2Btn = el("pdLink2");
-    if (link2Btn) {
-      if (p.link2) {
-        link2Btn.href = p.link2;
-        var label2 = p.link2Label || "Ver protótipo";
-        var svg2 = link2Btn.querySelector("svg");
-        link2Btn.textContent = label2 + " ";
-        if (svg2) link2Btn.appendChild(svg2);
-        link2Btn.setAttribute("data-cursor-label", label2.replace("Ver ", "").replace("no ", ""));
-        link2Btn.hidden = false;
-      } else {
-        link2Btn.hidden = true;
-      }
-    }
-
-    /* terceiro link (ex.: YouTube) */
-    var link3Btn = el("pdLink3");
-    if (link3Btn) {
-      if (p.link3) {
-        link3Btn.href = p.link3;
-        var label3 = p.link3Label || "Ver vídeo";
-        var svg3 = link3Btn.querySelector("svg");
-        link3Btn.textContent = label3 + " ";
-        if (svg3) link3Btn.appendChild(svg3);
-        link3Btn.setAttribute("data-cursor-label", label3.replace("Assistir no ", ""));
-        link3Btn.hidden = false;
-      } else {
-        link3Btn.hidden = true;
-      }
-    }
 
     /* próximo projeto */
     const next = DATA[(index + 1) % DATA.length];
@@ -293,8 +306,10 @@
       }
       try { localStorage.setItem("hc-theme", theme); } catch (e) {}
     }
-    let saved = "light";
-    try { saved = localStorage.getItem("hc-theme") || "light"; } catch (e) {}
+    // O escuro e o padrao do site. O claro continua a um clique, e a
+    // escolha de quem visita vence o padrao nas proximas visitas.
+    let saved = "dark";
+    try { saved = localStorage.getItem("hc-theme") || "dark"; } catch (e) {}
     apply(saved);
     if (btn) {
       btn.addEventListener("click", function () {
