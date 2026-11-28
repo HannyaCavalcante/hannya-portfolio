@@ -1,0 +1,47 @@
+<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Niveis de urgencia: uma linha por tipo de aviso e uma coluna por jeito de ser avisado">
+  <defs>
+    <style>
+      .q  { fill: none; stroke: #8C7DB0; stroke-width: 1.4; }
+      .qf { fill: #241338; stroke: #8C7DB0; stroke-width: 1.4; }
+      .l  { fill: #B9AAD6; }
+      .ll { fill: #6E5F94; }
+      .a  { fill: #B173FF; }
+      .af { fill: #B173FF; fill-opacity: 0.22; stroke: #B173FF; stroke-width: 1.6; }
+      text { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #B9AAD6; }
+      .t  { font-size: 12px; font-weight: 700; fill: #F4EEFF; }
+      .m  { font-size: 10px; fill: #6E5F94; }
+    </style>
+  </defs>
+  <rect width="480" height="300" rx="14" fill="#160A2B"/>
+  <rect x="0.7" y="0.7" width="478.6" height="298.6" rx="13.3" fill="none" stroke="#2E1F4D"/>
+
+  <rect x="24" y="24" width="432" height="54" rx="8" fill="#241338" stroke="#B173FF" stroke-opacity="0.5"/>
+  <circle cx="48" cy="51" r="9" class="af"/>
+  <rect x="68" y="40" width="150" height="7" rx="3.5" fill="#F4EEFF"/>
+  <rect x="68" y="55" width="100" height="5" rx="2.5" class="ll"/>
+  <rect x="330" y="40" width="48" height="22" rx="11" class="q"/><text x="343" y="55" class="m">abrir</text>
+  <rect x="386" y="40" width="54" height="22" rx="11" class="q"/><text x="396" y="55" class="m">adiar</text>
+  <text class="t" x="24" y="110">Como você quer ser avisado?</text>
+  <g class="m">
+    <text x="236" y="134">agora</text><text x="294" y="134">resumo</text><text x="352" y="134">só no sino</text><text x="416" y="134">desligado</text>
+  </g>
+  <g>
+    <text x="24" y="162">Me mencionaram</text>
+    <text x="24" y="190">Tarefa vencendo</text>
+    <text x="24" y="218">Integração</text>
+    <text x="24" y="246">Automação rodou</text>
+  </g>
+  <g>
+    <line x1="24" y1="172" x2="456" y2="172" stroke="#2E1F4D"/>
+    <line x1="24" y1="200" x2="456" y2="200" stroke="#2E1F4D"/>
+    <line x1="24" y1="228" x2="456" y2="228" stroke="#2E1F4D"/>
+  </g>
+  <g>
+    <circle cx="248" cy="158" r="6" class="a"/><circle cx="306" cy="158" r="6" class="q"/><circle cx="366" cy="158" r="6" class="q"/><circle cx="428" cy="158" r="6" class="q"/>
+    <circle cx="248" cy="186" r="6" class="a"/><circle cx="306" cy="186" r="6" class="q"/><circle cx="366" cy="186" r="6" class="q"/><circle cx="428" cy="186" r="6" class="q"/>
+    <circle cx="248" cy="214" r="6" class="q"/><circle cx="306" cy="214" r="6" class="a"/><circle cx="366" cy="214" r="6" class="q"/><circle cx="428" cy="214" r="6" class="q"/>
+    <circle cx="248" cy="242" r="6" class="q"/><circle cx="306" cy="242" r="6" class="q"/><circle cx="366" cy="242" r="6" class="q"/><circle cx="428" cy="242" r="6" class="a"/>
+  </g>
+  <text x="24" y="276" class="m">padrão: gente e prazo na hora, máquina no resumo do dia</text>
+
+</svg>

@@ -1,0 +1,43 @@
+<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Resumo do dia: o que e de hoje e o que esta esperando, com a automacao fechada numa linha">
+  <defs>
+    <style>
+      .q  { fill: none; stroke: #8C7DB0; stroke-width: 1.4; }
+      .qf { fill: #241338; stroke: #8C7DB0; stroke-width: 1.4; }
+      .l  { fill: #B9AAD6; }
+      .ll { fill: #6E5F94; }
+      .a  { fill: #B173FF; }
+      .af { fill: #B173FF; fill-opacity: 0.22; stroke: #B173FF; stroke-width: 1.6; }
+      text { font-family: Inter, system-ui, sans-serif; font-size: 11px; fill: #B9AAD6; }
+      .t  { font-size: 12px; font-weight: 700; fill: #F4EEFF; }
+      .m  { font-size: 10px; fill: #6E5F94; }
+    </style>
+  </defs>
+  <rect width="480" height="300" rx="14" fill="#160A2B"/>
+  <rect x="0.7" y="0.7" width="478.6" height="298.6" rx="13.3" fill="none" stroke="#2E1F4D"/>
+
+  <rect x="24" y="24" width="432" height="252" rx="8" class="q"/>
+  <text class="t" x="44" y="54">Bom dia</text>
+  <text x="44" y="72" class="m">seu resumo de terça, 8h</text>
+  <line x1="44" y1="84" x2="436" y2="84" stroke="#2E1F4D"/>
+  <text x="44" y="106" class="l" font-size="11">Hoje</text>
+  <g>
+    <rect x="44" y="116" width="118" height="46" rx="8" class="q"/>
+    <text x="58" y="142" class="t" font-size="18">3</text><text x="84" y="142" class="m">reuniões</text>
+    <rect x="176" y="116" width="118" height="46" rx="8" class="q"/>
+    <text x="190" y="142" class="t" font-size="18">5</text><text x="216" y="142" class="m">tarefas</text>
+    <rect x="308" y="116" width="128" height="46" rx="8" class="q"/>
+    <text x="322" y="142" class="t" font-size="18">1</text><text x="348" y="142" class="m">proposta vence</text>
+  </g>
+  <text x="44" y="186" class="l" font-size="11">Precisa de você (2)</text>
+  <g>
+    <circle cx="54" cy="206" r="7" class="q"/><rect x="72" y="200" width="180" height="6" rx="3" class="ll"/>
+    <rect x="356" y="196" width="80" height="20" rx="10" class="q"/><text x="374" y="210" class="m">resolver</text>
+  </g>
+  <g>
+    <rect x="44" y="228" width="392" height="26" rx="6" class="af"/>
+    <text x="56" y="245" fill="#E9DCFF" font-size="11">Mudou desde ontem (14)</text>
+    <text x="300" y="245" class="m">integrações 13 · colegas 1</text>
+  </g>
+  <text x="44" y="272" class="m">o ruído vira uma linha só, com a contagem</text>
+
+</svg>

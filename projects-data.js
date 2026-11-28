@@ -203,9 +203,10 @@ window.PROJECTS_DATA = [
     tag: "Banco",
     name: "Redesign do app Itaú: home e fluxos principais",
     category: "Case acadêmico · EBAC · Setor bancário",
-    desc: "Redesenho da home e dos fluxos mais usados do app do Itaú, conduzido pelo Double Diamond, com pesquisa, teste de usabilidade e acessibilidade como critério de aprovação.",
-    variant: "dark",
-    cover: "assets/itau-cover.svg",
+    desc: "Pesquisa com 23 pessoas mostrou que 82% tinham dificuldade de navegação. Redesenhei a home e os fluxos mais usados para que a pessoa saiba para onde olhar primeiro.",
+    variant: "image",
+    image: "assets/thumb-itau.jpg",
+    cover: "assets/thumb-itau.jpg",
     hideName: true,
     year: "2025",
     role: "UX/UI Designer (projeto individual)",
@@ -218,9 +219,31 @@ window.PROJECTS_DATA = [
       "Um app bancário é aberto com pressa: para pagar uma conta que vence hoje, conferir se o dinheiro caiu ou transferir antes que a loja feche. Nesse contexto cada elemento a mais na tela cobra um preço em atenção. Parti dessa premissa para redesenhar a home do app e os fluxos mais usados, pagar e transferir, conduzindo o projeto pelo Double Diamond: descoberta, definição, desenvolvimento e entrega, com a decisão de cada fase apoiada em dado e não em preferência.",
     challenge:
       "Saldo, atalhos, avisos e promoções disputavam o mesmo espaço, sem uma ordem que dissesse ao usuário para onde olhar primeiro. O efeito aparecia nas tarefas mais banais, que são também as de maior frequência. E o público de um banco de varejo não é um recorte confortável: são todas as idades, todos os níveis de familiaridade com tecnologia e pessoas com deficiência usando leitor de tela. Contraste insuficiente, alvos de toque pequenos e ordem de leitura mal definida deixavam parte desse público de fora.",
+    destaque: {
+      num: "82%",
+      texto: "das 23 pessoas pesquisadas relatavam dificuldade de navegação. O problema não era o que o app fazia, era achar onde ficava.",
+    },
     solutionTitle: "Decisões de design",
     solution:
       "A pesquisa veio de questionário e de entrevistas, e foi ela que definiu a persona e as prioridades do redesenho. A partir dos insights estabeleci uma hierarquia visual em três níveis, separando informação principal, ação e secundário, e a apliquei sobre a tipografia Itaú Display e a paleta da marca, mantendo a identidade do banco enquanto reduzia a carga cognitiva. Os fluxos críticos foram reescritos em etapas claras, cada uma com confirmação e feedback. O protótipo navegável foi montado no Marvel App e testado com usuários. A acessibilidade entrou como critério de aprovação e não como revisão final: nenhuma tela avançava sem contraste, dimensionamento de alvo de toque e ordem de leitura validados.",
+    secoes: [
+      {
+        titulo: "Os três pontos de fricção",
+        texto: "A pesquisa qualitativa foi com usuários reais de bancos diferentes, não só do Itaú. Três problemas apareceram em praticamente todas as conversas.",
+        itens: [
+          { forte: "Complexidade na navegação.", texto: "Dificuldade em localizar funcionalidades básicas. “Entender aonde ficam as coisas é o maior problema pra mim.”" },
+          { forte: "Falta de personalização.", texto: "A tela é a mesma para perfis financeiros muito diferentes. “Não é muito prático ver meus boletos, fica perdido no meio de tanta coisa.”" },
+          { forte: "Acessibilidade limitada.", texto: "Daltonismo e baixa visão ficavam de fora da leitura da tela. “Tenho daltonismo e de vez em quando não consigo navegar direito.”" },
+        ],
+      },
+    ],
+    resultsTitle: "O que a pesquisa e o teste mostraram",
+    results: [
+      { num: "23", label: "pessoas pesquisadas, usuárias de bancos diferentes" },
+      { num: "82%", label: "relatavam dificuldade de navegação" },
+      { num: "7", label: "soluções implementadas no redesenho" },
+      { num: "5", label: "pessoas testaram o protótipo navegável" },
+    ],
     gallery: [],
   },
 

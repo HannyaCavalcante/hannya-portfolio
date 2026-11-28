@@ -2,6 +2,13 @@
    Portfólio — Hannya Cavalcante
    Design tokens reconstruídos do Figma
    ============================================================ */
+/* Número de métrica, data e contador com largura fixa: sem isso a troca
+   de dígito faz a linha dançar. */
+.stat__num, .pd-result__num, .pd-destaque__num, .pd-meta__v,
+.pd-etapa__n, .service-card__step, .role-company, .marquee__item {
+  font-variant-numeric: tabular-nums;
+}
+
 :root {
   /* Brand */
   --primary: #B173FF;          /* roxo claro de destaque */
@@ -60,7 +67,7 @@
   --maxw: 1298px;
   --pad-x: clamp(20px, 5vw, 71px);
 
-  --shadow-soft: 0 18px 50px -18px rgba(40, 3, 87, 0.28);
+  --shadow-soft: 0 1px 2px rgba(40, 3, 87, 0.08), 0 20px 48px -22px rgba(40, 3, 87, 0.26);
   --hairline: var(--hairline);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -68,7 +75,7 @@
 /* ---- Dark mode ---- */
 [data-theme="dark"] {
   --bg: #120026;
-  --shadow-soft: 0 22px 60px -22px rgba(0, 0, 0, 0.75);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5), 0 24px 60px -28px rgba(0, 0, 0, 0.85);
   --page-grad-a: #1E0A3C;
   --page-grad-b: #2A0B22;
   --surface-soft: #1C0A33;
@@ -268,7 +275,7 @@ a { color: inherit; text-decoration: none; }
 
 [data-theme="dark"] .nav {
   border-color: var(--primary);
-  box-shadow: 0 12px 34px -12px rgba(151, 71, 255, 0.45);
+  box-shadow: 0 1px 2px rgba(18, 0, 38, 0.3), 0 12px 32px -14px rgba(127, 86, 217, 0.5);
 }
 
 /* ============================================================
@@ -1387,7 +1394,7 @@ html.has-fcursor * { cursor: none !important; }
 .pd-hero__desc {
   font-family: var(--font-body);
   font-size: var(--fs-lead);
-  line-height: 1.45;
+  line-height: 1.55;
   color: var(--text-600);
   max-width: 60ch;
   margin: 22px 0 0;
@@ -1470,7 +1477,7 @@ html.has-fcursor * { cursor: none !important; }
   border-radius: 26px;
   font-size: var(--fs-md);
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.06;
   white-space: nowrap;
 }
 
@@ -1534,14 +1541,28 @@ html.has-fcursor * { cursor: none !important; }
 }
 /* o menu e fixo: sem isso o salto para um bloco deixa o titulo atras dele */
 .pd-block, .pd-summary, section[id] { scroll-margin-top: 120px; }
-.pd-block { margin-bottom: clamp(44px, 6vw, 72px); max-width: 780px; }
+.pd-block {
+  margin-bottom: clamp(56px, 7vw, 96px);
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 60ch) minmax(0, 1fr);
+  column-gap: clamp(32px, 4vw, 64px);
+  align-items: start;
+}
+.pd-block__title { grid-column: 1; }
+.pd-block__text, .pd-list, .pd-pares, .pd-results { grid-column: 2; }
+.pd-block__aside { grid-column: 3; }
+/* bloco largo: galeria e peças que usam a largura toda */
+[hidden] { display: none !important; }
+.pd-block--wide { display: block; }
+.pd-block--wide .pd-block__title { font-size: var(--fs-sub); font-weight: 800; margin-bottom: 24px; }
 .pd-block__title {
   font-family: var(--font-body);
-  font-weight: 800;
-  font-size: var(--fs-sub);
+  font-weight: 700;
+  font-size: var(--fs-lg);
   letter-spacing: -0.015em;
   color: var(--text-900);
-  margin: 0 0 16px;
+  margin: 0;
+  text-wrap: balance;
 }
 .pd-block__text {
   font-family: var(--font-body);
@@ -1552,7 +1573,26 @@ html.has-fcursor * { cursor: none !important; }
   text-wrap: pretty;
 }
 
-.pd-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.pd-block__aside {
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--text-600);
+}
+.pd-block__aside img { width: 100%; border-radius: 12px; display: block; }
+.pd-block__aside dl { margin: 0; display: grid; gap: 12px; }
+.pd-block__aside dt {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-400);
+}
+.pd-block__aside dd { margin: 4px 0 0; color: var(--text-900); font-weight: 600; }
+.pd-block__aside .pd-aside__nota { padding-top: 16px; border-top: 1px solid var(--hairline); }
+
+.pd-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .pd-result {
   padding: 28px 0 0;
   border-top: 1px solid var(--hairline);
@@ -2112,7 +2152,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
     border-radius: 22px;
     padding: 12px;
     gap: 4px;
-    box-shadow: 0 18px 40px -12px rgba(0,0,0,0.5);
+    box-shadow: 0 1px 2px rgba(18, 0, 38, 0.4), 0 18px 40px -16px rgba(18, 0, 38, 0.7);
   }
   .nav__links.is-open .nav__link { text-align: center; padding: 14px; font-size: var(--fs-base); }
   .nav__links .nav__logo { display: none; }
