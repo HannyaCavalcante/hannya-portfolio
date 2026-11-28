@@ -42,6 +42,7 @@
     "card.itau.text": "Home and most-used flows, with accessibility as an approval criterion, not a final step.",
     "card.reuse.tag": "Circular economy · Live",
     "card.reuse.text": "A marketplace to sell, swap and donate, from Design System to deploy.",
+    "card.reuse.live": "Open the live platform",
     "card.tasker.tag": "Productivity · EBAC",
     "card.tasker.text": "Gamified tasks that keep people consistent without adding anxiety.",
     "card.viralata.tag": "Animal welfare",
