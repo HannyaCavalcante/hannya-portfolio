@@ -553,12 +553,21 @@ button { font: inherit; color: inherit; }
 .nav { transition: box-shadow 0.3s var(--ease); }
 .nav.is-scrolled { box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.6); }
 
+/* Quem pediu menos movimento ao sistema continua vendo o site ganhar
+   vida: os blocos aparecem sem deslizar, os números contam, o oval
+   respira e as bolinhas flutuam devagar. Sai o que move a página de
+   lugar: deslizar, seguir o mouse e levantar no hover. A faixa anda
+   mais devagar e para no hover. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; }
-  .js .reveal, .js .service.reveal::after { opacity: 1; transform: none; transition: none; }
-  .btn, .feature, .project-card, .case-end__next, .project-card__media img, .hero__orb { transition: none; }
+  .js .reveal { transform: none; transition-property: opacity; }
+  .js .hero__photo, .js .hero__stat { animation-name: fade; }
+  .hero__orb { translate: none; transition: none; }
+  .marquee__track { animation-duration: 72s; }
+  .btn:hover, .feature:hover, .project-card:hover, .case-end__next:hover { transform: none; }
+  .project-card:hover .project-card__media img { transform: none; }
 }
+@keyframes fade { from { opacity: 0; } }
 
 html.has-fcursor, html.has-fcursor * { cursor: none !important; }
 .fcursor { position: fixed; left: 0; top: 0; z-index: 200; display: flex; align-items: flex-start; gap: 2px; pointer-events: none; }
