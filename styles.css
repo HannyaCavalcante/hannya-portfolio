@@ -61,12 +61,14 @@
   --pad-x: clamp(20px, 5vw, 71px);
 
   --shadow-soft: 0 18px 50px -18px rgba(40, 3, 87, 0.28);
+  --hairline: var(--hairline);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---- Dark mode ---- */
 [data-theme="dark"] {
   --bg: #120026;
+  --shadow-soft: 0 22px 60px -22px rgba(0, 0, 0, 0.75);
   --page-grad-a: #1E0A3C;
   --page-grad-b: #2A0B22;
   --surface-soft: #1C0A33;
@@ -475,6 +477,7 @@ section { position: relative; }
   color: rgba(255, 255, 255, 0.78);
   padding: 20px 32px 32px;
   margin: 0;
+  align-self: start;
 }
 
 /* Botoes diretos no lugar do campo que pedia so o e-mail: a pessoa nao
@@ -537,7 +540,7 @@ section { position: relative; }
 .proc-prat {
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+  border-top: 1px solid var(--hairline);
   font-family: var(--font-body);
   font-size: var(--fs-md);
   line-height: 1.6;
@@ -567,7 +570,7 @@ section { position: relative; }
   max-width: 760px;
   margin: clamp(56px, 8vw, 96px) auto 0;
   padding: clamp(32px, 4vw, 44px) 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
+  border-top: 1px solid var(--hairline);
 }
 .proc-ia__title {
   font-family: var(--font-display);
@@ -615,21 +618,33 @@ section { position: relative; }
   color: #fff;
 }
 .services__grid {
+  grid-template-rows: auto auto auto 1fr;
   margin-top: clamp(48px, 6vw, 90px);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 26px;
 }
+/* Com os cartoes lado a lado, cada um vira subgrade da grade de servicos:
+   as quatro linhas sao as mesmas nos tres e o fio cai na mesma altura. Numa
+   coluna so nao ha o que alinhar. */
+@media (min-width: 1025px) {
+  @supports (grid-template-rows: subgrid) {
+    .services__grid > .service-card { grid-row: span 4; grid-template-rows: subgrid; }
+  }
+}
 .service-card {
   position: relative;
+  /* uma linha para o numero, uma para o titulo, uma para o fio e o resto
+     para o texto: assim o fio cai na mesma altura nos tres cartoes */
+  display: grid;
+  grid-template-rows: auto minmax(2.6em, auto) auto 1fr;
+  align-content: start;
   min-height: 264px;
   border-radius: 37px;
   background: rgba(104, 104, 104, 0.2);
   backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
   transition: transform 0.45s var(--ease);
 }
 .service-card:hover { transform: translateY(-10px); }
@@ -1540,7 +1555,7 @@ html.has-fcursor * { cursor: none !important; }
 .pd-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .pd-result {
   padding: 28px 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
+  border-top: 1px solid var(--hairline);
 }
 
 .pd-result__num {
@@ -1903,7 +1918,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
   height: 11px;
   border-radius: 50%;
   background: var(--bg);
-  border: 2px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+  border: 2px solid var(--hairline);
   z-index: 3;
   transition: border-color 0.5s var(--ease), background 0.5s var(--ease),
               transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
@@ -2136,7 +2151,8 @@ html[data-lang="en"] .pd-langnote { display: block; }
   :root { --radius-section: 34px; }
 
   /* Fix 3D transforms: causam clipping e overflow no mobile */
-  .services__grid { perspective: none; }
+  /* duas colunas servem ao tablet; no celular elas ficam estreitas demais */
+  .services__grid { perspective: none; grid-template-columns: 1fr; }
   .service-card { transform-style: flat; }
   .service-card__title { transform: none; }
 
@@ -2415,7 +2431,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
 .value-card {
   background: transparent;
   border: 0;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
+  border-top: 1px solid var(--hairline);
   border-radius: 0;
   padding: 28px 0 0;
   transition: transform 0.25s var(--ease), border-color 0.25s var(--ease),
@@ -2459,7 +2475,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+  border-top: 1px solid var(--hairline);
 }
 .pd-etapa {
   position: relative;
@@ -2520,8 +2536,8 @@ html[data-lang="en"] .pd-langnote { display: block; }
   max-width: 780px;
   margin: clamp(8px, 1.5vw, 16px) 0 clamp(52px, 7vw, 84px);
   padding: clamp(28px, 3.5vw, 40px) 0;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
 }
 .pd-destaque__num {
   font-family: var(--font-body);
@@ -2552,7 +2568,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
 .pd-par__lado--depois {
   padding-left: clamp(28px, 4vw, 56px);
   margin-left: calc(-1 * clamp(28px, 4vw, 56px) / 2);
-  border-left: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent);
+  border-left: 1px solid var(--hairline);
 }
 .pd-par__rotulo {
   display: block;
@@ -2578,10 +2594,10 @@ html[data-lang="en"] .pd-langnote { display: block; }
 
 @media (max-width: 900px) {
   .pd-etapas__lista { grid-auto-flow: row; border-top: 0; }
-  .pd-etapa { padding: 20px 0; border-top: 1px solid color-mix(in srgb, var(--text-900) 12%, transparent); }
+  .pd-etapa { padding: 20px 0; border-top: 1px solid var(--hairline); }
   .pd-etapa::before { top: -1px; }
   .pd-par { grid-template-columns: 1fr; row-gap: 24px; }
-  .pd-par__lado--depois { padding-left: 0; margin-left: 0; border-left: 0; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--text-900) 14%, transparent); }
+  .pd-par__lado--depois { padding-left: 0; margin-left: 0; border-left: 0; padding-top: 24px; border-top: 1px solid var(--hairline); }
   .pd-destaque { grid-template-columns: 1fr; row-gap: 14px; }
 }
 /* ============================================================
@@ -2688,7 +2704,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
 .pd-nota {
   max-width: 780px;
   padding: clamp(24px, 3vw, 32px) 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--text-900) 16%, transparent);
+  border-top: 1px solid var(--hairline);
 }
 .pd-nota__badge {
   display: inline-flex;
