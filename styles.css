@@ -240,13 +240,13 @@ button { font: inherit; color: inherit; }
 .hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 16px; }
 .hero__stage { position: relative; width: 100%; max-width: 1080px; height: clamp(360px, 48vw, 560px); margin-top: 24px; }
 .hero__blob {
-  position: absolute; left: 50%; bottom: -20%; width: min(600px, 80vw); aspect-ratio: 15 / 14; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: -20%; width: min(600px, 80vw); aspect-ratio: 15 / 14; translate: -50% 0;
   border-radius: 50%; background: linear-gradient(160deg, var(--purple), var(--purple-strong) 60%, var(--purple-deep));
 }
 .hero__orb { position: absolute; border-radius: 50%; }
 .hero__orb--big { left: calc(50% + min(200px, 26vw)); top: 17%; width: clamp(40px, 5vw, 72px); aspect-ratio: 1; background: var(--orange); }
 .hero__orb--small { left: calc(50% - min(300px, 38vw)); top: 40%; width: 20px; aspect-ratio: 1; background: var(--orange-soft); }
-.hero__photo { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); }
+.hero__photo { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; translate: -50% 0; }
 .hero__stat { position: absolute; display: flex; flex-direction: column; gap: 4px; }
 .hero__stat--right { right: 0; top: 28%; align-items: flex-end; text-align: right; }
 .hero__stat--left { left: 0; top: 50%; align-items: flex-start; text-align: left; }
@@ -510,12 +510,54 @@ button { font: inherit; color: inherit; }
 .notfound__code { font-size: clamp(96px, 16vw, 200px); font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; }
 
 /* ---------- 8. Movimento e cursor ---------- */
-.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+/* Entrada ao rolar. --i (posto pelo script nas grades) escalona os itens. */
+.js .reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
 .js .reveal.in-view { opacity: 1; transform: none; }
+
+/* Topo: o oval cresce, a foto sobe, as bolinhas flutuam e seguem o mouse */
+.js .hero__blob { animation: blob-in 1.2s var(--ease) 0.3s both, breathe 9s ease-in-out 1.6s infinite; }
+.js .hero__photo { animation: rise 1.1s var(--ease) 0.5s both; }
+.js .hero__stat { animation: rise 0.9s var(--ease) both; animation-delay: calc(0.9s + var(--i, 0) * 0.15s); }
+.hero__orb { translate: calc(var(--mx, 0) * 24px) calc(var(--my, 0) * 24px); transition: translate 0.6s var(--ease); }
+.js .hero__orb--big { animation: pop 0.8s var(--ease) 1s both, float 6s ease-in-out 1.8s infinite; }
+.js .hero__orb--small { animation: pop 0.8s var(--ease) 1.15s both, float 5s ease-in-out 2s infinite reverse; }
+.hero__grad { background-size: 200% 100%; animation: shimmer 8s ease-in-out infinite alternate; }
+
+@keyframes blob-in { from { opacity: 0; transform: scale(0.6); } }
+@keyframes breathe { 50% { transform: scale(1.04) rotate(-3deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0); } }
+@keyframes float { 50% { transform: translateY(-14px); } }
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+/* Faixa com os serviços passando */
+.marquee { overflow: hidden; padding-block: 24px; border-block: 1px solid var(--line); background: var(--surface); }
+.marquee__track { display: flex; width: max-content; animation: marquee 36s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item { display: inline-flex; align-items: center; gap: 32px; padding-right: 32px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.marquee__item:nth-child(even) { color: var(--accent-text); }
+.marquee__star { width: 20px; height: 20px; fill: var(--orange); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Serviços: o fio de cada linha se desenha ao entrar */
+.service { position: relative; border-bottom: 0; }
+.service::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); transform-origin: left; }
+.js .service.reveal::after { transform: scaleX(0); transition: transform 1s var(--ease) 0.2s; }
+.js .service.in-view::after { transform: scaleX(1); }
+
+/* Menu ganha fundo mais firme depois de rolar */
+.nav { transition: box-shadow 0.3s var(--ease); }
+.nav.is-scrolled { box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.6); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .reveal { opacity: 1; transform: none; transition: none; }
-  .btn, .feature, .project-card, .case-end__next, .project-card__media img { transition: none; }
+  *, *::before, *::after { animation: none !important; }
+  .js .reveal, .js .service.reveal::after { opacity: 1; transform: none; transition: none; }
+  .btn, .feature, .project-card, .case-end__next, .project-card__media img, .hero__orb { transition: none; }
 }
 
 html.has-fcursor, html.has-fcursor * { cursor: none !important; }

@@ -75,9 +75,9 @@
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="hero__inner container">
       <p class="hero__badge reveal"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">Olá! Aberta a oportunidades em produto B2B</span></p>
-      <h1 class="hero__title reveal" data-i18n="hero.title">Eu sou Hannya,<br /><span class="hero__grad">Product Designer</span></h1>
-      <p class="hero__text reveal" data-i18n="hero.text">Desenho produto para CRM SaaS B2B: transformo o processo comercial de cada empresa em fluxos que as pessoas usam todos os dias. Formada em Web Design, converso com engenharia na língua de quem implementa.</p>
-      <div class="hero__actions reveal">
+      <h1 class="hero__title reveal" style="--i: 1" data-i18n="hero.title">Eu sou Hannya,<br /><span class="hero__grad">Product Designer</span></h1>
+      <p class="hero__text reveal" style="--i: 2" data-i18n="hero.text">Desenho produto para CRM SaaS B2B: transformo o processo comercial de cada empresa em fluxos que as pessoas usam todos os dias. Formada em Web Design, converso com engenharia na língua de quem implementa.</p>
+      <div class="hero__actions reveal" style="--i: 3">
         <a class="btn btn--orange" href="#projetos"><span data-i18n="hero.cta">Ver projetos</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--ghost" href="#contato" data-i18n="hero.cta2">Entre em contato</a>
@@ -90,11 +90,29 @@
         <img class="hero__photo" src="assets/hannya-hero.png" alt="Hannya Cavalcante" width="1224" height="817" fetchpriority="high" />
         <div class="hero__stats">
           <p class="hero__stat hero__stat--right"><span class="hero__stat-num" data-i18n="hero.years">6 anos</span><span class="hero__stat-label" data-i18n="hero.years-label">de experiência</span></p>
-          <p class="hero__stat hero__stat--left"><span class="hero__stat-num">+30</span><span class="hero__stat-label" data-i18n="hero.clients-label">clientes atendidos</span></p>
+          <p class="hero__stat hero__stat--left" style="--i: 1"><span class="hero__stat-num" data-count="30" data-prefix="+">+30</span><span class="hero__stat-label" data-i18n="hero.clients-label">clientes atendidos</span></p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Faixa animada: a lista aparece duas vezes para o loop não ter emenda. -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span class="marquee__item">Product Design<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">UX Research<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Design System<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">CRM B2B<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Prototipação<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Front-end<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Product Design<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">UX Research<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Design System<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">CRM B2B<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Prototipação<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+      <span class="marquee__item">Front-end<svg class="marquee__star" viewBox="0 0 34 34"><path d="M17 0l4.7 12.3L34 17l-12.3 4.7L17 34l-4.7-12.3L0 17l12.3-4.7z"/></svg></span>
+    </div>
+  </div>
 
   <!-- Projetos -->
   <section class="section container" id="projetos">
@@ -118,9 +136,9 @@
           <p class="feature__text" data-i18n="feature.text">Os avisos do produto se acumulam sem ninguém ver, e as pessoas passam a organizar o dia fora dele. Um discovery para redesenhar como o produto pede atenção sem gerar ruído.</p>
         </div>
         <div class="feature__stats">
-          <p><strong>13/15</strong><span data-i18n="feature.s1">avisos vinham de automação</span></p>
-          <p><strong>8</strong><span data-i18n="feature.s2">dores priorizadas por RICE</span></p>
-          <p><strong>5</strong><span data-i18n="feature.s3">produtos no benchmark</span></p>
+          <p><strong data-count="13" data-suffix="/15">13/15</strong><span data-i18n="feature.s1">avisos vinham de automação</span></p>
+          <p><strong data-count="8">8</strong><span data-i18n="feature.s2">dores priorizadas por RICE</span></p>
+          <p><strong data-count="5">5</strong><span data-i18n="feature.s3">produtos no benchmark</span></p>
         </div>
       </div>
     </a>
@@ -174,12 +192,12 @@
         <p class="lead section-head__lead" data-i18n="services.desc">Do desenho à implementação.</p>
       </div>
       <ol class="services">
-        <li class="service"><span class="service__n" aria-hidden="true">01</span><h3 class="service__title" data-i18n="services.s1">Interfaces de produto</h3><p class="service__text" data-i18n="services.s1-text">Telas e fluxos de produto digital, do mapa de navegação à interface pronta para implementar, com acessibilidade como critério de aprovação.</p></li>
-        <li class="service"><span class="service__n" aria-hidden="true">02</span><h3 class="service__title" data-i18n="services.s2">Reconstrução de processos</h3><p class="service__text" data-i18n="services.s2-text">Mapeio como a empresa trabalha hoje e transformo isso em fluxo dentro do produto, separando a regra de negócio do hábito herdado da ferramenta antiga.</p></li>
-        <li class="service"><span class="service__n" aria-hidden="true">03</span><h3 class="service__title" data-i18n="services.s3">Web design e landing page</h3><p class="service__text" data-i18n="services.s3-text">Sites e páginas de conversão, do layout à publicação, pensados para carregar rápido e funcionar bem no celular.</p></li>
-        <li class="service"><span class="service__n" aria-hidden="true">04</span><h3 class="service__title" data-i18n="services.s4">Identidade visual</h3><p class="service__text" data-i18n="services.s4-text">Marca, paleta, tipografia e aplicação, com a base editorial de quem começou no design gráfico.</p></li>
-        <li class="service"><span class="service__n" aria-hidden="true">05</span><h3 class="service__title">Front-end</h3><p class="service__text" data-i18n="services.s5-text">HTML, CSS e JavaScript, e React quando o projeto pede. Entrego a interface implementada, não só o arquivo do Figma.</p></li>
-        <li class="service"><span class="service__n" aria-hidden="true">06</span><h3 class="service__title" data-i18n="services.s6">Desenvolvimento com IA</h3><p class="service__text" data-i18n="services.s6-text">Protótipo navegável em horas com Lovable e Claude Code, para validar a ideia antes de investir em alta fidelidade.</p></li>
+        <li class="service reveal"><span class="service__n" aria-hidden="true">01</span><h3 class="service__title" data-i18n="services.s1">Interfaces de produto</h3><p class="service__text" data-i18n="services.s1-text">Telas e fluxos de produto digital, do mapa de navegação à interface pronta para implementar, com acessibilidade como critério de aprovação.</p></li>
+        <li class="service reveal"><span class="service__n" aria-hidden="true">02</span><h3 class="service__title" data-i18n="services.s2">Reconstrução de processos</h3><p class="service__text" data-i18n="services.s2-text">Mapeio como a empresa trabalha hoje e transformo isso em fluxo dentro do produto, separando a regra de negócio do hábito herdado da ferramenta antiga.</p></li>
+        <li class="service reveal"><span class="service__n" aria-hidden="true">03</span><h3 class="service__title" data-i18n="services.s3">Web design e landing page</h3><p class="service__text" data-i18n="services.s3-text">Sites e páginas de conversão, do layout à publicação, pensados para carregar rápido e funcionar bem no celular.</p></li>
+        <li class="service reveal"><span class="service__n" aria-hidden="true">04</span><h3 class="service__title" data-i18n="services.s4">Identidade visual</h3><p class="service__text" data-i18n="services.s4-text">Marca, paleta, tipografia e aplicação, com a base editorial de quem começou no design gráfico.</p></li>
+        <li class="service reveal"><span class="service__n" aria-hidden="true">05</span><h3 class="service__title">Front-end</h3><p class="service__text" data-i18n="services.s5-text">HTML, CSS e JavaScript, e React quando o projeto pede. Entrego a interface implementada, não só o arquivo do Figma.</p></li>
+        <li class="service reveal"><span class="service__n" aria-hidden="true">06</span><h3 class="service__title" data-i18n="services.s6">Desenvolvimento com IA</h3><p class="service__text" data-i18n="services.s6-text">Protótipo navegável em horas com Lovable e Claude Code, para validar a ideia antes de investir em alta fidelidade.</p></li>
       </ol>
       <a class="panel__more" href="processo.html" data-i18n="services.more">Ver como eu trabalho, etapa por etapa →</a>
     </div>
@@ -190,7 +208,7 @@
     <div class="about">
       <div class="about__aside">
         <span class="eyebrow" data-i18n="about.eyebrow">03 · Sobre</span>
-        <h2 class="h2" data-i18n="about.title">Hierarquia não é acidente.</h2>
+        <h2 class="h2" data-i18n="about.title">Do design gráfico ao produto.</h2>
         <div class="about__photo reveal"><img src="assets/hannya-about.png" alt="Retrato de Hannya Cavalcante" loading="lazy" /></div>
       </div>
       <div class="about__main">
