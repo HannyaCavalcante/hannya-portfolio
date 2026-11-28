@@ -65,7 +65,7 @@
     "services.more": "See how I work, step by step →",
 
     "about.eyebrow": "03 · About",
-    "about.title": "Hierarchy is no accident.",
+    "about.title": "From graphic design to product.",
     "about.p1": "I started in graphic design, where the first lesson is that hierarchy is no accident: what people see first is what someone decided. I moved to UX/UI when I realised the same question applies to a flow, not just a page.",
     "about.p2": "My Web Design Technology degree from FIAP shortened the distance between sketch and production. Today, in B2B CRM, every interface choice touches the sales routine of companies that need to sell every day.",
     "about.v1": "I turn business process into product",
