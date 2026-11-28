@@ -1544,16 +1544,21 @@ html.has-fcursor * { cursor: none !important; }
 .pd-block {
   margin-bottom: clamp(56px, 7vw, 96px);
   display: grid;
-  grid-template-columns: minmax(0, 13rem) minmax(0, 60ch) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
   column-gap: clamp(32px, 4vw, 64px);
   align-items: start;
 }
-.pd-block__title { grid-column: 1; }
-.pd-block__text, .pd-list, .pd-pares, .pd-results { grid-column: 2; }
-.pd-block__aside { grid-column: 3; }
+.pd-block__title { grid-column: 1; grid-row: 1; }
+/* todo o resto vai para a coluna de conteudo, inclusive o que o
+   JavaScript injeta depois */
+.pd-block > :not(.pd-block__title) { grid-column: 2; }
+/* a medida de leitura fica no paragrafo, nao na coluna: assim numero,
+   figura e lista aproveitam a largura inteira */
+.pd-block__text { max-width: 68ch; }
 /* bloco largo: galeria e peças que usam a largura toda */
 [hidden] { display: none !important; }
 .pd-block--wide { display: block; }
+.pd-block--wide > * { grid-column: auto; }
 .pd-block--wide .pd-block__title { font-size: var(--fs-sub); font-weight: 800; margin-bottom: 24px; }
 .pd-block__title {
   font-family: var(--font-body);
@@ -1592,7 +1597,7 @@ html.has-fcursor * { cursor: none !important; }
 .pd-block__aside dd { margin: 4px 0 0; color: var(--text-900); font-weight: 600; }
 .pd-block__aside .pd-aside__nota { padding-top: 16px; border-top: 1px solid var(--hairline); }
 
-.pd-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.pd-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px 24px; }
 .pd-result {
   padding: 28px 0 0;
   border-top: 1px solid var(--hairline);
@@ -2454,6 +2459,23 @@ html[data-lang="en"] .pd-langnote { display: block; }
   line-height: 1.6;
   color: var(--text-600);
 }
+.portfolio__sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text-600);
+  max-width: 52ch;
+  margin: 16px auto 0;
+  text-wrap: balance;
+}
+.about__sub-text {
+  font-family: var(--font-body);
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text-600);
+  max-width: 56ch;
+  margin: -16px 0 32px;
+}
 .about__sub {
   font-family: var(--font-body);
   font-weight: 700;
@@ -2742,7 +2764,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
    NOTA DE FECHAMENTO DO CASE
    ============================================================ */
 .pd-nota {
-  max-width: 780px;
+  max-width: 68ch;
   padding: clamp(24px, 3vw, 32px) 0 0;
   border-top: 1px solid var(--hairline);
 }
