@@ -161,8 +161,14 @@
           var alt = img.alt || p.name;
           // grupos dao respiro entre artefatos de natureza diferente
           var cabeca = img.grupo ? '<h3 class="pd-gallery__grupo">' + img.grupo + "</h3>" : "";
+          // print de produto ganha moldura de navegador, para ficar claro que
+          // e a tela de um site no ar e nao um slide
+          var moldura = img.moldura
+            ? '<span class="pd-shot__bar" aria-hidden="true"><i></i><i></i><i></i></span>'
+            : "";
           return cabeca +
-            '<figure class="pd-shot">' +
+            '<figure class="pd-shot' + (img.moldura ? " pd-shot--app" : "") + '">' +
+            moldura +
             '<button class="pd-shot__zoom" type="button" data-src="' + img.src + '" data-cap="' +
               (img.caption || "").replace(/"/g, "&quot;") + '" data-alt="' + alt.replace(/"/g, "&quot;") +
               '" aria-label="Ampliar imagem" data-cursor data-cursor-label="Ampliar">' +

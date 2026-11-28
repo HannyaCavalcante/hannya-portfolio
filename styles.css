@@ -879,23 +879,7 @@ section { position: relative; }
 }
 .project--light { background: var(--bg); border: 1px solid #E4E7EC; }
 .project--light .project__name { color: var(--project-purple); }
-.project--light /* Véu que nasce com a descrição, para o texto nunca cair direto na arte */
-.project > div:last-child { position: relative; }
-.project > div:last-child::before {
-  content: "";
-  position: absolute;
-  inset: auto -1px -1px;
-  height: 160%;
-  background: linear-gradient(to top, rgba(8, 2, 20, 0.92) 42%, rgba(8, 2, 20, 0.72) 68%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  pointer-events: none;
-  z-index: 0;
-}
-.project:hover > div:last-child::before,
-.project:focus-visible > div:last-child::before { opacity: 1; }
-.project__logo, .project__name, .project__desc { position: relative; z-index: 1; }
-.project__desc { color: var(--text-600); }
+.project--light .project__desc { color: var(--text-600); }
 .project--light .project__arrow { background: transparent; border: 1px solid var(--project-purple); color: var(--project-purple); }
 /* Topo do card: etiquetas a esquerda, seta a direita */
 .project__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -958,10 +942,11 @@ section { position: relative; }
   line-height: 0.95;
   letter-spacing: -0.015em;
   color: #FFFAF5;
-  max-width: 22ch;
+  max-width: 12ch;
   transition: opacity 0.35s var(--ease);
 }
-.project:hover .project__name { opacity: 0; }
+.project:hover .project__name,
+.project:focus-visible .project__name { opacity: 0; }
 
 /* Cards "Em breve" */
 .project--soon { cursor: default; }
@@ -1017,7 +1002,14 @@ section { position: relative; }
   filter: drop-shadow(0 6px 16px rgba(0,0,0,0.2));
   transition: opacity 0.35s var(--ease);
 }
-.project:hover .project__logo { opacity: 0; }
+.project:hover .project__logo,
+.project:focus-visible .project__logo { opacity: 0; }
+/* Capa com print claro atras de um logo branco: o scrim padrao so escurece
+   o rodape, entao a marca sumia no meio da tela. */
+.project--has-logo .project__scrim {
+  background: radial-gradient(ellipse at center, rgba(8, 2, 20, 0.74) 0%, rgba(8, 2, 20, 0.52) 58%, rgba(8, 2, 20, 0.7) 100%);
+}
+.project--has-logo .project__logo { filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55)); }
 .project--has-logo > div:last-child {
   position: absolute;
   inset: 0;
@@ -1028,22 +1020,6 @@ section { position: relative; }
 .project--has-logo .project__logo {
   width: clamp(200px, 28vw, 340px);
 }
-/* Véu que nasce com a descrição, para o texto nunca cair direto na arte */
-.project > div:last-child { position: relative; }
-.project > div:last-child::before {
-  content: "";
-  position: absolute;
-  inset: auto -1px -1px;
-  height: 160%;
-  background: linear-gradient(to top, rgba(8, 2, 20, 0.92) 42%, rgba(8, 2, 20, 0.72) 68%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  pointer-events: none;
-  z-index: 0;
-}
-.project:hover > div:last-child::before,
-.project:focus-visible > div:last-child::before { opacity: 1; }
-.project__logo, .project__name, .project__desc { position: relative; z-index: 1; }
 .project__desc {
   position: absolute;
   inset: 0;
@@ -1056,46 +1032,15 @@ section { position: relative; }
   line-height: 1.45;
   color: #fff;
   padding: clamp(24px, 3.5vw, 44px);
-  background: linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.82));
+  background: linear-gradient(rgba(8, 2, 20, 0.82), rgba(8, 2, 20, 0.94));
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s var(--ease);
   text-wrap: pretty;
 }
-.project:hover /* Véu que nasce com a descrição, para o texto nunca cair direto na arte */
-.project > div:last-child { position: relative; }
-.project > div:last-child::before {
-  content: "";
-  position: absolute;
-  inset: auto -1px -1px;
-  height: 160%;
-  background: linear-gradient(to top, rgba(8, 2, 20, 0.92) 42%, rgba(8, 2, 20, 0.72) 68%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  pointer-events: none;
-  z-index: 0;
-}
-.project:hover > div:last-child::before,
-.project:focus-visible > div:last-child::before { opacity: 1; }
-.project__logo, .project__name, .project__desc { position: relative; z-index: 1; }
-.project__desc { opacity: 1; }
-.project--light /* Véu que nasce com a descrição, para o texto nunca cair direto na arte */
-.project > div:last-child { position: relative; }
-.project > div:last-child::before {
-  content: "";
-  position: absolute;
-  inset: auto -1px -1px;
-  height: 160%;
-  background: linear-gradient(to top, rgba(8, 2, 20, 0.92) 42%, rgba(8, 2, 20, 0.72) 68%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  pointer-events: none;
-  z-index: 0;
-}
-.project:hover > div:last-child::before,
-.project:focus-visible > div:last-child::before { opacity: 1; }
-.project__logo, .project__name, .project__desc { position: relative; z-index: 1; }
-.project__desc { color: #fff; }
+.project:hover .project__desc,
+.project:focus-visible .project__desc { opacity: 1; }
+.project--light .project__desc { color: #fff; }
 
 .carousel__nav {
   display: flex;
@@ -1510,10 +1455,10 @@ html.has-fcursor * { cursor: none !important; }
 .pd-teammate__li { width: 17px; height: 17px; color: var(--primary-strong); opacity: 0; transform: translateX(-4px); transition: opacity 0.25s var(--ease), transform 0.25s var(--ease); }
 .pd-teammate--link:hover .pd-teammate__li { opacity: 1; transform: translateX(0); }
 
-.pd-body { margin-top: clamp(56px, 7vw, 92px); max-width: 920px; }
+.pd-body { margin-top: clamp(56px, 7vw, 92px); }
 /* o menu e fixo: sem isso o salto para um bloco deixa o titulo atras dele */
 .pd-block, .pd-summary, section[id] { scroll-margin-top: 120px; }
-.pd-block { margin-bottom: clamp(44px, 6vw, 72px); }
+.pd-block { margin-bottom: clamp(44px, 6vw, 72px); max-width: 780px; }
 .pd-block__title {
   font-family: var(--font-body);
   font-weight: 800;
@@ -1553,10 +1498,7 @@ html.has-fcursor * { cursor: none !important; }
    benchmark tem 1600px e o texto dentro deles sumia. Este bloco usa a
    largura do container. */
 /* Sai da coluna de 920px e ocupa a largura do container, sem passar dela. */
-.pd-block--wide {
-  max-width: none;
-  margin-inline: min(0px, calc((920px - min(var(--maxw), 100vw - 2 * var(--pad-x))) / 2));
-}
+.pd-block--wide { max-width: none; }
 
 /* A interface está nos dois idiomas, mas o conteúdo dos cases ainda não.
    Em vez de deixar quem lê em inglês descobrir sozinho, a página avisa. */
@@ -1600,6 +1542,23 @@ html[data-lang="en"] .pd-langnote { display: block; }
   background: var(--bg);
   border: 1px solid color-mix(in srgb, var(--text-400) 20%, transparent);
   box-shadow: var(--shadow-soft);
+}
+/* Barra de navegador: diz, sem legenda, que aquilo e um site no ar */
+.pd-shot--app { border-color: color-mix(in srgb, var(--text-400) 34%, transparent); }
+.pd-shot__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 14px;
+  background: color-mix(in srgb, var(--surface-soft) 85%, var(--bg));
+  border-bottom: 1px solid color-mix(in srgb, var(--text-400) 26%, transparent);
+}
+.pd-shot__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text-400) 55%, transparent);
 }
 .pd-shot__zoom {
   display: block;
@@ -1649,6 +1608,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
 }
 
 .pd-cta {
+  max-width: 780px;
   display: flex;
   align-items: center;
   gap: 24px;
@@ -2120,23 +2080,7 @@ html[data-lang="en"] .pd-langnote { display: block; }
 
   .impact__title { font-size: var(--fs-section); }
   .project__name { font-size: var(--fs-section); }
-  /* Véu que nasce com a descrição, para o texto nunca cair direto na arte */
-.project > div:last-child { position: relative; }
-.project > div:last-child::before {
-  content: "";
-  position: absolute;
-  inset: auto -1px -1px;
-  height: 160%;
-  background: linear-gradient(to top, rgba(8, 2, 20, 0.92) 42%, rgba(8, 2, 20, 0.72) 68%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.35s var(--ease);
-  pointer-events: none;
-  z-index: 0;
-}
-.project:hover > div:last-child::before,
-.project:focus-visible > div:last-child::before { opacity: 1; }
-.project__logo, .project__name, .project__desc { position: relative; z-index: 1; }
-.project__desc { font-size: var(--fs-sm); padding: 22px; }
+  .project__desc { font-size: var(--fs-sm); padding: 22px; }
 
   .marquee__item { font-size: var(--fs-lg); }
   .marquee__star { width: 20px; height: 20px; }
