@@ -128,7 +128,7 @@
 
   /* ---------- Scroll spy (nav active) ---------- */
   function initScrollSpy() {
-    const sections = ["home", "servicos", "projetos", "contato"]
+    const sections = ["home", "projetos", "servicos", "sobre", "contato"]
       .map(function (id) { return document.getElementById(id); })
       .filter(Boolean);
     const links = Array.prototype.slice.call(document.querySelectorAll(".nav__link[data-link]"));
@@ -140,12 +140,16 @@
           if (e.isIntersecting) {
             const id = e.target.id;
             links.forEach(function (l) {
-              l.classList.toggle("is-active", l.getAttribute("href") === "#" + id);
+              var ativo = l.getAttribute("href") === "#" + id;
+              l.classList.toggle("is-active", ativo);
+              // leitor de tela tambem precisa saber onde a pessoa esta
+              if (ativo) l.setAttribute("aria-current", "true");
+              else l.removeAttribute("aria-current");
             });
           }
         });
       },
-      { threshold: 0.4, rootMargin: "-30% 0px -50% 0px" }
+      { threshold: 0, rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach(function (s) { io.observe(s); });
   }
@@ -188,8 +192,9 @@
       }
       try { localStorage.setItem("hc-theme", theme); } catch (e) {}
     }
-    let saved = "light";
-    try { saved = localStorage.getItem("hc-theme") || "light"; } catch (e) {}
+    var doSistema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    let saved = doSistema;
+    try { saved = localStorage.getItem("hc-theme") || doSistema; } catch (e) {}
     apply(saved);
     if (btn) {
       btn.addEventListener("click", function () {

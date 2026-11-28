@@ -25,8 +25,29 @@
     if (h) { h.removeAttribute("data-i18n"); h.textContent = text; }
   }
 
+  // Lupa: o slide de benchmark tem texto que so se le em tamanho grande.
+  function ligarLupa() {
+    var dlg = el("lightbox"), img = el("lightboxImg"), cap = el("lightboxCap");
+    if (!dlg || !img) return;
+    document.querySelectorAll(".pd-shot__zoom").forEach(function (b) {
+      b.addEventListener("click", function () {
+        img.src = b.getAttribute("data-src");
+        img.alt = b.getAttribute("data-alt") || "";
+        if (cap) cap.textContent = b.getAttribute("data-cap") || "";
+        if (dlg.showModal) dlg.showModal();
+      });
+    });
+    var fechar = el("lightboxClose");
+    if (fechar) fechar.addEventListener("click", function () { dlg.close(); });
+    // clique fora da imagem tambem fecha
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  }
+
   function fillProject(p, index) {
     document.title = p.name + " — Hannya Cavalcante";
+    // a mesma descricao em todos os cases e o que aparecia ao compartilhar
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && p.metaDesc) desc.setAttribute("content", p.metaDesc);
 
     el("pdCategory").textContent = p.category || "Projeto";
     el("pdTitle").textContent = p.name;
@@ -48,9 +69,9 @@
     /* meta */
     const meta = [];
     if (p.role) meta.push(["pd.meta.role", p.role]);
-    if (p.date) meta.push(["pd.meta.date", p.date]);
+    if (p.date) meta.push(["pd.meta.period", p.date]);
     else if (p.year) meta.push(["pd.meta.year", p.year]);
-    if (p.duration) meta.push(["pd.meta.context", p.duration]);
+    if (p.duration) meta.push(["pd.meta.duration", p.duration]);
     if (p.tools && p.tools.length) meta.push(["pd.meta.tools", p.tools.join(", ")]);
     el("pdMeta").innerHTML = meta
       .map(function (m) {
@@ -62,8 +83,6 @@
       el("pdSummary").hidden = false;
       el("pdSumChallenge").textContent = p.resumo.desafio || "";
       el("pdSumSolve").textContent = p.resumo.solucao || "";
-      el("pdSumRole").textContent = p.role || "";
-      el("pdSumDuration").textContent = p.duration || "";
       var pills = "";
       if (p.tag) pills += '<span class="pd-summary__pill">' + p.tag + "</span>";
       if (p.wip) pills += '<span class="pd-summary__pill pd-summary__pill--wip">Em andamento</span>';
@@ -109,6 +128,28 @@
       el("pdNota").textContent = p.nota;
     }
 
+    /* blocos livres: cada case decide quais fazem sentido */
+    var secoes = el("pdSecoes");
+    if (secoes) {
+      secoes.innerHTML = (p.secoes || [])
+        .map(function (sec) {
+          var corpo = sec.texto
+            ? '<p class="pd-block__text">' + sec.texto + "</p>"
+            : "";
+          if (sec.itens && sec.itens.length) {
+            corpo += '<ul class="pd-list">' +
+              sec.itens.map(function (i) {
+                return "<li>" + (i.forte ? "<strong>" + i.forte + "</strong> " : "") + i.texto + "</li>";
+              }).join("") +
+              "</ul>";
+          }
+          return '<section class="pd-block reveal">' +
+            '<h2 class="pd-block__title">' + sec.titulo + "</h2>" + corpo +
+            "</section>";
+        })
+        .join("");
+    }
+
     /* gallery */
     if (p.gallery && p.gallery.length) {
       el("pdGalleryBlock").hidden = false;
@@ -118,11 +159,20 @@
         .map(function (g) {
           var img = typeof g === "string" ? { src: g } : g;
           var alt = img.alt || p.name;
-          return '<figure class="pd-shot"><img src="' + img.src + '" alt="' + alt + '" loading="lazy" />' +
+          // grupos dao respiro entre artefatos de natureza diferente
+          var cabeca = img.grupo ? '<h3 class="pd-gallery__grupo">' + img.grupo + "</h3>" : "";
+          return cabeca +
+            '<figure class="pd-shot">' +
+            '<button class="pd-shot__zoom" type="button" data-src="' + img.src + '" data-cap="' +
+              (img.caption || "").replace(/"/g, "&quot;") + '" data-alt="' + alt.replace(/"/g, "&quot;") +
+              '" aria-label="Ampliar imagem" data-cursor data-cursor-label="Ampliar">' +
+            '<img src="' + img.src + '" alt="' + alt + '" loading="lazy" />' +
+            "</button>" +
             (img.caption ? '<figcaption class="pd-shot__cap">' + img.caption + "</figcaption>" : "") +
             "</figure>";
         })
         .join("");
+      ligarLupa();
     }
 
     /* team */

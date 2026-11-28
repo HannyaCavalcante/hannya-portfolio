@@ -14,6 +14,7 @@
 window.PROJECTS_DATA = [
   {
     id: "notificacoes-crm",
+    metaDesc: "Discovery de notificações num CRM SaaS B2B: entrevistas pelo The Mom Test, benchmark de quatro CRMs, priorização RICE e cinco caminhos de solução que convergiram num hub único.",
     name: "Notificações em CRM B2B",
     category: "Case profissional · Discovery · Em andamento",
     tag: "CRM B2B",
@@ -37,7 +38,7 @@ window.PROJECTS_DATA = [
     ],
     resumo: {
       desafio: "O painel de avisos acumula mais automação do que gente: 13 dos 15 itens visíveis não vinham de pessoas, e não há como filtrar por origem.",
-      solucao: "Três entrevistas pelo The Mom Test, benchmark de quatro CRMs, oito dores priorizadas por RICE e cinco rascunhos que convergiram num hub único.",
+      solucao: "Três entrevistas pelo The Mom Test, benchmark de quatro CRMs, oito dores priorizadas por RICE e cinco caminhos de solução que convergiram num hub único.",
     },
     context:
       "Problema real de um CRM SaaS B2B em que atuo, identificado no uso cotidiano, e não um exercício hipotético. Conduzido dentro de uma mentoria de Product Design, com o Double Diamond guiando as fases. Por confidencialidade, o produto, os clientes e as pessoas entrevistadas não são identificados.",
@@ -47,20 +48,82 @@ window.PROJECTS_DATA = [
     challengeTitle: "O que eu descobri",
     challenge:
       "O painel é dominado por automação. Numa tela compartilhada durante uma entrevista, 13 dos 15 avisos visíveis vinham de integrações e automações, e apenas 2 de pessoas. O filtro disponível separa lidas de não lidas, mas não dá para filtrar por origem nem limpar o histórico. Todas as pessoas entrevistadas já tinham criado um contorno: migraram a organização do dia para o calendário externo, desligaram lembretes que chegavam em excesso, passaram a usar tipo de tarefa como etiqueta de cor improvisada e levaram os avisos importantes para ferramentas de fora. Pelo The Mom Test, o sinal mais forte de problema real não é a reclamação e sim o contorno: quando alguém gasta esforço para contornar, o problema já custou mais do que uma reclamação registrada. A falha no aviso contamina as tarefas, porque uma notificação é a promessa de que algo merece atenção agora. Quebrada algumas vezes, a pessoa para de olhar, e aí o aviso vira ruído mesmo quando está certo.",
-    solutionTitle: "A decisão e os próximos passos",
+    solutionTitle: "Os cinco caminhos que eu desenhei",
     solution:
-      "Das oito dores priorizadas, o painel de avisos ficou em primeiro: alto impacto e o menor esforço. Na ideação desenhei cinco rascunhos deliberadamente feios, para a conversa ser sobre a ideia e não sobre o visual, cada um olhando o problema por um ângulo diferente: caixa de entrada com abas que separam gente de máquina, níveis de urgência em que só o crítico interrompe, resumo do dia para quem gerencia, notificação no centro com a agenda apenas dando contexto, e um painel de saúde das integrações. A rodada de validação convergiu para um hub único: o painel passa a centralizar todas as pendências e aprovações em vez de abrir módulos separados, as integrações e as atualizações de ferramentas externas entram nele, e a tela expandida foi descartada em favor de um modal lateral compacto, mais próximo de como a ferramenta já é usada. Desktop primeiro, mobile depois. A próxima etapa é a alta fidelidade, com mais de uma opção por tela e cada aviso classificado como crítico, sensível ao tempo ou passivo. As métricas que vão dizer se funcionou ficaram definidas: tarefas concluídas dentro do produto, clique nas notificações, contas com integração de calendário ativa e uso semanal de quem desliga os avisos.",
-    galleryTitle: "Do roteiro à priorização, e o benchmark que apoiou as decisões",
+      "Das oito dores priorizadas, o painel de avisos ficou em primeiro: alto impacto e o menor esforço. Antes de desenhar a solução, abri o problema em cinco rascunhos deliberadamente feios, para a conversa ser sobre a ideia e não sobre cor e espaçamento. Cada um parte de um ângulo diferente e ataca uma dor específica das entrevistas. A caixa de entrada com abas separa o que vem de gente do que vem de integração, com ação no próprio aviso e um jeito de limpar o que já passou. Os níveis de urgência funcionam como no celular: só o crítico interrompe, e cada pessoa escolhe, por tipo de aviso, como quer ser avisada. O resumo do dia entrega na entrada o que é de hoje e o que está esperando por ela, com a automação fechada numa linha só de contagem. A notificação no centro inverte a tela: o aviso puxa a ação e a agenda vira coluna de apoio, com erro de sincronização aparecendo como aviso que dá para tentar de novo. E a saúde das integrações tira a máquina do sino e dá a ela uma tela própria, com status por conector e uma reconexão que não dispara avalanche de aviso antigo.",
+    secoes: [
+      {
+        titulo: "O que ficou decidido",
+        texto: "A rodada de validação dos cinco rascunhos convergiu para um caminho só, e o escopo da solução está fechado.",
+        itens: [
+          { forte: "Um hub único.", texto: "O painel passa a centralizar pendências e aprovações em vez de abrir módulos separados, e as integrações e as atualizações de ferramentas externas passam a morar nele." },
+          { forte: "Modal lateral no lugar da tela expandida.", texto: "Fica mais perto de como a ferramenta já é usada e não tira a pessoa do contexto em que ela estava." },
+          { forte: "O sino volta a ser de gente.", texto: "A automação sai dele e ganha a tela de saúde das integrações, para o número no sino voltar a significar que alguém precisa de você." },
+          { forte: "Desktop primeiro.", texto: "O uso do dia a dia acontece no desktop. A versão mobile entra na sequência, e não em paralelo." },
+          { forte: "Rascunho antes de alta fidelidade.", texto: "A revisão da alta fidelidade anterior foi encerrada. A próxima conversa começa pelos rascunhos, com mais de uma opção por tela." },
+        ],
+      },
+      {
+        titulo: "O que a mentoria apontou",
+        texto: "A sessão de revisão trouxe correções de método que mudaram como eu vou conduzir a próxima etapa.",
+        itens: [
+          { texto: "Alta fidelidade com muitas mudanças de uma vez sobrecarrega quem assiste e puxa a discussão para cor e espaçamento. O certo é apresentar por partes, um problema de cada vez." },
+          { texto: "Divergir mais antes de convergir, usando IA alimentada com as dores e o benchmark, e dinâmicas como os seis chapéus, em vez de parar na primeira ideia que parece boa." },
+          { texto: "Para levar a um PM ou a um CPO, quantificar quantas pessoas citaram cada dor e com que perfil, num gráfico que condense as falas repetidas." },
+          { texto: "O produto tem perfis muito diferentes, de quem gerencia a quem opera log de integração. Priorizar só o escopo de tarefas deixa gente de fora." },
+          { texto: "O benchmark precisa virar documentação viva no Figma, com print, vídeo e anotação, para servir a outros designers e não só a mim." },
+        ],
+      },
+      {
+        titulo: "Próximos passos",
+        itens: [
+          { texto: "Alta fidelidade do hub, com componentização e style guide, e depois a versão mobile." },
+          { texto: "Levantar com o time de desenvolvimento a lista de todos os tipos de notificação que existem no código e classificar cada um como crítico, sensível ao tempo ou passivo." },
+          { texto: "Quantificar as dores por pessoa e por perfil, para a priorização parar de depender só da minha leitura das entrevistas." },
+          { texto: "Nova rodada de entrevistas, desta vez com usuários de clientes e não apenas com público interno." },
+          { texto: "Consolidar o estudo num material de cerca de uma hora, no formato de apresentação para PM ou CPO." },
+        ],
+      },
+      {
+        titulo: "Como eu vou saber se funcionou",
+        texto: "As métricas ficaram definidas antes da tela final, para o resultado não ser avaliado por preferência de quem olha.",
+        itens: [
+          { texto: "Tarefas concluídas dentro do produto, em vez de migradas para o calendário externo." },
+          { texto: "Cliques na notificação e tempo até abrir o aviso." },
+          { texto: "Contas com integração de calendário ativa, já que desligar era o contorno mais comum." },
+          { texto: "Uso semanal de quem hoje desliga os avisos." },
+          { texto: "Menções a notificação nos chamados de suporte e nas respostas de NPS." },
+        ],
+      },
+    ],
+    galleryTitle: "Os artefatos do discovery",
     gallery: [
-      { src: "assets/disc-roteiro.jpg", alt: "Roteiro de entrevista dividido em blocos, com as perguntas de cada etapa da conversa", caption: "O roteiro em blocos, do aquecimento ao fechamento." },
-      { src: "assets/disc-testedamae.jpg", alt: "Quadro com as regras do The Mom Test aplicadas ao roteiro: falar do passado, não apresentar hipótese, usar o silêncio", caption: "As regras do The Mom Test que guiaram cada pergunta." },
-      { src: "assets/disc-rice.jpg", alt: "Matriz RICE com as oito dores pontuadas por alcance, impacto, confiança e esforço", caption: "As oito dores por RICE. O painel de avisos lidera com folga." },
-      { src: "assets/disc-hmw.jpg", alt: "Cartões de How Might We derivados dos achados das entrevistas", caption: "Os achados reescritos como How Might We." },
-      { src: "assets/disc-rabiscos.svg", alt: "Prancha com cinco conceitos de rascunho e um cartão escuro resumindo a convergência para um hub único", caption: "Os cinco rascunhos e o que a rodada de validação escolheu." },
-      { src: "assets/bench-salesforce.jpg", alt: "Painel de notificações do Salesforce anotado com os pontos observados", caption: "Salesforce: separação por origem no topo da lista." },
-      { src: "assets/bench-dynamics.jpg", alt: "Painel de notificações do Dynamics anotado com os pontos observados", caption: "Dynamics: agrupamento por registro, não por tipo de aviso." },
-      { src: "assets/bench-hubspot.jpg", alt: "Painel de notificações do HubSpot anotado com os pontos observados", caption: "HubSpot: filtro por tipo e ação direta no próprio aviso." },
-      { src: "assets/bench-pipedrive.jpg", alt: "Painel de notificações do Pipedrive anotado com os pontos observados", caption: "Pipedrive: foco no que vence hoje, com o resto recolhido." },
+      { grupo: "Pesquisa e priorização",
+        src: "assets/disc-roteiro.jpg",
+        alt: "Roteiro de entrevista em funil com seis blocos cronometrados, do contexto e hábitos até dados e fontes, ao lado das perguntas de pesquisa que guiaram a escuta",
+        caption: "O roteiro é um funil: começa na rotina geral e só chega na aba de notificações no quarto bloco." },
+      { src: "assets/disc-testedamae.jpg",
+        alt: "Três princípios do The Mom Test e uma tabela com perguntas a evitar, o motivo de cada uma e a pergunta que entrou no lugar",
+        caption: "Cada pergunta que induzia a resposta virou uma pergunta sobre o que já aconteceu." },
+      { src: "assets/disc-rice.jpg",
+        alt: "Tabela RICE com oito dores pontuadas por alcance, impacto, confiança e esforço, com o painel sem filtro em primeiro lugar e score 6,4",
+        caption: "As oito dores por RICE. O painel sem filtro lidera com 6,4 e o e-mail de lembrete vem atrás com 5,6." },
+      { src: "assets/disc-hmw.jpg",
+        alt: "Matriz de impacto por esforço com perguntas How Might We distribuídas em quatro quadrantes, com o painel controlável no quadrante de alto impacto e menor esforço",
+        caption: "Os achados viraram How Might We, separados por impacto e esforço. O painel ficou no quadrante por onde começar." },
+      { grupo: "Benchmark: quatro CRMs e o iOS",
+        src: "assets/bench-salesforce.jpg",
+        alt: "Slide de benchmark do Salesforce, com print do sino em painel lateral e da tela de criação de tipos de notificação pelo administrador",
+        caption: "Salesforce: quem cria os tipos de aviso e escolhe o canal é o administrador, não a pessoa que usa." },
+      { src: "assets/bench-dynamics.jpg",
+        alt: "Slide de benchmark do Dynamics 365, com print da central de notificações e do resumo de caso gerado por IA",
+        caption: "Dynamics 365: limpar tudo de uma vez já existe, e o aviso expira sozinho em 14 dias." },
+      { src: "assets/bench-hubspot.jpg",
+        alt: "Slide de benchmark do HubSpot, com print da matriz de tópicos por canal e da janela de preferências de canal e som",
+        caption: "HubSpot: a escolha é por tópico e por canal, com busca para achar o tipo de aviso e um botão que desliga tudo." },
+      { src: "assets/bench-pipedrive.jpg",
+        alt: "Slide de benchmark do Pipedrive, com print do painel de notificações, das preferências de alerta e do cartão de próxima ação sugerida",
+        caption: "Pipedrive: dá para pausar os alertas do dia e escolher quantos minutos antes o lembrete chega." },
     ],
     nota:
       "Limitação da amostra: foram três entrevistas, todas com público interno. A próxima rodada inclui usuários de clientes. O case está em andamento: a descoberta e a ideação terminaram e o escopo da solução está fechado. A próxima etapa é a alta fidelidade do hub, com componentização e style guide, e na sequência a versão mobile. Atualizo esta página conforme o estudo avança.",
@@ -73,13 +136,14 @@ window.PROJECTS_DATA = [
 
   {
     id: "reuse",
+    metaDesc: "Marketplace de economia circular onde se vende, troca e doa: do Design System ao deploy, com venda, troca e doação no mesmo anúncio.",
     resultsTitle: "Decisões de design",
     resumo: {
       desafio: "Itens parados em casa viram descarte, e as plataformas que existem são pensadas para vender, não para trocar ou doar.",
       solucao: "Um fluxo em que venda, troca e doação moram no mesmo anúncio, com Design System próprio e progressão gamificada.",
     },
     tag: "Economia circular",
-    name: "Reuse App",
+    name: "ReUse",
     category: "Projeto em equipe · FIAP · No ar",
     desc: "Marketplace de economia circular onde as pessoas vendem, trocam e doam itens usados. Desenhei a experiência e ajudei a colocá-la no ar.",
     variant: "green",
@@ -90,7 +154,6 @@ window.PROJECTS_DATA = [
     date: "2025 – 2026",
     context: "Iniciativa própria, tocada em equipe durante a FIAP, unindo design, desenvolvimento full stack e estratégia.",
     role: "UX/UI, app mobile, desenvolvimento full stack e deploy",
-    duration: "FIAP · Projeto em equipe",
     tools: ["Next.js 14", "TypeScript", "Tailwind", "Prisma", "PostgreSQL", "React Native"],
     link: "https://reuse-web-jhfm.vercel.app/",
     linkLabel: "Acessar plataforma",
@@ -109,15 +172,16 @@ window.PROJECTS_DATA = [
     solution:
       "Desenhei um fluxo completo: listagem com filtro por categoria e busca que ignora acentos, página de detalhe com os três tipos de oferta no mesmo anúncio, venda, troca ou doação, e status visível. No perfil, avatar, bio, avaliação por estrelas e badges, porque trocar com um desconhecido exige confiança e o perfil é onde ela se constrói. Em Meus Anúncios, métricas de visualizações, favoritos e mensagens. A gamificação tem sistema de XP, 8 níveis progressivos, 8 conquistas desbloqueáveis e toasts animados em tempo real, além de chat flutuante para negociação e acompanhamento de pedidos, de Aguardando a Em Trânsito e Entregue. Construí o Design System do produto e implementei parte da aplicação, em Next.js com Prisma e PostgreSQL, hoje no ar na Vercel. Codar o que eu mesma desenhei me deixou ver na prática o custo de cada decisão de design.",
     results: [
-      { num: "3 tipos de oferta", label: "venda, troca e doação no mesmo anúncio, para quem doa não precisar aprender outro fluxo" },
-      { num: "XP + 8 níveis", label: "progressão com 8 conquistas desbloqueáveis, para dar retorno a cada troca concluída" },
-      { num: "Busca sem acento", label: "quem digita cafe encontra o anúncio de café" },
+      { num: "3", label: "tipos de oferta no mesmo anúncio: venda, troca e doação, para quem doa não precisar aprender outro fluxo" },
+      { num: "8", label: "níveis de progressão com 8 conquistas, para dar retorno a cada troca concluída" },
+      { num: "0", label: "acentos atrapalhando a busca: quem digita cafe encontra o anúncio de café" },
     ],
     gallery: [],
   },
 
   {
     id: "itau",
+    metaDesc: "Case acadêmico de redesign da home e dos fluxos principais de um app bancário, com acessibilidade como critério de aprovação e não como revisão final.",
     resumo: {
       desafio: "Na home, saldo, atalhos, avisos e promoções disputavam o mesmo espaço, sem uma ordem que dissesse para onde olhar primeiro.",
       solucao: "Pesquisa para definir persona e prioridades, hierarquia visual em três níveis e acessibilidade como critério de aprovação, não revisão final.",
@@ -131,7 +195,6 @@ window.PROJECTS_DATA = [
     hideName: true,
     year: "2025",
     role: "UX/UI Designer (projeto individual)",
-    duration: "Projeto de curso · EBAC",
     tools: ["Double Diamond", "Figma", "Marvel App", "Google Forms"],
     link: "https://www.behance.net/gallery/221760505/UX-UI-Case-Itau-EBAC",
     linkLabel: "Ver case completo no Behance",
@@ -144,17 +207,12 @@ window.PROJECTS_DATA = [
     solutionTitle: "Decisões de design",
     solution:
       "A pesquisa veio de questionário e de entrevistas, e foi ela que definiu a persona e as prioridades do redesenho. A partir dos insights estabeleci uma hierarquia visual em três níveis, separando informação principal, ação e secundário, e a apliquei sobre a tipografia Itaú Display e a paleta da marca, mantendo a identidade do banco enquanto reduzia a carga cognitiva. Os fluxos críticos foram reescritos em etapas claras, cada uma com confirmação e feedback. O protótipo navegável foi montado no Marvel App e testado com usuários. A acessibilidade entrou como critério de aprovação e não como revisão final: nenhuma tela avançava sem contraste, dimensionamento de alvo de toque e ordem de leitura validados.",
-    results: [
-      { num: "-30%", label: "etapas no fluxo principal, depois do redesenho" },
-      { num: "9/10", label: "satisfação declarada no teste de usabilidade" },
-    ],
-    gallery: [
-      { src: "assets/thumb-itau.jpg", alt: "Telas do redesenho da home do app, com saldo, atalhos e avisos em três níveis de hierarquia", caption: "A home refeita em três níveis: informação principal, ação e secundário." },
-    ],
+    gallery: [],
   },
 
   {
     id: "tasker",
+    metaDesc: "App de tarefas gamificado para jovens com dificuldade de foco, desenhado para manter o engajamento sem punir quem atrasa.",
     resultsTitle: "O que foi entregue",
     resumo: {
       desafio: "Apps de tarefas punem quem atrasa, e para quem já tem dificuldade de concentração isso leva ao abandono.",
@@ -171,7 +229,6 @@ window.PROJECTS_DATA = [
     year: "2025",
     context: "Projeto desenvolvido no curso de UX|UI da EBAC, por iniciativa própria, para aplicar e testar o que eu estava aprendendo.",
     role: "UX/UI Designer (projeto individual)",
-    duration: "Projeto de conclusão · EBAC",
     tools: ["Double Diamond", "Persona", "Matriz CSD", "Benchmark", "Figma", "Google Forms", "WCAG"],
     link: "https://medium.com/@hannyacavalcantestyles/ux-ui-estudo-de-caso-tasker-a-revolu%C3%A7%C3%A3o-gamificada-na-organiza%C3%A7%C3%A3o-e-produtividade-9caef47f25f5",
     linkLabel: "Ler estudo de caso",
@@ -184,17 +241,18 @@ window.PROJECTS_DATA = [
     solution:
       "Apliquei o Double Diamond nas quatro fases. Construí persona, mapa de empatia e matriz CSD, e fiz benchmarking de TickTick, Notion, Todoist, GoodNotes e Plantie procurando o que engaja sem punir. A pesquisa quantitativa foi por Google Forms, complementada por entrevistas. Testei em baixa fidelidade antes de investir em alta, e só depois evoluí para a identidade visual e o protótipo navegável no Figma, com contraste conforme a WCAG e a tipografia Palanquin escolhida para leitura rápida.",
     results: [
-      { num: "5 apps", label: "analisados em benchmarking de produtividade" },
-      { num: "Baixa antes da alta", label: "teste de usabilidade em wireframe antes de investir em alta fidelidade" },
-      { num: "WCAG", label: "contraste e tipografia validados para leitura rápida" },
+      { num: "5", label: "apps analisados em benchmarking de produtividade" },
+      { num: "2", label: "rodadas: teste em baixa fidelidade antes de investir na alta" },
+      { num: "AA", label: "contraste e tipografia validados pela WCAG para leitura rápida" },
     ],
     gallery: [
-      { src: "assets/tasker-screens.webp", alt: "Telas do Tasker: lista de tarefas, progressão por níveis e tela de conquistas", caption: "A progressão recompensa a tarefa concluída, sem marcar o atraso." },
+      { src: "assets/tasker-screens.webp", alt: "Quatro telas do Tasker em mockup de celular: boas-vindas, perfil, calendário do mês e criação de tarefa", caption: "As telas finais em alta fidelidade, na paleta verde escolhida para não carregar a leitura." },
     ],
   },
 
   {
     id: "casa-vira-lata",
+    metaDesc: "Plataforma que conecta ONGs e protetores a quem quer adotar, com pedido de adoção em três cliques e perfil do animal com histórico de saúde.",
     resumo: {
       desafio: "A adoção travava em formulários longos, falta de informação sobre os animais e pouca confiança entre adotante e protetor.",
       solucao: "Fluxos curtos e guiados, perfis com histórico de saúde e mensagens diretas entre adotante e protetor.",
@@ -222,13 +280,7 @@ window.PROJECTS_DATA = [
     solutionTitle: "Decisões de design",
     solution:
       "O pedido de adoção cabe em três cliques, porque o formulário longo foi dividido: o essencial vem antes, o resto fica para depois do primeiro contato. O perfil do animal traz fotos e histórico de saúde, que responde às dúvidas que antes travavam a conversa. As mensagens diretas entre adotante e protetor criam confiança antes do encontro. A identidade visual usa tons quentes e ilustrações leves para transmitir acolhimento sem infantilizar a causa.",
-    results: [
-      { num: "3 cliques", label: "para iniciar um pedido de adoção" },
-      { num: "9/10", label: "nota média de satisfação no teste com o protótipo" },
-    ],
-    gallery: [
-      { src: "assets/service-1.png", alt: "Telas da Casa do Vira-Lata: busca de animais, perfil com histórico de saúde e início do pedido de adoção", caption: "O perfil do animal responde antes da conversa começar." },
-    ],
+    gallery: [],
   },
 ];
 

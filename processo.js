@@ -85,8 +85,9 @@
       }
       try { localStorage.setItem("hc-theme", theme); } catch (e) {}
     }
-    var saved = "light";
-    try { saved = localStorage.getItem("hc-theme") || "light"; } catch (e) {}
+    var doSistema = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var saved = doSistema;
+    try { saved = localStorage.getItem("hc-theme") || doSistema; } catch (e) {}
     apply(saved);
     if (btn) {
       btn.addEventListener("click", function () {
