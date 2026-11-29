@@ -20,7 +20,7 @@
 
     "hero.badge": "Hi! Open to B2B product roles",
     "hero.title": 'I\'m Hannya,<br /><span class="hero__grad">Product Designer</span>',
-    "hero.text": "I design B2B SaaS CRM products: I turn each company's sales process into flows people use every day. With a Web Design degree, I speak the language of the engineers who build it.",
+    "hero.text": "I turn each company's sales process into flows people use every day. With a Web Design degree, I speak the language of the engineers who build it.",
     "hero.cta": "See projects",
     "hero.cta2": "Get in touch",
     "hero.years": "6 years",
